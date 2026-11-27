@@ -110,6 +110,10 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
 /* wipes */
 #wipe{position:absolute;inset:0;pointer-events:none;visibility:hidden}
 #wipe div{position:absolute;top:-10%;bottom:-10%;width:160%;left:-30%}
+
+/* mention légale sur les visuels */
+.frame::after,#s3 .face::after,#s5 .cp .im::after{content:"Image non contractuelle";position:absolute;right:22px;bottom:20px;z-index:4;padding:5px 12px;border-radius:6px;background:rgba(20,20,24,.55);color:#fff;font-family:Pop,sans-serif;font-weight:600;font-style:italic;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+#s5 .cp .im{position:relative}
 </style>
 </head>
 <body>
