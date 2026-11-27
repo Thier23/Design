@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Villa Douceur – Motion</title>
+<style>
+@font-face{font-family:Play;font-weight:500;font-style:normal;src:url(assets/fonts/playfair-display-latin-500-normal.woff2)}
+@font-face{font-family:Play;font-weight:600;font-style:normal;src:url(assets/fonts/playfair-display-latin-600-normal.woff2)}
+@font-face{font-family:Play;font-weight:500;font-style:italic;src:url(assets/fonts/playfair-display-latin-500-italic.woff2)}
+@font-face{font-family:Play;font-weight:600;font-style:italic;src:url(assets/fonts/playfair-display-latin-600-italic.woff2)}
+@font-face{font-family:Man;font-weight:400;src:url(assets/fonts/manrope-latin-400-normal.woff2)}
+@font-face{font-family:Man;font-weight:500;src:url(assets/fonts/manrope-latin-500-normal.woff2)}
+@font-face{font-family:Man;font-weight:600;src:url(assets/fonts/manrope-latin-600-normal.woff2)}
+@font-face{font-family:Man;font-weight:700;src:url(assets/fonts/manrope-latin-700-normal.woff2)}
+@font-face{font-family:Man;font-weight:800;src:url(assets/fonts/manrope-latin-800-normal.woff2)}
+:root{
+  --ivory:#F6F1EA; --ivory2:#EFE7DC; --ink:#1E1C1D; --ink2:#5F5753;
+  --bordeaux:#A20B25; --bordeaux-d:#7E0A1E; --champ:#D2B48C; --line:#DCD2C5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:Man,sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.abs{position:absolute}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.eyebrow{font-family:Man;font-weight:700;font-size:17px;letter-spacing:.32em;text-transform:uppercase}
+.mask{overflow:hidden;display:block;padding-bottom:.06em}
+.mask>span{display:inline-block;will-change:transform}
+.it{font-style:italic}
+
+/* S1 hero */
+#s1{background:var(--ivory)}
+#s1 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,15,15,.86) 0%,rgba(18,15,15,.62) 33%,rgba(18,15,15,.12) 58%,rgba(18,15,15,0) 70%)}
+#s1 .shade2{position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,15,15,.35),rgba(18,15,15,0) 30%)}
+#s1 .txt{left:132px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;color:#fff;width:760px}
+#s1 .kicker{color:var(--champ)}
+#s1 .lavilla{font-family:Man;font-weight:500;font-size:30px;letter-spacing:.55em;margin-top:44px}
+#s1 .name{font-family:Play;font-style:italic;font-weight:500;font-size:196px;line-height:1.02;margin-top:2px;letter-spacing:-.01em}
+#s1 .rule{height:2px;background:var(--champ);width:240px;margin:30px 0 30px;transform-origin:left}
+#s1 .tag{font-family:Man;font-weight:400;font-size:31px;line-height:1.45;color:rgba(255,255,255,.88)}
+#s1 .badge{margin-top:44px;display:inline-flex;align-items:center;gap:14px;align-self:flex-start;padding:14px 26px 14px 16px;border:1px solid rgba(210,180,140,.55);border-radius:100px;font-weight:600;font-size:19px;letter-spacing:.06em;color:#fff;background:rgba(255,255,255,.06)}
+.chk{width:30px;height:30px;border-radius:50%;background:var(--bordeaux);display:grid;place-items:center}
+
+/* S2 gros oeuvre */
+#s2{background:var(--ivory)}
+#s2 .photo{left:830px;top:150px;width:1000px;height:780px;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(60,40,30,.18)}
+#s2 .chip{left:866px;top:852px;padding:14px 24px;border-radius:100px;background:rgba(255,255,255,.94);font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#s2 .chip i{width:9px;height:9px;border-radius:50%;background:var(--bordeaux);display:block}
+#s2 .chip em{font-style:normal;color:var(--ink2);font-weight:600}
+#s2 .num{left:118px;top:120px;font-family:Play;font-style:italic;font-weight:500;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(162,11,37,.16)}
+#s2 .txt{left:132px;top:0;bottom:0;width:680px;display:flex;flex-direction:column;justify-content:center}
+#s2 .kicker{color:var(--bordeaux)}
+#s2 h2{font-family:Play;font-weight:500;font-size:56px;line-height:1.16;margin-top:34px;letter-spacing:-.005em;white-space:nowrap}
+#s2 h2 .it{color:var(--bordeaux)}
+#s2 .hl{margin-top:34px;align-self:flex-start;position:relative;font-weight:800;font-size:34px;color:var(--ink);padding:6px 4px}
+#s2 .hl b{position:absolute;left:0;right:0;bottom:4px;height:14px;background:rgba(210,180,140,.55);transform-origin:left;z-index:0}
+#s2 .hl span{position:relative;z-index:1}
+#s2 .sep{height:1px;background:var(--line);width:560px;margin:38px 0 26px;transform-origin:left}
+#s2 .row{display:flex;gap:14px;align-items:center;font-size:23px;font-weight:500;color:var(--ink2)}
+
+/* S3 avant/apres */
+#s3{background:#000}
+#s3 .after{clip-path:inset(0 0 0 100%)}
+#s3 .div{top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.35)}
+#s3 .knob{top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#s3 .lab{top:64px;padding:16px 26px;border-radius:14px;background:rgba(20,18,18,.58);backdrop-filter:blur(8px);color:#fff}
+#s3 .lab small{display:block;font-weight:700;font-size:14px;letter-spacing:.34em;color:var(--champ)}
+#s3 .lab span{display:block;font-family:Play;font-style:italic;font-weight:500;font-size:38px;margin-top:4px}
+#s3 .grad{position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,12,12,.9) 0%,rgba(14,12,12,.62) 30%,rgba(14,12,12,.15) 55%,rgba(14,12,12,0) 70%)}
+#s3 .cap{left:0;right:0;bottom:104px;text-align:center;color:#fff}
+#s3 .cap .eyebrow{color:var(--champ)}
+#s3 .cap h3{font-family:Play;font-weight:500;font-size:84px;line-height:1.1;margin-top:20px}
+
+/* S4 engagements */
+#s4{background:var(--ivory)}
+#s4 .arch{left:132px;top:96px;width:600px;height:888px;border-radius:300px 300px 26px 26px;overflow:hidden}
+#s4 .arch img{object-position:42% 50%}
+#s4 .txt{left:840px;top:0;bottom:0;width:960px;display:flex;flex-direction:column;justify-content:center}
+#s4 .kicker{color:var(--bordeaux)}
+#s4 h2{font-family:Play;font-weight:500;font-size:66px;line-height:1.12;margin-top:28px}
+#s4 h2 .it{color:var(--bordeaux)}
+#s4 .list{margin-top:50px}
+#s4 .item{display:grid;grid-template-columns:110px 1fr;align-items:start;padding:30px 0;border-top:1px solid var(--line);position:relative}
+#s4 .item .n{font-family:Play;font-style:italic;font-weight:500;font-size:46px;color:var(--bordeaux);line-height:1}
+#s4 .item h4{font-weight:800;font-size:30px;line-height:1.15}
+#s4 .item p{font-size:22px;color:var(--ink2);margin-top:8px}
+#s4 .bline{position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ink);transform-origin:left}
+
+/* S5 prix */
+#s5{background:#141213}
+#s5 .bgimg{filter:blur(7px) brightness(.32) saturate(.9)}
+#s5 .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(126,10,30,.28) 0%,rgba(20,18,19,0) 55%),radial-gradient(ellipse at center,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+#s5 .c{left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+#s5 .kicker{color:var(--champ);font-size:22px;letter-spacing:.5em}
+#s5 .price{display:flex;align-items:baseline;gap:26px;margin-top:22px}
+#s5 .digits{font-family:Play;font-weight:600;font-size:224px;line-height:1;display:flex;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+#s5 .digits span{display:inline-block;width:.6em;text-align:center}
+#s5 .digits span.sp{width:.24em}
+#s5 .cur{font-weight:800;font-size:54px;color:var(--champ);letter-spacing:.04em}
+#s5 .rule{width:180px;height:2px;background:var(--champ);margin:40px 0 34px;transform-origin:center}
+#s5 .sub{font-size:34px;font-weight:500;color:rgba(255,255,255,.9)}
+#s5 .pill{margin-top:40px;padding:14px 30px;border-radius:100px;background:var(--bordeaux);font-weight:800;font-size:19px;letter-spacing:.24em;text-transform:uppercase}
+#s5 .legal{left:0;right:0;bottom:46px;text-align:center;font-weight:600;font-size:16px;letter-spacing:.14em;color:rgba(255,255,255,.62);display:flex;justify-content:center;gap:12px;align-items:center}
+
+/* S6 outro */
+#s6{background:var(--ivory)}
+#s6 .ring{left:50%;top:50%;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;border:1px solid rgba(210,180,140,.45)}
+#s6 .ring2{left:50%;top:50%;width:1900px;height:1900px;margin:-950px 0 0 -950px;border-radius:50%;border:1px solid rgba(210,180,140,.28)}
+#s6 .c{left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#s6 .logo{width:430px}
+#s6 h3{font-family:Play;font-style:italic;font-weight:500;font-size:70px;color:var(--bordeaux);margin-top:30px;line-height:1.05}
+#s6 .slogan{font-size:25px;font-weight:500;color:var(--ink2);margin-top:12px;letter-spacing:.02em}
+#s6 .contacts{display:flex;gap:22px;margin-top:44px}
+#s6 .ct{display:flex;align-items:center;gap:14px;padding:16px 30px 16px 16px;border-radius:100px;border:1.5px solid var(--ink);font-weight:700;font-size:27px;background:#fff}
+#s6 .ct .ic{width:42px;height:42px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+#s6 .soc{display:flex;gap:16px;margin-top:28px}
+#s6 .soc div{width:54px;height:54px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+#s6 .cta{margin-top:34px;padding:20px 44px;border-radius:100px;background:var(--bordeaux);color:#fff;font-weight:800;font-size:24px;letter-spacing:.04em;box-shadow:0 14px 34px rgba(162,11,37,.28);display:flex;gap:14px;align-items:center}
+#s6 .legal{left:0;right:0;bottom:38px;text-align:center;font-weight:600;font-size:15px;letter-spacing:.14em;color:var(--ink2)}
+
+/* curtain */
+#curtain{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+#curtain .p1{position:absolute;inset:0;background:var(--champ)}
+#curtain .p2{position:absolute;inset:0;background:var(--bordeaux)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene" id="s1">
+    <img class="cover" id="s1img" src="assets/finie.webp">
+    <div class="shade" id="s1shade"></div><div class="shade2" id="s1shade2"></div>
+    <div class="abs txt">
+      <div class="eyebrow kicker" id="s1k">TP N'SIKAN &nbsp;—&nbsp; PROJET ESPOIR</div>
+      <div class="lavilla" id="s1l">LA VILLA</div>
+      <div class="name mask"><span id="s1n">{{VILLA}}</span></div>
+      <div class="rule" id="s1r"></div>
+      <div class="tag" id="s1t">Un cadre de vie élégant,<br>pensé pour votre famille.</div>
+      <div class="badge" id="s1b"><span class="chk">{{CHECK}}</span>Promoteur immobilier agréé</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="abs photo" id="s2ph"><img class="cover" id="s2img" src="assets/gros_oeuvre.webp"></div>
+    <div class="abs chip" id="s2chip"><i></i>Villa {{VILLA}} <em>· Gros œuvre</em></div>
+    <div class="abs txt">
+      <div class="eyebrow kicker" id="s2k">Étape 01 &nbsp;—&nbsp; Le gros œuvre</div>
+      <h2>
+        <span class="mask"><span id="s2h1">Nous vous accompagnons</span></span>
+        <span class="mask"><span id="s2h2">dans la réalisation de</span></span>
+        <span class="mask"><span id="s2h3">votre <span class="it">projet immobilier</span></span></span>
+      </h2>
+      <div class="hl" id="s2hl"><b id="s2hlb"></b><span>jusqu'au gros œuvre.</span></div>
+      <div class="sep" id="s2sep"></div>
+      <div class="row" id="s2row"><span class="chk">{{CHECK}}</span>Un suivi sérieux, étape par étape.</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s3">
+    <img class="cover" id="s3a" src="assets/gros_oeuvre.webp">
+    <img class="cover after" id="s3b" src="assets/finie.webp">
+    <div class="grad" id="s3grad"></div>
+    <div class="abs lab" id="s3la" style="left:64px"><small>AVANT</small><span>Gros œuvre</span></div>
+    <div class="abs lab" id="s3lb" style="right:64px;text-align:right"><small>APRÈS</small><span>Villa {{VILLA}}</span></div>
+    <div class="abs div" id="s3div"><div class="abs knob">{{ARROWS}}</div></div>
+    <div class="abs cap">
+      <div class="eyebrow" id="s3ck">Villa {{VILLA}}</div>
+      <h3><span class="mask"><span id="s3c1">Votre rêve immobilier</span></span><span class="mask"><span id="s3c2" class="it">prend forme.</span></span></h3>
+    </div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="abs arch" id="s4arch"><img class="cover" id="s4img" src="assets/finie.webp"></div>
+    <div class="abs txt">
+      <div class="eyebrow kicker" id="s4k">Nos engagements</div>
+      <h2><span class="mask"><span id="s4h1">Pourquoi choisir la</span></span><span class="mask"><span id="s4h2" class="it">Villa {{VILLA}} ?</span></span></h2>
+      <div class="list">
+        <div class="item" id="s4i1"><div class="bline" id="s4l1"></div><div class="n">01</div><div><h4>Accompagnement personnalisé</h4><p>Un interlocuteur dédié à chaque étape de votre projet.</p></div></div>
+        <div class="item" id="s4i2"><div class="bline" id="s4l2"></div><div class="n">02</div><div><h4>Sécurité et fiabilité</h4><p>Un promoteur immobilier agréé par l'État.</p></div></div>
+        <div class="item" id="s4i3"><div class="bline" id="s4l3"></div><div class="n">03</div><div><h4>Un investissement durable</h4><p>Bâtissez un patrimoine solide pour votre famille.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="s5">
+    <img class="cover bgimg" id="s5img" src="assets/finie.webp">
+    <div class="vig"></div>
+    <div class="abs c">
+      <div class="eyebrow kicker" id="s5k">À partir de</div>
+      <div class="price" id="s5p"><div class="digits" id="s5d"></div><div class="cur" id="s5cur">F CFA</div></div>
+      <div class="rule" id="s5r"></div>
+      <div class="sub" id="s5s">Apport initial pour concrétiser votre projet.</div>
+      <div class="pill" id="s5pill">Devenez propriétaire</div>
+    </div>
+    <div class="abs legal" id="s5legal"><span class="chk" style="width:24px;height:24px">{{CHECK}}</span>{{LEGAL}}</div>
+  </section>
+
+  <section class="scene" id="s6">
+    <div class="abs ring" id="s6r1"></div><div class="abs ring2" id="s6r2"></div>
+    <div class="abs c">
+      <img class="logo" id="s6logo" src="assets/logo.png">
+      <h3 id="s6h">Villa {{VILLA}}</h3>
+      <div class="slogan" id="s6s">Votre rêve immobilier prend forme.</div>
+      <div class="contacts">
+        <div class="ct" id="s6c1"><span class="ic">{{PHONE_IC}}</span>{{PHONE}}</div>
+        <div class="ct" id="s6c2"><span class="ic">{{MAIL_IC}}</span>{{EMAIL}}</div>
+      </div>
+      <div class="soc"><div id="s6so1">{{FB}}</div><div id="s6so2">{{YT}}</div><div id="s6so3">{{IG}}</div><div id="s6so4">{{TT}}</div></div>
+      <div class="cta" id="s6cta">Contactez-nous dès aujourd'hui {{ARROW_R}}</div>
+    </div>
+    <div class="abs legal" id="s6legal">{{LEGAL}}</div>
+  </section>
+
+  <div id="curtain"><div class="p1" id="cp1"></div><div class="p2" id="cp2"></div></div>
+</div>
+
+<script>
+const CUTS=[16.8,24.3,34.05,39.95,46.65];
+const PRICE={{PRICE}};
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const oC=x=>1-Math.pow(1-x,3);
+const oE=x=>x>=1?1:1-Math.pow(2,-10*x);
+const ioC=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const ioQ=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+function st(id,o){const e=typeof id==='string'?$(id):id;for(const k in o)e.style[k]=o[k];}
+// fade + rise
+function rise(id,t,a,d=.7,dy=26){const p=oC(P(t,a,a+d));st(id,{opacity:p,transform:`translateY(${(1-p)*dy}px)`});}
+// masked line reveal
+function line(id,t,a,d=.9){const p=oE(P(t,a,a+d));st(id,{transform:`translateY(${(1-p)*110}%)`});}
+function scaleX(id,t,a,d=.8){const p=ioC(P(t,a,a+d));st(id,{transform:`scaleX(${p})`});}
+function show(id,on){$(id).style.visibility=on?'visible':'hidden';}
+function digits(v){
+  const s=Math.round(v).toLocaleString('fr-FR').replace(/\s| | /g,' ');
+  return s.split('').map(c=>c===' '?'<span class="sp"></span>':`<span>${c}</span>`).join('');
+}
+window.seek=function(t){
+  const sc=[[9.5,CUTS[0]],[CUTS[0],CUTS[1]],[CUTS[1],CUTS[2]],[CUTS[2],CUTS[3]],[CUTS[3],CUTS[4]],[CUTS[4],99]];
+  sc.forEach((r,i)=>show('s'+(i+1),t>=r[0]&&t<r[1]));
+
+  // ---------- S1 HERO
+  {const a=9.5,b=CUTS[0];
+   const rv=ioQ(P(t,a+.05,a+1.15));
+   st('s1img',{clipPath:`inset(0 0 0 ${(1-rv)*100}%)`,transform:`scale(${1.08-0.06*P(t,a,b)}) translateX(${-20+40*P(t,a,b)}px)`});
+   st('s1shade',{opacity:oC(P(t,a+.7,a+1.6))});st('s1shade2',{opacity:oC(P(t,a+.7,a+1.6))});
+   rise('s1k',t,a+1.0);rise('s1l',t,a+1.2);line('s1n',t,a+1.35,1.1);
+   scaleX('s1r',t,a+2.0,.9);rise('s1t',t,a+2.3);rise('s1b',t,a+2.8);}
+
+  // ---------- S2 GROS OEUVRE
+  {const a=CUTS[0],b=CUTS[1];
+   const rv=ioQ(P(t,a+.25,a+1.25));
+   st('s2ph',{clipPath:`inset(${(1-rv)*100}% 0 0 0 round 30px)`});
+   st('s2img',{transform:`scale(${1.07-0.07*P(t,a,b)})`});
+   rise('s2k',t,a+.6);line('s2h1',t,a+.8);line('s2h2',t,a+.95);line('s2h3',t,a+1.1);
+   rise('s2hl',t,a+1.6);scaleX('s2hlb',t,a+1.9,.7);
+   scaleX('s2sep',t,a+2.2,.9);rise('s2row',t,a+2.5);
+   rise('s2chip',t,a+1.8,.7,20);}
+
+  // ---------- S3 AVANT / APRES
+  {const a=CUTS[1],b=CUTS[2];
+   const kb=1.12-0.08*P(t,a,b);
+   st('s3a',{transform:`scale(${kb})`});
+   // divider path: right edge -> middle (hold) -> left edge
+   let x=1;
+   if(t<a+1.4)x=1; else if(t<a+3.1)x=1-0.5*ioC(P(t,a+1.4,a+3.1)); else if(t<a+4.1)x=.5; else x=.5-.5*ioC(P(t,a+4.1,a+5.9));
+   st('s3b',{transform:`scale(${kb})`,clipPath:`inset(0 0 0 ${x*100}%)`});
+   const divIn=oC(P(t,a+.9,a+1.4)), divOut=1-oC(P(t,a+5.8,a+6.2));
+   st('s3div',{left:`${x*1920}px`,opacity:divIn*divOut});
+   st('s3la',{opacity:oC(P(t,a+.7,a+1.3))*(1-oC(P(t,a+5.0,a+5.5))),transform:`translateY(${(1-oC(P(t,a+.7,a+1.3)))*-16}px)`});
+   st('s3lb',{opacity:oC(P(t,a+1.8,a+2.4))*(1-oC(P(t,a+6.0,a+6.4))),transform:`translateY(${(1-oC(P(t,a+1.8,a+2.4)))*-16}px)`});
+   st('s3grad',{opacity:oC(P(t,a+6.1,a+7.0))});
+   rise('s3ck',t,a+6.4);line('s3c1',t,a+6.6,1);line('s3c2',t,a+6.85,1);}
+
+  // ---------- S4 ENGAGEMENTS
+  {const a=CUTS[2],b=CUTS[3];
+   const rv=ioQ(P(t,a+.25,a+1.2));
+   st('s4arch',{clipPath:`inset(${(1-rv)*100}% 0 0 0 round 300px 300px 26px 26px)`});
+   st('s4img',{transform:`scale(${1.5-0.08*P(t,a,b)})`});
+   rise('s4k',t,a+.5);line('s4h1',t,a+.65);line('s4h2',t,a+.8);
+   [1,2,3].forEach((k,i)=>{rise('s4i'+k,t,a+1.35+i*.38,.7,22);scaleX('s4l'+k,t,a+1.35+i*.38,1.0);});}
+
+  // ---------- S5 PRIX
+  {const a=CUTS[3],b=CUTS[4];
+   st('s5img',{transform:`scale(${1.15-0.08*P(t,a,b)})`});
+   rise('s5k',t,a+.45);
+   const cp=oC(P(t,a+.6,a+2.2));
+   const v=Math.round(PRICE*cp/50000)*50000;
+   $('s5d').innerHTML=digits(v);
+   rise('s5p',t,a+.55,.6,30);
+   rise('s5cur',t,a+1.2,.6,0);
+   scaleX('s5r',t,a+2.1,.8);rise('s5s',t,a+2.3);rise('s5pill',t,a+2.8,.6,16);rise('s5legal',t,a+3.1,.7,10);}
+
+  // ---------- S6 OUTRO
+  {const a=CUTS[4];
+   const g=P(t,a,a+7.6);
+   st('s6r1',{transform:`scale(${.9+.1*oC(P(t,a,a+3))})`,opacity:oC(P(t,a+.3,a+1.5))});
+   st('s6r2',{transform:`scale(${.92+.08*oC(P(t,a,a+3.4))})`,opacity:oC(P(t,a+.5,a+1.8))});
+   {const p=oC(P(t,a+.45,a+1.25));st('s6logo',{opacity:p,transform:`scale(${.94+.06*p+.02*g})`});}
+   rise('s6h',t,a+.9);rise('s6s',t,a+1.1);
+   rise('s6c1',t,a+1.5,.6,18);rise('s6c2',t,a+1.65,.6,18);
+   [1,2,3,4].forEach((k,i)=>{const p=oC(P(t,a+2.0+i*.1,a+2.5+i*.1));st('s6so'+k,{opacity:p,transform:`scale(${.6+.4*p})`});});
+   rise('s6cta',t,a+2.5,.7,18);rise('s6legal',t,a+2.9,.7,8);}
+
+  // ---------- CURTAIN transitions (synced to original whooshes)
+  let cv=false;
+  for(const T of CUTS){
+    if(t>=T-.42&&t<T+.5){cv=true;
+      let x1,x2;
+      if(t<T){const p=P(t,T-.42,T);x1=100*(1-ioC(cl(p*1.15)));x2=100*(1-ioC(cl(p*1.15-.15)));}
+      else{const p=P(t,T,T+.5);x1=-100*ioC(cl(p*1.15-.15));x2=-100*ioC(cl(p*1.15));}
+      st('cp1',{transform:`translateX(${x1}%)`});st('cp2',{transform:`translateX(${x2}%)`});
+    }
+  }
+  show('curtain',cv);
+};
+window.seek(9.5);
+</script>
+</body>
+</html>
