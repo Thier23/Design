@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HAFIZ-TECH – Affiches campagne</title>
+<style>
+@font-face{font-family:POP;font-weight:900;font-style:italic;src:url(assets/fonts/poppins-latin-900-italic.woff2)}
+@font-face{font-family:BC;font-weight:900;src:url(assets/fonts/barlow-condensed-latin-900-normal.woff2)}
+@font-face{font-family:IDL;src:url(assets/fonts/InterDisplay-Light.otf)}
+@font-face{font-family:ID;font-weight:500;src:url(assets/fonts/InterDisplay-Medium.otf)}
+@font-face{font-family:ID;font-weight:600;src:url(assets/fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:ID;font-weight:700;src:url(assets/fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:ID;font-weight:800;src:url(assets/fonts/InterDisplay-ExtraBold.otf)}
+:root{--cyan:#50C4FF;--ink:#0A1F5C}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:ID,sans-serif;color:#fff}
+.poster{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:40px}
+.abs{position:absolute}
+.grain{position:absolute;inset:-100px;opacity:.06;mix-blend-mode:overlay;background-size:220px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+/* ============ AFFICHE 1 : style vitrine néon ============ */
+#a1{background:radial-gradient(700px 600px at 50% 72%,#3E8EF2 0%,#1E52D8 35%,#0E2A86 70%,#061543 100%)}
+#a1 .rays{left:-460px;top:-200px;width:2000px;height:2000px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(150,210,255,.08) 0deg 3deg,rgba(0,0,0,0) 3deg 11deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 8%,rgba(0,0,0,0) 70%);mask-image:radial-gradient(closest-side,#000 8%,rgba(0,0,0,0) 70%)}
+#a1 .logo{left:380px;width:320px;top:46px}
+#a1 .logo img{width:100%;display:block}
+#a1 .hl{left:0;right:0;top:150px;text-align:center;font-family:POP;font-weight:900;font-style:italic;font-size:70px;line-height:1.04;letter-spacing:-.01em;
+  filter:drop-shadow(0 6px 0 rgba(4,20,80,.55)) drop-shadow(0 16px 26px rgba(0,8,40,.45))}
+#a1 .hl span{display:block}
+#a1 .hl .c{background:linear-gradient(180deg,#D6F4FF,#5CC8FF 55%,#2A8FE6);-webkit-background-clip:text;background-clip:text;color:transparent}
+#a1 .row{left:40px;right:40px;top:352px;height:330px;perspective:1400px}
+.card{position:absolute;top:0;width:184px;height:290px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(150,200,255,.07));
+  border:2.5px solid rgba(215,238,255,.95);box-shadow:0 0 0 1px rgba(120,200,255,.5),0 0 26px rgba(110,190,255,.9),0 0 70px rgba(40,120,255,.55),inset 0 0 28px rgba(170,215,255,.35)}
+.card .im{position:absolute;left:10px;right:10px;top:16px;height:190px;display:flex;align-items:center;justify-content:center}
+.card .im img{max-width:100%;max-height:100%;filter:drop-shadow(0 14px 14px rgba(0,8,40,.5))}
+.card .pl{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap;padding:10px 18px;border-radius:30px;font-size:21px;font-weight:700;
+  background:linear-gradient(180deg,#3C8CFF,#143A9E);box-shadow:0 8px 18px rgba(0,10,60,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+#a1 .beam{left:400px;width:280px;top:612px;height:70px;background:linear-gradient(0deg,rgba(150,220,255,.55),rgba(150,220,255,0));clip-path:polygon(30% 100%,70% 100%,100% 0,0 0);filter:blur(4px);mix-blend-mode:screen}
+#a1 .halo{left:540px;top:652px;width:260px;height:70px;margin-left:-130px;border-radius:50%;border:3px solid rgba(170,230,255,.95);box-shadow:0 0 18px rgba(100,200,255,1),inset 0 0 14px rgba(100,200,255,.8)}
+#a1 .halo.h2{top:638px;width:200px;height:54px;margin-left:-100px;opacity:.7}
+#a1 .halo.h3{top:664px;width:320px;height:86px;margin-left:-160px;opacity:.45}
+#a1 .glow{left:190px;top:820px;width:700px;height:700px;border-radius:50%;background:radial-gradient(closest-side,rgba(190,230,255,.7),rgba(80,160,255,.2) 55%,rgba(0,0,0,0))}
+#a1 .man{left:338px;bottom:122px;height:545px}
+#a1 .man img{height:100%;display:block;filter:drop-shadow(0 0 30px rgba(120,200,255,.35)) drop-shadow(0 30px 40px rgba(0,8,40,.45))}
+#a1 .acc{filter:drop-shadow(0 26px 24px rgba(0,8,40,.55))}
+#a1 .acc img{width:100%;display:block}
+#a1 .serv{left:0;right:0;bottom:142px;text-align:center}
+#a1 .serv span{display:inline-block;padding:10px 26px;border-radius:30px;background:rgba(3,10,36,.55);border:1.5px solid rgba(180,220,255,.45);font-size:22px;font-weight:700;letter-spacing:.12em}
+#a1 .foot{left:0;right:0;bottom:0;height:122px;background:linear-gradient(180deg,#EEF4FF,#DCE7FB);display:flex;align-items:center;justify-content:center;gap:28px;color:var(--ink)}
+#a1 .foot .it{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800}
+#a1 .foot .it small{display:block;font-size:20px;font-weight:600;color:#3A4566}
+#a1 .foot .sep{width:2px;height:62px;background:#9DB0D8}
+/* ============ AFFICHE 2 : style « commandez en un message » ============ */
+#a2{background:radial-gradient(900px 700px at 62% 56%,#3C8CFF 0%,#1E52D8 40%,#0F2F96 75%,#081E66 100%)}
+#a2 .floor{left:300px;top:1080px;width:820px;height:230px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,20,90,.6),rgba(5,20,90,.15) 60%,rgba(0,0,0,0))}
+#a2 .floor2{left:380px;top:1110px;width:660px;height:150px;border-radius:50%;border:2px solid rgba(160,215,255,.28)}
+#a2 .logo{left:64px;width:290px;top:58px}
+#a2 .logo img{width:100%;display:block}
+#a2 .h1{left:64px;top:170px;font-family:IDL;font-size:88px;line-height:1.0;letter-spacing:-.035em}
+#a2 .h1 b{font-family:ID;font-weight:800;color:#8FE0FF}
+#a2 .watch{left:780px;top:120px;width:220px;transform:rotate(14deg);filter:drop-shadow(0 30px 30px rgba(0,8,40,.5))}
+#a2 .watch img{width:100%;display:block}
+#a2 .h2{left:64px;top:470px;width:380px;font-family:IDL;font-size:58px;line-height:1.04;letter-spacing:-.03em}
+#a2 .h2 b{font-family:ID;font-weight:800}
+#a2 .promo{left:64px;top:760px;width:380px}
+#a2 .promo .v{font-family:BC;font-weight:900;font-size:84px;line-height:.92;text-transform:uppercase}
+#a2 .promo .v em{font-style:normal;color:#8FE0FF}
+#a2 .promo .s{font-size:19px;font-weight:700;letter-spacing:.08em;margin-top:12px;color:#DCEBFF}
+#a2 .buds{left:80px;top:990px;width:190px;transform:rotate(-10deg);filter:drop-shadow(0 24px 24px rgba(0,8,40,.5))}
+#a2 .buds img{width:100%;display:block}
+#a2 .phW{left:470px;top:350px;width:500px;height:880px;transform:perspective(1600px) rotateY(-12deg) rotateZ(-6deg);transform-origin:50% 50%}
+#a2 .cta{left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;border-radius:60px;border:2.5px solid rgba(255,255,255,.85);overflow:hidden;box-shadow:0 18px 40px rgba(0,8,40,.4)}
+#a2 .cta b{display:flex;align-items:center;gap:12px;padding:18px 30px;background:#fff;color:var(--ink);font-size:30px;font-weight:800;border-radius:60px}
+#a2 .cta span{padding:18px 34px 18px 26px;font-size:30px;font-weight:700}
+#a2 .addr{left:0;right:0;bottom:128px;text-align:center;font-size:22px;font-weight:600;color:rgba(230,240,255,.92)}
+/* téléphone WhatsApp (commun) */
+.ph{position:absolute;inset:0;border-radius:74px;padding:13px;background:linear-gradient(135deg,#d7dbf2,#454a72 30%,#272a43 60%,#a3a9d6);box-shadow:40px 60px 90px rgba(0,8,40,.55),0 0 0 2px rgba(255,255,255,.3)}
+.scr{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#0B141A}
+.scr:before{content:"";position:absolute;inset:0;opacity:.07;background-image:radial-gradient(#9fb3c8 1.2px,rgba(0,0,0,0) 1.4px);background-size:22px 22px}
+.sb{position:absolute;z-index:3;left:0;right:0;top:0;height:58px;background:#1F2C34;display:flex;justify-content:space-between;align-items:center;padding:10px 46px 0 54px;font-size:19px;font-weight:700;color:#e9edef}
+.isl{position:absolute;z-index:4;left:50%;top:14px;width:130px;height:36px;margin-left:-65px;border-radius:20px;background:#000}
+.hd{position:absolute;z-index:3;left:0;right:0;top:58px;height:86px;background:#1F2C34;display:flex;align-items:center;gap:12px;padding:0 20px;color:#e9edef}
+.hd .av{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
+.hd .av img{width:50px}
+.hd b{display:block;font-size:24px}.hd small{display:block;font-size:17px;color:#00A884}
+.ct{position:absolute;overflow:hidden;left:0;right:0;top:144px;bottom:90px;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.m{position:relative;max-width:82%;padding:11px 14px 24px;border-radius:18px;font-size:22px;line-height:1.28;color:#e9edef}
+.m.c{align-self:flex-end;background:#005C4B;border-top-right-radius:5px}
+.m.s{align-self:flex-start;background:#202C33;border-top-left-radius:5px}
+.m .t{position:absolute;right:11px;bottom:6px;font-size:14px;color:rgba(233,237,239,.6);display:flex;gap:3px;align-items:center}
+.m.img{padding:6px 6px 26px}.m.img .pi{width:330px;height:170px;border-radius:12px;background:linear-gradient(160deg,#eef2fa,#c9d4ea);display:grid;place-items:center}
+.m.img .pi img{width:88%}.m.img .cp{padding:8px 8px 0;font-size:20px}
+.m.loc{padding:6px 6px 26px}.m.loc .mp{position:relative;width:330px;height:150px;border-radius:12px;overflow:hidden;background:#1d2b4a}
+.m.loc .mp img{position:absolute;width:1792px;left:-650px;top:-1165px;filter:grayscale(1) invert(1) brightness(.85)}
+.m.loc .mp i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-24px 0 0 -14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e53935;box-shadow:0 0 0 5px rgba(229,57,53,.25)}
+.m.loc .cp{padding:8px 8px 0;font-size:19px}.m.loc .cp b{display:block;font-size:21px}
+.ib{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:center;gap:10px;padding:0 14px 14px}
+.ib .f{flex:1;height:56px;border-radius:30px;background:#202C33;display:flex;align-items:center;padding:0 20px;font-size:21px;color:#8696a0}
+.ib .s{width:56px;height:56px;border-radius:50%;background:#00A884;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- ================= AFFICHE 1 ================= -->
+<div class="poster" id="a1">
+  <div class="abs rays"></div>
+  <div class="abs glow"></div>
+  <div class="abs logo"><img src="assets/logo_hafiz_tech_blanc.png" alt="HAFIZ-TECH"></div>
+  <div class="abs hl"><span>Vos appareils high-tech,</span><span class="c">chez nous dès aujourd’hui !</span></div>
+  <div class="abs row" id="row"></div>
+  <div class="abs beam"></div>
+  <div class="abs halo h3"></div><div class="abs halo"></div><div class="abs halo h2"></div>
+  <div class="abs man"><img src="assets/p/homme_blazer.png" alt=""></div>
+  <div class="abs acc" style="left:92px;top:950px;width:200px;transform:rotate(-8deg)"><img src="assets/p/apple_airpods5.png" alt=""></div>
+  <div class="abs acc" style="left:770px;top:930px;width:250px;transform:rotate(6deg)"><img src="assets/p/samsung_watch_ultra2.png" alt=""></div>
+  <div class="abs serv"><span>VENTE · RÉPARATION · ACCESSOIRES</span></div>
+  <div class="abs foot">
+    <div class="it">__WA__<div>07 07 97 62 94<small>01 01 01 28 95</small></div></div>
+    <div class="sep"></div>
+    <div class="it">__PIN__<div>Gare SAMSUNG Treichville<small>Box&nbsp;315‑316</small></div></div>
+  </div>
+  <div class="grain"></div>
+</div>
+<!-- ================= AFFICHE 2 ================= -->
+<div class="poster" id="a2">
+  <div class="abs floor"></div><div class="abs floor2"></div>
+  <div class="abs logo"><img src="assets/logo_hafiz_tech_blanc.png" alt="HAFIZ-TECH"></div>
+  <div class="abs watch"><img src="assets/p/apple_watch_ultra4.png" alt=""></div>
+  <div class="abs h1">Commandez<br><b>en un message.</b></div>
+  <div class="abs h2">Tout Apple<br>&amp; Samsung,<br><b>à Treichville.</b></div>
+  <div class="abs promo"><div class="v">Vente <em>·</em><br>Réparation</div><div class="s" style="white-space:nowrap">ACCESSOIRES · SUIVI APRÈS‑VENTE</div></div>
+  <div class="abs buds"><img src="assets/p/apple_airpods5.png" alt=""></div>
+  <div class="abs phW"><div class="ph"><div class="scr">
+    <div class="sb"><span>9:41</span><span>●●●</span></div><div class="isl"></div>
+    <div class="hd">__BACK__<div class="av"><img src="assets/logo_hafiz_tech.png" alt=""></div><div><b>HAFIZ-TECH</b><small>en ligne</small></div></div>
+    <div class="ct">
+      <div class="m c">Bonjour, l’iPhone 18 Pro est disponible ?<span class="t">09:41 __CHK__</span></div>
+      <div class="m s img"><div class="pi"><img src="assets/p/apple_iphone18pro.png" alt=""></div><div class="cp">Oui ! Disponible en 4 coloris.</div><span class="t">09:41</span></div>
+      <div class="m s">On reste disponibles après l’achat, et notre atelier répare sur place.<span class="t">09:42</span></div>
+      <div class="m s loc"><div class="mp"><img src="assets/map_treichville.png" alt=""><i></i></div><div class="cp"><b>HAFIZ-TECH</b>Gare SAMSUNG Treichville · Box&nbsp;315‑316</div><span class="t">09:42</span></div>
+      <div class="m c">J’arrive !<span class="t">09:43 __CHK__</span></div>
+    </div>
+    <div class="ib"><div class="f">Message</div><div class="s">__SEND__</div></div>
+  </div></div></div>
+  <div class="abs cta"><b>__WA2__Commandez sur WhatsApp</b><span>07 07 97 62 94</span></div>
+  <div class="grain"></div>
+</div>
+<script>
+const WA=(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M12 2.2a9.7 9.7 0 00-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1012 2.2zm0 1.7a8 8 0 11-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0112 3.9z"/><path fill="${c}" d="M9 7.2c.2 0 .4 0 .6.4l.9 2c.1.2 0 .4-.1.6l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.7c.2-.2.4-.2.6-.1l2 .9c.3.1.4.3.4.6-.1 1-.9 1.9-2 1.9C11 16.3 7.7 13 7.7 9.3c0-1.1.8-2 1.3-2.1z"/></svg>`;
+const PIN='<svg width="46" height="46" viewBox="0 0 24 24"><path fill="#1E4FD0" d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.6A2.6 2.6 0 1112 6.4a2.6 2.6 0 010 5.2z"/></svg>';
+const CHK='<svg width="20" height="14" viewBox="0 0 26 18" fill="none" stroke="#53BDEB" stroke-width="2.4" stroke-linecap="round"><path d="M2 10l4 4 9-10"/><path d="M10 14l1 1 9-11"/></svg>';
+const BACK='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#e9edef" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const SEND='<svg width="26" height="26" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0012 0M12 17v4" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+document.body.innerHTML=document.body.innerHTML.replace('__WA__',WA(52,'#25A35A')).replace('__PIN__',PIN).replace('__WA2__',WA(36,'#25A35A')).replaceAll('__CHK__',CHK).replace('__BACK__',BACK).replace('__SEND__',SEND);
+const C=[['apple_iphone18pro.png','iPhone 18 Pro',18],['samsung_s26_series.png','Galaxy S26',9],['apple_watch_ultra4.png','Montres',0],['apple_airpods5.png','Écouteurs',-9],['samsung_z_flip8.png','Galaxy Z Flip8',-18]];
+document.getElementById('row').innerHTML=C.map(([f,l,r],i)=>`<div class="card" style="left:${i*196}px;transform:rotateY(${r}deg) translateY(${Math.abs(i-2)*-6}px)"><div class="im"><img src="assets/p/${f}" alt=""></div><div class="pl">${l}</div></div>`).join('');
+</script>
+</body>
+</html>
