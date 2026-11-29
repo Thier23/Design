@@ -136,12 +136,12 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
 
 <section class="scene" id="s2">
   <div class="abs hd"><h2><span class="mask"><span id="s2h1">Nous vous accompagnons dans la réalisation de votre <b>projet immobilier</b></span></span></h2><div class="ban" id="s2ban">jusqu'au gros œuvre.</div></div>
-  <div class="frame" id="s2f" style="left:450px;top:272px;width:1020px;height:680px"><img src="assets/gros_oeuvre.webp"></div>
-  <div class="pill co abs" id="s2c1" style="left:96px;top:420px"><span class="chk">{{CHECK}}</span>Un suivi sérieux</div>
-  <div class="pill co abs" id="s2c2" style="left:96px;top:540px"><span class="chk">{{CHECK}}</span>Étape par étape</div>
-  <div class="pill co abs" id="s2c3" style="left:1510px;top:640px"><span class="chk">{{CHECK}}</span>Structure solide</div>
-  <div class="abs dot" id="s2d1" style="left:442px;top:452px"></div>
-  <div class="abs dot" id="s2d2" style="left:1462px;top:672px"></div>
+  <div class="frame" id="s2f" style="left:511px;top:272px;width:899px;height:680px"><img src="assets/gros_oeuvre.webp"></div>
+  <div class="pill co abs" id="s2c1" style="left:156px;top:420px"><span class="chk">{{CHECK}}</span>Un suivi sérieux</div>
+  <div class="pill co abs" id="s2c2" style="left:156px;top:540px"><span class="chk">{{CHECK}}</span>Étape par étape</div>
+  <div class="pill co abs" id="s2c3" style="left:1450px;top:640px"><span class="chk">{{CHECK}}</span>Structure solide</div>
+  <div class="abs dot" id="s2d1" style="left:503px;top:452px"></div>
+  <div class="abs dot" id="s2d2" style="left:1402px;top:672px"></div>
   <div class="pill tag abs" id="s2tag" style="left:780px;top:976px">VILLA {{VILLA_UP}} · GROS ŒUVRE</div>
   <div class="sq" id="s2q1" style="left:1760px;top:240px;width:44px;height:44px;background:var(--red)"></div>
   <div class="sq" id="s2q2" style="left:180px;top:860px;width:34px;height:34px;background:var(--green)"></div>
@@ -257,7 +257,7 @@ window.seek=function(t){
   // S3 3D flip
   {const a=CUTS[1];
    rise('s3k',t,a+.3);line('s3t',t,a+.45,.8);
-   {const p=P(t,a+.6,a+1.5),e=oB(p);st('s3flip',{opacity:cl(p*3),transform:`scale(${.7+.3*e})`});}
+   {const p=P(t,a+.6,a+1.5),e=oB(p);const fw=ioC(P(t,a+3.4,a+4.5));const Wd=979+(1110-979)*fw;st('s3flip',{opacity:cl(p*3),transform:`scale(${.7+.3*e})`,width:Wd+'px',left:(960-Wd/2)+'px'});st('s3la',{left:(960-Wd/2+35)+'px'});st('s3lb',{left:(960-Wd/2+35)+'px'});}
    const f=ioC(P(t,a+3.4,a+4.5));
    st('s3card',{transform:`rotateY(${180*f}deg) scale(${1-.08*Math.sin(Math.PI*f)})`});
    {const p=oC(P(t,a+1.4,a+1.9));st('s3la',{opacity:p*(1-cl((f-.3)*4)),transform:`translateY(${(1-p)*-16}px)`});}
