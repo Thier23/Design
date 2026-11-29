@@ -262,7 +262,23 @@ document.fonts.ready.then(()=>{{
 </script>'''
     return page(body)
 
+# =====================================================================
+# 05 — LA DERNIÈRE PIÈCE en 3D (rendu Blender/Cycles : 3d/puzzle_scene.py)
+# =====================================================================
+def puzzle3d():
+    body = f'''<div class="abs" style="inset:0;background:url(3d/render_puzzle_2160x2700.png) center/cover"></div>
+<div class="abs" style="inset:0;background:radial-gradient(120% 95% at 55% 50%,rgba(0,0,0,0) 60%,rgba(40,30,25,.10))"></div>
+<img class="abs" src="assets/logo.png" style="right:72px;top:50px;width:200px">
+<div class="abs" style="left:80px;top:96px;display:flex;align-items:center;gap:14px;font:700 22px Pop;letter-spacing:5px;color:{INK}"><span style="width:40px;height:4px;background:{VE}"></span>DÉCEMBRE {A}</div>
+<div class="abs disp" style="left:74px;top:156px;font-size:146px;color:#111">La dernière<br>pièce<span style="color:{BX}">.</span></div>
+<div class="abs" style="left:80px;top:432px;font:600 34px Pop;color:#111">Le moment idéal pour <span style="color:{BX};font-weight:800">conclure</span>.</div>
+<div class="abs" style="left:420px;right:72px;top:1040px;color:#111">
+  <div class="disp" style="font-size:52px;line-height:1">Bon mois de décembre<span style="color:{BX}">.</span></div>
+  <div style="font:500 24px/1.45 Pop;color:#2A2624;margin-top:10px">Achat ou construction : terminez l’année en beauté et profitez de nos <b style="color:{BX};font-weight:700">dernières offres</b>.</div></div>
+<div class="abs" style="left:0;right:0;bottom:0;height:92px;background:{BX};display:flex;justify-content:center;align-items:center">{contacts("#fff", "#9BE07F", 25, 56)}</div>'''
+    return page(body)
+
 if __name__ == "__main__":
-    for name, fn in [("01_puzzle", puzzle), ("02_brique", brique), ("03_calendrier", calendrier), ("04_plan", plan)]:
+    for name, fn in [("01_puzzle", puzzle), ("02_brique", brique), ("03_calendrier", calendrier), ("04_plan", plan), ("05_puzzle_3d", puzzle3d)]:
         open(f"{name}.html", "w", encoding="utf-8").write(fn())
     print("ok")
