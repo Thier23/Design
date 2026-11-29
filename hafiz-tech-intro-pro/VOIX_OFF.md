@@ -1,4 +1,14 @@
-# Voix off narrative · Film HAFIZ-TECH 2026-2027 (65 s)
+# Voix off narrative · Film HAFIZ-TECH 2026-2027 (67 s)
+
+Version intégrée : `../HAFIZ-TECH_Film_Pro_2026-2027_VoixOff.mp4`, avec la voix de synthèse Kokoro (« ff_siwis », licence Apache 2.0).
+Fichiers par phrase : `vo_narratif/n1.wav` à `n9.wav`. Repères de pose : 4,1 · 9,6 · 21,8 · 31,8 · 40,3 · 44,6 · 49,8 · 56,0 · 63,9 s.
+Script intégré : « Il y a ce moment… » · « Chez HAFIZ-TECH, les dernières nouveautés sont là… » · « Et si votre cœur est Samsung… » ·
+« Un écran cassé ? Une batterie qui lâche ? Notre atelier s'en occupe, sur place. » · « Chargeurs, câbles, coques, écouteurs… » ·
+« Et après l'achat, on reste disponibles. Vous n'êtes jamais seul. » · « Retrouvez-nous à Treichville, gare Samsung, box 315. » ·
+« Le plus simple ? Écrivez-nous sur WhatsApp au 07 07 97 62 94. » · « HAFIZ-TECH. La technologie, en toute confiance. »
+
+---
+Texte de référence pour un enregistrement par un comédien :
 
 Objectif : donner envie de venir acheter chez HAFIZ-TECH, en racontant une histoire.
 Le texte ne lit pas ce qui est écrit à l'écran : l'image montre les produits, la voix donne l'émotion et la raison de choisir HAFIZ-TECH.
