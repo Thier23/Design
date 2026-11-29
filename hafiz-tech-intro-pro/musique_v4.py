@@ -2,7 +2,7 @@
 # 120 BPM, mesure = 2 s, progression F#m – D – A – E, calée sur le film v3 (64,3 s).
 # Sortie : musique_v4.wav (musique + effets sonores adoucis, sans voix off)
 import numpy as np, wave
-SR=48000; DUR=64.3; N=int(SR*DUR); rng=np.random.default_rng(11)
+SR=48000; DUR=65.6; N=int(SR*DUR); rng=np.random.default_rng(11)
 L=np.zeros(N); R=np.zeros(N)          # bus principal
 WL=np.zeros(N); WR=np.zeros(N)        # bus envoyé en réverbération
 NA,NS,SEG=6,5,1.8; T_A=9.0; T_SB=T_A+NA*SEG; T_S=T_SB+1.0; T_R=T_S+NS*SEG; T_AC=T_R+8.5; T_T=T_AC+4.2; T_M=T_T+5.2; T_G=T_M+5.2; T_C=T_G+1.2
@@ -116,7 +116,7 @@ def hook(t0,t1,g):
         b=bar_of(t); k=int(round((t%2.0)/.25))%8; m=HOOK[b][k]
         add(pluck(NOTE(m),.7,bright=1.6),t,g,pan=.1,wet=.4); add(pluck(NOTE(m-12),.5),t,g*.3,wet=.3)
         t+=.25
-hook(T_C+.0,DUR-1.5,.11); hook(T_A+3.6,T_A+7.6,.06)
+hook(T_C+.0,DUR-1.5,.08); hook(T_A+3.6,T_A+7.6,.06)
 # transitions musicales
 add(swell(4.0),0,.6,wet=.5); add(riser(1.5),5.5,.5); add(riser(1.0),T_SB,.4); add(riser(2.0),T_G-2.0,.5); add(riser(1.0),T_R-1.0,.3)
 for k in range(8): add(clap(),T_G-1.0+k*.125,.25+k*.06,wet=.2)       # roulement avant la mosaïque
@@ -161,10 +161,18 @@ add(bell(1046,2.2),T_T+.05,.15,wet=.5)
 add(whoosh(.8,300,2000),T_M,.25*FX); add(whoosh(.3,3000,500),T_M+.8,.3*FX); add(thud(),T_M+1.05,.6); add(bell(1760,1.2),T_M+1.08,.16,wet=.5)
 for i in range(12): add(tick(900+120*(i%6)),T_G+i*.06,.2,(i%3-1)*.5)
 add(impact(1.4,.9),T_G+.7,.6*FX); add(impact(3.0,1.0),T_C,.7*FX,wet=.3); add(bell(1318,3),T_C+.05,.22,wet=.5)
-for (ta,tb) in [(T_C+1.9,T_C+6.4),(T_C+6.5,T_C+7.6)]:
-    for k in range(19): add(key(),ta+(tb-ta)*k/19,.18,(k%2-.5)*.3)
-    add(ring(.8),ta,.18)
-add(thud(),T_C+7.6,.3)
+def pop(f=1200): x=tt(.12); return np.sin(2*np.pi*f*x*(1+.5*np.exp(-x*40)))*np.exp(-x*30)*.6
+def swoosh(): return whoosh(.22,600,5000)
+# conversation : frappe, envoi, réception
+CL=[(.7,1.8),(4.3,5.3),(7.8,8.3)]; RECV=[2.9,3.7,6.4,7.3]
+for (ta,tb) in CL:
+    n=int((tb-ta)/.07)
+    for k in range(n): add(key(),T_C+ta+k*.07,.14,(k%2-.5)*.2)
+    add(swoosh(),T_C+tb-.05,.25); add(pop(1500),T_C+tb,.3)
+for tr in RECV: add(pop(880),T_C+tr,.32); add(pop(1320),T_C+tr+.06,.2)
+for (ta,tb) in [(T_C+9.5,T_C+10.3),(T_C+9.9,T_C+10.7)]:
+    for k in range(10): add(key(),ta+(tb-ta)*k/10,.12)
+add(tick(1500),T_C+9.4,.3); add(bell(1976,1.5),T_C+10.5,.18,wet=.5)
 # ---------------- mix : réverbération + pompage + master ----------------
 ir=tt(2.6); irn=rng.standard_normal((2,len(ir)))*np.exp(-ir*2.6); irn[:,0]=0; irn/=np.sqrt((irn**2).sum(1,keepdims=True))
 def conv(x,h): n=len(x)+len(h); return np.fft.irfft(np.fft.rfft(x,n)*np.fft.rfft(h,n),n)[:len(x)]
