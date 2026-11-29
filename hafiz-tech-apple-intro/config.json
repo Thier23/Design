@@ -1,10 +1,13 @@
 {
-  "boutique": "Waliya Store",
-  "logo_ligne1": "WALIYA",
-  "logo_ligne2": "STORE",
-  "whatsapp": "+000 00 000 00 00",
-  "adresse": "Votre adresse, Ville",
-  "instagram": "@waliyastore",
+  "boutique": "HAFIZ-TECH",
+  "whatsapp": [
+    "+225 07 07 97 62 94",
+    "+225 01 01 01 28 95"
+  ],
+  "adresse": [
+    "Gare Samsung, Treichville",
+    "Box 315-316"
+  ],
   "accroche": [
     "L'attente",
     "est enfin",
@@ -12,7 +15,7 @@
   ],
   "sous_titre": [
     "Les nouveautés Apple 2026",
-    "sont arrivées chez Waliya Store."
+    "sont arrivées chez HAFIZ-TECH."
   ],
   "titre_grille": [
     "Tout l'univers Apple,",
@@ -23,7 +26,7 @@
     "vous attendent."
   ],
   "bouton": "Commandez sur WhatsApp",
-  "mention_legale": "Apple, iPhone, AirPods, Apple Watch et MagSafe sont des marques d'Apple Inc. Illustrations non contractuelles.",
+  "mention_legale": "Apple, iPhone, Mac, MacBook, AirPods, Apple Watch et MagSafe sont des marques d'Apple Inc. Illustrations non contractuelles.",
   "produits": [
     {
       "art": "iphone",
@@ -36,6 +39,12 @@
       "nom": "iPhone Duo",
       "court": "iPhone Duo",
       "detail": "Le tout premier iPhone pliable"
+    },
+    {
+      "art": "macbook",
+      "nom": "MacBook Pro",
+      "court": "MacBook Pro",
+      "detail": "Pour travailler et créer sans limite"
     },
     {
       "art": "airpods",
