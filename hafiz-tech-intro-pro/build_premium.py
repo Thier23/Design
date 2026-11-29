@@ -23,24 +23,24 @@ NEW_HTML='''
   <div id="samP"></div>
  </div>
  <div class="sc" id="NEO">
-  <div class="abs" id="neoH"><div class="mask"><span>NOS SERVICES</span></div></div>
+  <div class="abs" id="neoH"><div class="mask"><span>Et si un jour il vous lâche…</span></div><div class="mask"><span><b>on est là.</b></span></div></div>
   <div id="neoC"></div>
  </div>
  <div class="sc" id="END">
   <svg class="abs" id="wave" width="1080" height="300" style="left:0;top:480px"><defs><linearGradient id="wg2" x1="0" x2="1"><stop offset="0" stop-color="#50C4FF" stop-opacity="0"/><stop offset=".3" stop-color="#50C4FF"/><stop offset=".7" stop-color="#1E7BFF"/><stop offset="1" stop-color="#1E7BFF" stop-opacity="0"/></linearGradient></defs><path id="wv" d="" fill="none" stroke="url(#wg2)" stroke-width="7" stroke-linecap="round"/></svg>
   <div class="abs" id="eLogo"><img src="assets/logo_hafiz_tech_blanc.png"></div>
-  <div class="abs" id="eTag">VENTE · RÉPARATION · ACCESSOIRES</div>
+  <div class="abs" id="eTag">ON RESTE AVEC VOUS.</div>
   <div class="abs" id="eNum"></div>
   <div class="abs" id="chev"><i></i><i></i><i></i></div>
   <div class="abs" id="eWa"><b><span id="eWaI"></span>WhatsApp</b><span>Gare SAMSUNG Treichville · Box 315‑316</span></div>
-  <div class="abs" id="eLeg">Photos produits : Apple Inc. et Samsung Electronics. Photos de personnes : Pexels. Interfaces illustratives.</div>
+  <div class="abs" id="eLeg">Achat · Réparation · Accessoires — Photos produits : Apple Inc. et Samsung Electronics. Photos : Pexels. Interfaces illustratives.</div>
  </div>
  <div id="flash"></div>'''
 R(' <div id="flash"></div>',NEW_HTML)
 NEW_CSS='''
 #AIR{background:#fff;color:#1d1d1f}
-#airT{left:0;right:0;top:250px;text-align:center;font-size:118px;white-space:nowrap;font-weight:700;letter-spacing:-.05em}
-#airS{left:0;right:0;top:430px;text-align:center;font-size:40px;font-weight:600;color:#6e6e73;letter-spacing:-.02em}
+#airT{left:0;right:0;top:200px;text-align:center;font-size:88px;line-height:1.04;font-weight:700;letter-spacing:-.05em}
+#airS{left:0;right:0;top:420px;text-align:center;font-size:40px;font-weight:600;color:#6e6e73;letter-spacing:-.02em}
 #airDos,#airLine{left:540px;top:1180px}
 #airDos img,#airLine img{position:absolute;height:1150px;width:auto;max-width:none;transform:translate(-50%,-50%)}
 #STK{background:radial-gradient(900px 700px at 50% 30%,#1b2440 0%,#090b12 55%,#030305 100%)}
@@ -63,7 +63,7 @@ NEW_CSS='''
 .sp img{display:block;width:100%;-webkit-box-reflect:below 6px linear-gradient(transparent 60%,rgba(255,255,255,.22));filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
 .sp b{position:absolute;left:-60px;right:-60px;top:-60px;text-align:center;color:#fff;font-size:30px;font-weight:800;white-space:nowrap}
 #NEO{background:radial-gradient(900px 800px at 50% 50%,#0c1a44 0%,#05070f 60%,#020305 100%);color:#fff;perspective:2000px}
-#neoH{left:0;right:0;top:200px;text-align:center;font-size:34px;font-weight:800;letter-spacing:.4em;text-indent:.4em;color:#9FE0FF}
+#neoH{left:0;right:0;top:220px;text-align:center;font-family:IDL;font-size:62px;line-height:1.08;letter-spacing:-.03em;color:#fff}#neoH b{font-family:ID;font-weight:800;color:#9FE0FF}
 .nc{position:absolute;left:110px;top:560px;width:860px;height:820px;border-radius:44px;background:linear-gradient(160deg,rgba(20,26,50,.97),rgba(6,8,18,.99));padding:44px;transform-origin:50% 0}
 .nc .hd{display:flex;align-items:center;gap:22px}
 .nc .ic{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;flex:none}
@@ -102,7 +102,7 @@ NEWSEEK=r'''const T_AIR=4,T_APL=9,T_STK=13,T_NEO=19,T_J=24.5,T_END=30;
 function sceneApple(T){const t=(T-T_APL)*1.25;$('A').style.visibility='visible';let fl=0;
 '''+blockA.replace(" if(t<TB+.05){","{")+r'''}
 function sceneAir(T){const a=T_AIR;$('AIR').style.visibility='visible';
- const tx=$('airT1');if(T<a+2.6){tx.textContent='Ultra‑fin.';tx.style.transform=`translateY(${lerp(115,0,P(T,a+.25,a+.75))}%)`;}else{tx.textContent='Incroyablement fin.';tx.style.transform=`translateY(${lerp(115,0,P(T,a+2.6,a+3.0))}%)`;}
+ const tx=$('airT1');if(T<a+2.6){tx.innerHTML='Le téléphone que<br>vous attendiez…';tx.style.transform=`translateY(${lerp(115,0,P(T,a+.25,a+.75))}%)`;}else{tx.innerHTML='…est déjà<br>chez nous.';tx.style.transform=`translateY(${lerp(115,0,P(T,a+2.6,a+3.0))}%)`;}
  $('airS').querySelector('span').style.transform=`translateY(${lerp(115,0,P(T,a+3.1,a+3.6))}%)`;
  const r=P(T,a+1.2,a+2.0,E.io),d=$('airDos').firstChild;
  d.style.transform=`translate(-50%,-50%) translateY(${lerp(300,0,P(T,a,a+.9))}px) perspective(2000px) rotateY(${lerp(-18,0,P(T,a,a+.9))+r*88}deg) scale(${lerp(.9,1,P(T,a,a+.9))})`;d.style.opacity=r<.97?1:0;
@@ -153,5 +153,5 @@ function seek(T){
 }
 '''
 h=h[:s0]+NEWSEEK+h[e0:]
-R("const TA=0,TB=5,TC=13,TD=19.5,TJ=23.5,DUR=33;","const TA=0,TB=5,TC=13,TD=19.5,TJ=24.5,DUR=38;")
+R("const TA=0,TB=5,TC=13,TD=19.5,TJ=23.5,DUR=33;","const TA=0,TB=5,TC=13,TD=19.5,TJ=24.5,DUR=35;")
 pathlib.Path('premium.html').write_text(h); print('ok')
