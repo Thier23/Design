@@ -116,7 +116,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night)}
 .banner .k{font-size:14px;font-weight:700;letter-spacing:.2em;color:#5CC8FF}
 .banner .t{font-family:Pop;font-style:italic;font-weight:900;font-size:40px;line-height:1.05;margin-top:6px}
 .banner .go{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:20px;background:#fff;color:#143A9E;font-size:15px;font-weight:700}
-.banner .im{position:absolute;right:18px;top:18px;width:96px;height:198px;transform:rotate(14deg)}
+.banner .im{position:absolute;right:8px;top:22px;width:210px;height:160px}
 .cats{display:flex;justify-content:space-between;padding:20px 30px 8px}
 .cat{width:88px;text-align:center;font-size:14px;font-weight:600;color:#46506E}
 .cat i{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;background:#E4EEFF}
@@ -137,6 +137,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night)}
 #chip{left:48px;top:1395px;display:flex;align-items:center;gap:14px;padding:14px 30px 14px 14px;border-radius:100px;font-size:30px;font-weight:700;color:#0A1F5C;
   background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 20px 44px rgba(0,6,30,.55),inset 0 2px 0 rgba(255,255,255,.6)}
 #chip .ico{width:52px;height:52px}
+/* photos réelles */
+.pimg{display:block;width:100%;height:100%;object-fit:contain}
+.fadeimg{-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 26%,#000 72%,transparent 90%);mask-image:linear-gradient(90deg,transparent 4%,#000 26%,#000 72%,transparent 90%)}
+.card .mini .pimg{height:100%;width:auto;max-width:250px}
+.card.wide .mini .pimg{max-width:560px}
+.cat i .pimg{height:50px;width:56px}
+.pc .ph .pimg{height:126px;width:100%}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;mix-blend-mode:screen}
 #sweep{position:absolute;top:-400px;width:420px;height:2800px;left:-600px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(190,225,255,.22),rgba(255,255,255,0));mix-blend-mode:screen}
 </style>
@@ -330,8 +337,11 @@ magsafe(){const u='m'+(UID++);
 <rect x="312" y="290" width="128" height="128" rx="26" fill="url(#${u}k)" stroke="#bdbdcd" stroke-width="2"/>
 <rect x="352" y="346" width="48" height="16" rx="8" fill="#2b2b38"/>`};}
 };
-function svgOf(key){const a=ART[key]();return {w:a.vb[0],h:a.vb[1],html:`<svg viewBox="0 0 ${a.vb[0]} ${a.vb[1]}" xmlns="http://www.w3.org/2000/svg">${a.svg}</svg>`};}
-const HERO_H={macbook:420,iphone:700,duo:520,airpods:560,watch:690,ultra:690,magsafe:560};
+const PHOTO={iphone:['Apple-iPhone-18-Pro-color-lineup-260909',1725,1328],duo:['Apple-iPhone-Duo-colors-260909',1520,782],
+  macbook:['Apple-MacBook-Pro-with-PROLED-XDR-Display-family-lineup-261028',1642,926],airpods:['Apple-AirPods-5-hero-260909',725,582],
+  watch:['Apple-Watch-Series-12-2up-260909',1261,940],ultra:['Apple-Watch-Ultra-4-hero-260909',1960,841]};
+function svgOf(key){if(PHOTO[key]){const [f,w,h]=PHOTO[key];return {w,h,html:`<img class="pimg${key==='ultra'?' fadeimg':''}" src="assets/produits/${f}.png" alt="">`};}const a=ART[key]();return {w:a.vb[0],h:a.vb[1],html:`<svg viewBox="0 0 ${a.vb[0]} ${a.vb[1]}" xmlns="http://www.w3.org/2000/svg">${a.svg}</svg>`};}
+const HERO_H={macbook:470,iphone:640,duo:440,airpods:520,watch:580,ultra:430,magsafe:560};
 
 function halo(){const u='h'+(UID++);return `<svg viewBox="0 0 800 300" width="800" height="300">
 <defs><filter id="${u}g" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -371,7 +381,7 @@ const heroes=[],ptxts=[];
 PR.forEach((p,i)=>{
   const a=svgOf(p.art),h=HERO_H[p.art],w=h*a.w/a.h;
   const d=document.createElement('div');d.className='hero';
-  if(p.art==='duo'){
+  if(false){
     d.innerHTML=`<div class="art duo" style="width:${w}px;height:${h}px"><div class="half L">${a.html}</div><div class="half R">${svgOf('duo').html}</div></div>`;
   } else d.innerHTML=`<div class="art" style="width:${w}px;height:${h}px">${a.html}</div>`;
   $('heroes').appendChild(d);heroes.push(d);
@@ -379,8 +389,8 @@ PR.forEach((p,i)=>{
   t.innerHTML=`<div class="mask"><span class="nm">${esc(p.nom)}</span></div><div class="mask"><span class="tg">${esc(p.detail)}</span></div>`;
   $('ptxts').appendChild(t);ptxts.push(t);
 });
-const WIDE={macbook:1,magsafe:1};
-const GRID_ORDER=['macbook','iphone','duo','airpods','watch','ultra','magsafe'];
+const WIDE={macbook:1,duo:1,ultra:1};
+const GRID_ORDER=['macbook','iphone','duo','airpods','watch','ultra'];
 const GRID=[];{let col=0,row=0;[...PR].map((p,i)=>i).sort((a,b)=>GRID_ORDER.indexOf(PR[a].art)-GRID_ORDER.indexOf(PR[b].art)).forEach(i=>{const w=WIDE[PR[i].art]?2:1;if(col+w>3){col=0;row++;}GRID[i]={col,row,w};col+=w;if(col>=3){col=0;row++;}});}
 const cards=[];
 PR.forEach((p,i)=>{
@@ -391,7 +401,7 @@ PR.forEach((p,i)=>{
   $('grid').appendChild(c);cards.push(c);
 });
 {const a=svgOf('iphone');$('deco1').innerHTML=`<div class="art" style="width:${300*.62}px;height:${620*.62}px">${a.html}</div>`;
- const b=svgOf('ultra');$('deco2').innerHTML=`<div class="art" style="width:${340*.62}px;height:${560*.62}px">${b.html}</div>`;}
+ const b=svgOf('watch');$('deco2').innerHTML=`<div class="art" style="width:330px;height:250px">${b.html}</div>`;}
 
 
 /* écran de la boutique (S3b) */
@@ -495,7 +505,7 @@ function seek(t){
       const fl=Math.sin((t-a)*2.4);
       st(el,{x:lerp(760,0,k)+(last?0:lerp(0,-820,e)),y:-12*fl+(last?-60*e:0),r:lerp(16,0,k)+(last?0:-14*e),s:lerp(.7,1,k)*(1+.035*P(t,a,a+SEG,E.lin))*(last?lerp(1,.55,e):1),
         op:clamp(k*1.8)*(1-(last?e:clamp(e*1.2))),b:(1-k)*24+e*20});
-      if(p.art==='duo'){ // dépliage du modèle pliable
+      if(false){
         const u=P(t,a+.1,a+.65,E.inOutCubic);
         el.querySelector('.L').style.transform=`rotateY(${lerp(-150,0,u)}deg)`;
         el.querySelector('.L').style.opacity=clamp(u*3);

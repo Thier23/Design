@@ -26,7 +26,7 @@
     "vous attendent."
   ],
   "bouton": "Commandez sur WhatsApp",
-  "mention_legale": "Apple, iPhone, Mac, MacBook, AirPods, Apple Watch et MagSafe sont des marques d'Apple Inc. Illustrations non contractuelles.",
+  "mention_legale": "Photos : Apple Inc. Apple, iPhone, Mac, MacBook, AirPods et Apple Watch sont des marques d'Apple Inc.",
   "produits": [
     {
       "art": "iphone",
@@ -38,13 +38,13 @@
       "art": "duo",
       "nom": "iPhone Duo",
       "court": "iPhone Duo",
-      "detail": "Le tout premier iPhone pliable"
+      "detail": "Le premier iPhone pliable"
     },
     {
       "art": "macbook",
       "nom": "MacBook Pro",
       "court": "MacBook Pro",
-      "detail": "Pour travailler et créer sans limite"
+      "detail": "Écran PROLED XDR · Puces M5 Pro et M5 Max"
     },
     {
       "art": "airpods",
@@ -56,19 +56,13 @@
       "art": "watch",
       "nom": "Apple Watch Series 12",
       "court": "Series 12",
-      "detail": "Votre santé, au poignet"
+      "detail": "Puce S11 · Nouveaux capteurs santé"
     },
     {
       "art": "ultra",
       "nom": "Apple Watch Ultra 4",
       "court": "Ultra 4",
-      "detail": "Jusqu'à 50 h d'autonomie"
-    },
-    {
-      "art": "magsafe",
-      "nom": "Accessoires MagSafe",
-      "court": "MagSafe",
-      "detail": "Chargeurs · Coques · Batteries"
+      "detail": "Jusqu'à 45 h d'entraînement en extérieur"
     }
   ],
   "titre_app": [

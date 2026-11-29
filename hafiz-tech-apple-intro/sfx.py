@@ -1,10 +1,10 @@
 # Bande son originale synthétisée (aucun échantillon externe, libre de droits) — 120 BPM, 16 s.
 # python3 sfx.py  → audio_brut.wav (normalisé ensuite à -14 LUFS par ffmpeg)
 import numpy as np, wave
-SR = 48000; DUR = 20.0; N = int(SR * DUR)
+SR = 48000; DUR = 19.0; N = int(SR * DUR)
 rng = np.random.default_rng(7)
 L = np.zeros(N); Rt = np.zeros(N)
-BEAT = 0.5; T_CAR, T_GRID, T_APP, T_CTA = 3.0, 10.0, 13.0, 16.0
+BEAT = 0.5; T_CAR, T_GRID, T_APP, T_CTA = 3.0, 9.0, 12.0, 15.0
 
 def add(sig, t, gain=1.0, pan=0.0):
     i = int(t * SR); sig = sig[: max(0, N - i)]
@@ -68,12 +68,12 @@ for b, ch in enumerate(PROG):
     if t0 >= T_CAR:
         for k in range(8):  # basse en croches
             add(lowpass(tone(root, .22, a=.005, r=.12), 400) * .22, t0 + k * .25)
-add(lowpass(tone(NOTE(57), 1.4, a=.3, r=1.0), 1500) * .06, 18.6)  # accord final
-for m in [61, 64, 69]: add(lowpass(tone(NOTE(m), 1.4, a=.3, r=1.0), 1500) * .045, 18.6)
+add(lowpass(tone(NOTE(57), 1.4, a=.3, r=1.0), 1500) * .06, 17.6)  # accord final
+for m in [61, 64, 69]: add(lowpass(tone(NOTE(m), 1.4, a=.3, r=1.0), 1500) * .045, 17.6)
 
 # batterie : temps forts + hi-hat sur contretemps, coupure de tension avant le CTA
 t = T_CAR
-while t < 19.5 - 1e-6:
+while t < 18.5 - 1e-6:
     if not (T_CTA - 1 <= t < T_CTA):
         add(kick(), t, .85)
         add(hat(), t + .25, .22, pan=.3)
@@ -87,11 +87,10 @@ add(bell(1760), 1.7, .32, .2)                          # reflet doré sur l'accr
 add(riser(1.1), 1.9, .5)
 add(whoosh(.45, 2400, 300), 2.55, .35, .4)
 add(impact(1.6), T_CAR, .75)
-for i in range(7):                                     # entrée de chaque produit
+for i in range(6):                                     # entrée de chaque produit
     add(whoosh(.42, 500, 3200), T_CAR - .12 + i, .42, .6 if i % 2 else -.6)
-add(pop(1600), T_CAR + 1.1, .12)                       # dépliage iPhone Duo
 add(whoosh(.5, 3000, 400), T_GRID - .25, .4)
-for i in range(7): add(pop(820 + 90 * i), T_GRID + .15 + i * .07 + .05, .22, (i % 3 - 1) * .5)
+for i in range(6): add(pop(820 + 90 * i), T_GRID + .15 + i * .07 + .05, .22, (i % 3 - 1) * .5)
 add(bell(2093, 1.2), T_GRID + .8, .2)
 add(whoosh(.5, 2600, 400), T_APP - .25, .38); add(impact(1.2), T_APP, .45)
 add(whoosh(.6, 300, 1800), T_APP + .1, .3, .5)                 # le téléphone entre
