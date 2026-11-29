@@ -1,0 +1,26 @@
+# Intro motion design « Waliya Store · Nouveautés Apple 2026 »
+
+Format 1080 × 1920 (9:16, Reels / Stories / TikTok), 30 i/s, 16 s, H.264 + AAC 320 kb/s, son à -14 LUFS.
+Fichier final : `../Waliya_Store_Intro_Apple_2026.mp4`
+
+## Découpage (120 BPM, 1 temps = 0,5 s)
+| Temps | Séquence |
+|---|---|
+| 0 – 3 s | Accroche : onde lumineuse, « L'attente est enfin terminée. » en or |
+| 3 – 9 s | Carrousel : 6 produits, 1 s chacun, sur socle holographique |
+| 9 – 12 s | Grille de cartes néon : tout l'univers Apple |
+| 12 – 16 s | Appel à l'action : logo, bouton WhatsApp, coordonnées |
+
+## Modifier puis régénérer
+1. Éditer `config.json` (numéro WhatsApp, adresse, Instagram, textes, produits).
+2. Lancer :
+```bash
+python3 build.py
+node render.js file://$PWD/index.html video_seule.mp4 30 16
+python3 sfx.py && ffmpeg -y -i audio_brut.wav -af loudnorm=I=-14:TP=-1.5:LRA=9 -ar 48000 audio.wav
+ffmpeg -y -i video_seule.mp4 -i audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart ../Waliya_Store_Intro_Apple_2026.mp4
+```
+Aperçu d'images fixes : `node preview.js file://$PWD/index.html <dossier> 1.5 4 13`.
+
+Les produits sont des illustrations vectorielles originales (sans logo Apple). La musique et les effets sonores sont
+synthétisés par `sfx.py` et ne contiennent aucun échantillon externe.
