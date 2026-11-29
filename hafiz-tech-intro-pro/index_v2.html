@@ -82,6 +82,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .brandtag{left:80px;top:300px;padding:10px 22px;border-radius:30px;font-weight:800;font-size:24px;letter-spacing:.28em;background:#fff;color:var(--ink)}
 .bar{position:absolute;top:-300px;height:2600px;width:360px;transform:rotate(18deg)}
 #sbreakTxt{left:0;right:0;top:820px;text-align:center;font-size:250px}
+/* ---------- animations produit ---------- */
+.prod{perspective:1600px}
+.prod .in{transform-style:preserve-3d}
+.lay{position:absolute;left:0;top:0;width:100%;height:auto}
+.ghost{visibility:hidden}
+.scr{position:absolute;background:#000;pointer-events:none}
+.scrFlash{position:absolute;pointer-events:none;background:radial-gradient(closest-side,rgba(200,235,255,.95),rgba(120,200,255,0));mix-blend-mode:screen}
+.apPanel{position:absolute;left:50%;top:50%;width:700px;height:860px;margin:-430px 0 0 -350px;border-radius:64px;background:#fff;
+  box-shadow:0 0 0 3px rgba(150,220,255,.9),0 0 50px rgba(80,180,255,.7),0 40px 80px rgba(0,6,30,.6)}
+.apPanel img{position:absolute;left:50%;transform:translateX(-50%);filter:none!important;height:auto}
 /* ---------- dock de sélection ---------- */
 .dock{position:absolute;left:0;right:0;top:1610px;height:200px;visibility:hidden}
 .dock .tray{position:absolute;left:40px;right:40px;top:20px;height:170px;border-radius:40px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1.5px solid rgba(190,225,255,.3);box-shadow:0 20px 50px rgba(0,6,30,.5)}
@@ -239,19 +249,19 @@ const rgbTxt=t=>`<span class="rgb"><i class="r">${t}</i><i class="c">${t}</i><b>
 /* ---------- données ---------- */
 const TEL=['+225 07 07 97 62 94','+225 01 01 01 28 95'];
 const PR=[
- {b:'APPLE',f:'apple_iphone18pro',n:'iPhone 18 Pro',s:'Puce A20 Pro · Ouverture variable',k:'iPhone',w:820},
- {b:'APPLE',f:'apple_iphone_duo',n:'iPhone Duo',s:'Le premier iPhone pliable',k:'Duo',w:860},
- {b:'APPLE',f:'apple_macbook_pro',n:'MacBook Pro',s:'Écran PROLED XDR · M5 Pro et M5 Max',k:'MacBook',w:860},
- {b:'APPLE',f:'apple_watch_ultra4',n:'Apple Watch Ultra 4',s:'Jusqu’à 45 h d’entraînement',k:'Ultra',w:600},
- {b:'APPLE',f:'apple_watch_s12',n:'Apple Watch Series 12',s:'Puce S11 · Capteurs santé',k:'Watch',w:820},
- {b:'APPLE',f:'apple_airpods5',n:'AirPods 5',s:'Réduction active du bruit',k:'AirPods',w:760},
- {b:'SAMSUNG',f:'samsung_s26_series',n:'Galaxy S26 Series',s:'S26 Ultra · S26+ · S26',k:'Galaxy',w:780},
- {b:'SAMSUNG',f:'samsung_z_fold8_ultra',n:'Galaxy Z Fold8 Ultra',s:'Le Galaxy Z Fold le plus fin',k:'Fold8',w:380},
- {b:'SAMSUNG',f:'samsung_z_flip8',n:'Galaxy Z Flip8',s:'Galaxy AI, format compact',k:'Flip8',w:600},
- {b:'SAMSUNG',f:'samsung_watch_ultra2',n:'Galaxy Watch Ultra2',s:'Et la nouvelle Galaxy Watch9',k:'Watch',w:800},
- {b:'SAMSUNG',f:'samsung_buds4',n:'Galaxy Buds4',s:'Nouvelle génération',k:'Buds4',w:560}];
+ {b:'APPLE',f:'apple_iphone18pro',n:'iPhone 18 Pro',s:'Puce A20 Pro · Ouverture variable',k:'iPhone',w:820,fx:{t:'cols',c:[.344,.545,.742]}},
+ {b:'APPLE',f:'apple_iphone_duo',n:'iPhone Duo',s:'Le premier iPhone pliable',k:'Duo',w:860,fx:{t:'split',c:[.475]}},
+ {b:'APPLE',f:'apple_macbook_pro',n:'MacBook Pro',s:'Écran PROLED XDR · M5 Pro et M5 Max',k:'MacBook',w:860,fx:{t:'lid'}},
+ {b:'APPLE',f:'apple_watch_ultra4',n:'Apple Watch Ultra 4',s:'Jusqu’à 45 h d’entraînement',k:'Ultra',w:560,fx:{t:'watch',s:[.06,.212,.535,.80],r:'17%'}},
+ {b:'APPLE',f:'apple_watch_s12',n:'Apple Watch Series 12',s:'Puce S11 · Capteurs santé',k:'Watch',w:820,fx:{t:'spin'}},
+ {b:'APPLE',f:'apple_airpods5',n:'AirPods 5',s:'Réduction active du bruit',k:'AirPods',w:620,fx:{t:'airpods'}},
+ {b:'SAMSUNG',f:'samsung_s26_series',n:'Galaxy S26 Series',s:'S26 Ultra · S26+ · S26',k:'Galaxy',w:780,fx:{t:'cols',c:[.318,.603]}},
+ {b:'SAMSUNG',f:'samsung_z_fold8_ultra',n:'Galaxy Z Fold8 Ultra',s:'Le Galaxy Z Fold le plus fin',k:'Fold8',w:380,fx:{t:'flip'}},
+ {b:'SAMSUNG',f:'samsung_z_flip8',n:'Galaxy Z Flip8',s:'Galaxy AI, format compact',k:'Flip8',w:600,fx:{t:'flip'}},
+ {b:'SAMSUNG',f:'samsung_watch_ultra2',n:'Galaxy Watch Ultra2',s:'Et la nouvelle Galaxy Watch9',k:'Watch',w:800,fx:{t:'spin'}},
+ {b:'SAMSUNG',f:'samsung_buds4',n:'Galaxy Buds4',s:'Nouvelle génération',k:'Buds4',w:560,fx:{t:'pop'}}];
 const NA=6,NS=5;
-const T_SLAM=4.0,T_SPLIT=6.0,T_LIFE=7.0,T_A=9.0,SEG=1.0,T_SB=T_A+NA*SEG,T_S=T_SB+.5,T_R=T_S+NS*SEG,T_T=T_R+4.0,T_G=T_T+4.5,T_C=T_G+1.5,DUR=T_C+5.0;
+const T_SLAM=4.0,T_SPLIT=6.0,T_LIFE=7.0,T_A=9.0,SEG=1.5,T_SB=T_A+NA*SEG,T_S=T_SB+.5,T_R=T_S+NS*SEG,T_T=T_R+4.0,T_G=T_T+4.5,T_C=T_G+1.5,DUR=T_C+5.0;
 const pStart=i=>i<NA?T_A+i*SEG:T_S+(i-NA)*SEG;
 
 /* ---------- logo segmenté ---------- */
@@ -267,11 +277,17 @@ const sh=document.createElement('div');sh.id='lgShine';$('lg').appendChild(sh);
 
 /* ---------- construction des scènes ---------- */
 const src=p=>`assets/produits/${p.f}.png`;
+function layers(p){const f=p.fx||{},s=src(p);
+  if(f.t==='cols'||f.t==='split'){const c=[0,...f.c,1];let h=`<img class="ghost" src="${s}" alt="">`;
+    for(let j=0;j<c.length-1;j++)h+=`<img class="lay col" src="${s}" alt="" style="clip-path:inset(0 ${(100-c[j+1]*100).toFixed(2)}% 0 ${(c[j]*100).toFixed(2)}%)">`;return h;}
+  if(f.t==='watch'){const [x0,y0,x1,y1]=f.s;return `<img src="${s}" alt=""><div class="scr" style="left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%;border-radius:${f.r}"></div><div class="scrFlash" style="left:${x0*100-10}%;top:${y0*100-10}%;width:${(x1-x0)*100+20}%;height:${(y1-y0)*100+20}%"></div>`;}
+  if(f.t==='airpods')return `<img class="ghost" src="${s}" alt=""><div class="apPanel"><img class="apC" src="assets/produits/apple_airpods5.png" style="width:482px;top:350px"><img class="apI" src="assets/produits/airpods5_in.jpg" style="width:500px;top:40px"><img class="apO" src="assets/produits/airpods5_out.jpg" style="width:500px;top:40px"></div>`;
+  return `<img src="${s}" alt="">`;}
 PR.forEach((p,i)=>{
   const d=document.createElement('div');d.className='scene';d.id='p'+i;const word=(p.k+' ').repeat(6);
   d.innerHTML=`<div class="bgtxt r1" style="top:330px">${word}</div><div class="bgtxt fill r2" style="top:640px">${word}</div><div class="bgtxt r3" style="top:950px">${word}</div>
    <div class="abs halo"></div><div class="abs ring"></div>
-   <div class="prod"><div class="in" style="width:${p.w}px"><img src="${src(p)}" alt=""><div class="shine" style="-webkit-mask-image:url(${src(p)});mask-image:url(${src(p)})"></div></div></div>
+   <div class="prod"><div class="in" style="width:${p.w}px">${layers(p)}<div class="shine" style="-webkit-mask-image:url(${src(p)});mask-image:url(${src(p)})"></div></div></div>
    <div class="abs brandtag">${p.b}</div>
    <div class="abs cnt">${String((i<NA?i:i-NA)+1).padStart(2,'0')}<small> / ${String(i<NA?NA:NS).padStart(2,'0')}</small></div>
    <div class="abs lbl"><div class="mask"><span class="eye">NOUVEAUTÉS 2026-2027</span></div><div class="mask"><span class="nm">${p.n}</span></div><div class="mask"><span class="sp">${p.s}</span></div></div>`;
@@ -303,6 +319,26 @@ function fx(t,k,speed,al=1){cx.clearRect(0,0,W,H);
   for(const q of parts){const y=((q.y-t*q.v*speed)%H+H)%H,a=clamp(.15+.3*Math.sin(t*2+q.ph)+.4*k)*al;
     cx.fillStyle=`rgba(170,220,255,${a})`;if(speed>2)cx.fillRect(q.x,y,q.r*.8,q.r*14*speed/4);else{cx.beginPath();cx.arc(q.x,y,q.r,0,6.283);cx.fill();}}}
 
+/* ---------- effets signature par produit ---------- */
+function sig(p,pr,t,a,lt,e){const f=p.fx||{},inn=pr.querySelector('.in');let tr='translate(-50%,-50%)';
+  if(f.t==='cols'||f.t==='split'){const L=[...pr.querySelectorAll('.col')],n=L.length;
+    L.forEach((l,j)=>{const order=f.t==='cols'?(n-1-j):j;const s0=a+.12+order*.13,k=P(t,s0,s0+.4,E.outBack);
+      const dx=f.t==='split'?(j?1:-1)*260*(1-clamp(k)):0,dy=f.t==='cols'?220*(1-clamp(k)):0;
+      l.style.transform=`translate(${dx}px,${dy}px)`;l.style.opacity=clamp((t-s0)/.1);l.style.filter=`blur(${(1-clamp(k))*8}px)`;});
+    tr+=` rotateY(${8*Math.sin(lt*2)}deg)`;}
+  else if(f.t==='lid'){const k=P(t,a+.35,a+.9,E.outBack);inn.style.transformOrigin='50% 92%';tr+=` rotateX(${lerp(78,0,clamp(k))}deg)`;}
+  else if(f.t==='watch'){const k=P(t,a+.25,a+.7,E.outBack);tr+=` rotateZ(${lerp(-28,0,k)}deg) rotateY(${14*Math.sin(lt*2.6)}deg)`;
+    const on=P(t,a+.6,a+.75,E.lin);pr.querySelector('.scr').style.opacity=1-on;const fl=pr.querySelector('.scrFlash');fl.style.opacity=t>=a+.6?Math.exp(-(t-a-.6)*6):0;}
+  else if(f.t==='spin'){const k=P(t,a+.2,a+.8,E.outBack);tr+=` rotateY(${lerp(-70,0,clamp(k))+10*Math.sin(lt*2.4)}deg) rotateZ(${lerp(12,0,k)}deg)`;}
+  else if(f.t==='flip'){const k=P(t,a+.25,a+.75,E.outBack);tr+=` rotateY(${lerp(95,0,clamp(k))}deg)`;}
+  else if(f.t==='pop'){const k=P(t,a+.25,a+.7,E.outBack);tr+=` rotateZ(${lerp(-20,0,k)}deg) scale(${lerp(.85,1,clamp(k))})`;}
+  else if(f.t==='airpods'){const c=pr.querySelector('.apC'),i=pr.querySelector('.apI'),o=pr.querySelector('.apO');
+    const op=P(t,a+.4,a+.55,E.lin),up=P(t,a+.7,a+1.05,E.outCubic);
+    c.style.opacity=1-op;c.style.transform=`translateX(-50%) translateY(${-10*op}px)`;
+    i.style.opacity=op*(1-up);i.style.transform=`translateX(-50%) scale(${lerp(1.03,1,op)})`;
+    o.style.opacity=up;o.style.transform=`translateX(-50%) translateY(${lerp(70,0,up)}px)`;o.style.filter=`blur(${(1-up)*4}px)`;
+    pr.querySelector('.shine').style.display='none';}
+  inn.style.transform=tr;}
 /* ---------- impacts ---------- */
 const HITS=[[1.0,.8],[2.5,.4],[T_SLAM,.8],[T_SLAM+.5,.9],[T_SLAM+1,1],[T_SLAM+1.5,1.2],[T_SPLIT,.7],[T_LIFE,1],[T_A,1],[T_SB,1.1],[T_S,.8],[T_R,.9],[T_R+1.25,.5],[T_R+2.5,.5],[T_T,.7],[T_G+1.0,1],[T_C,1.2]];
 function shake(t){let x=0,y=0,f=0;for(const [h,a] of HITS){if(t>=h){const d=t-h,e=Math.exp(-d*14)*a;x+=e*26*Math.sin(d*95);y+=e*20*Math.cos(d*83);f=Math.max(f,a*.5*Math.exp(-d*10));}}return {x,y,f};}
@@ -386,7 +422,8 @@ function seek(t){
     const q=1-k+e;const dx=(D.cx-540)*q,dy=(D.cy-820)*q-260*Math.sin(Math.PI*clamp(q));
     pr.style.transform=`translate(${dx}px,${dy}px) scale(${lerp(1,s0,clamp(q))*(1+.05*lt*(1-e))}) rotate(${(i%2?-1:1)*8*clamp(q)}deg)`;
     pr.style.filter=`blur(${Math.min(1,(1-k)*2+e*2)*6}px)`;pr.style.opacity=t>=a+.08?1:0;
-    pr.querySelector('.shine').style.backgroundPosition=`${lerp(130,-30,P(t,a+.4,a+.85,E.inOutCubic))}% 0`;
+    pr.querySelector('.shine').style.backgroundPosition=`${lerp(130,-30,P(t,a+.75,a+1.2,E.inOutCubic))}% 0`;
+    sig(p,pr,t,a,lt,e);
     el.querySelector('.r1').style.transform=`translateX(${-200-lt*420}px)`;el.querySelector('.r2').style.transform=`translateX(${-900+lt*420}px)`;el.querySelector('.r3').style.transform=`translateX(${-500-lt*300}px)`;
     const hk=P(t,a+.2,a+.5);el.querySelector('.halo').style.opacity=hk*(1-e)*(.8+.2*bump);el.querySelector('.ring').style.transform=`scale(${lerp(.4,1,hk)*(1+.04*bump)})`;el.querySelector('.ring').style.opacity=hk*(1-e);
     el.querySelectorAll('.lbl .mask>span').forEach((s2,j)=>{const kk=P(t,a+.22+j*.06,a+.52+j*.06);const ee=P(t,a+SEG-.2,a+SEG-.05,E.inCubic);s2.style.transform=`translateY(${lerp(110,0,kk)-110*ee}%)`;});

@@ -1,8 +1,8 @@
 # Bande son originale (synthèse, sans échantillon externe) — 120 BPM, 24 s, calée sur index.html
 import numpy as np, wave
-SR=48000; DUR=35.5; N=int(SR*DUR); rng=np.random.default_rng(3)
+SR=48000; DUR=41.0; N=int(SR*DUR); rng=np.random.default_rng(3)
 L=np.zeros(N); Rr=np.zeros(N)
-T_SLAM,T_SPLIT,T_LIFE,T_A=4.0,6.0,7.0,9.0; NA,NS=6,5; T_SB=T_A+NA; T_S=T_SB+.5; T_R=T_S+NS; T_T=T_R+4.0; T_G=T_T+4.5; T_C=T_G+1.5
+T_SLAM,T_SPLIT,T_LIFE,T_A=4.0,6.0,7.0,9.0; NA,NS=6,5; SEG=1.5; T_SB=T_A+NA*SEG; T_S=T_SB+.5; T_R=T_S+NS*SEG; T_T=T_R+4.0; T_G=T_T+4.5; T_C=T_G+1.5
 def add(s,t,g=1.,pan=0.):
     i=int(t*SR); s=s[:max(0,N-i)]; l,r=np.sqrt((1-pan)/2),np.sqrt((1+pan)/2); L[i:i+len(s)]+=s*g*l; Rr[i:i+len(s)]+=s*g*r
 tt=lambda d:np.arange(int(d*SR))/SR
@@ -74,10 +74,20 @@ while t<T_C-1e-6:
     t+=.5
 for m in [57,61,64]: add(filt(saw(NOTE(m),T_G-T_T,a=.8,r=.8,h=6),hi=1600)*.04,T_T,pan=(m%3-1)*.4)   # nappe chaleureuse (confiance)
 for i in range(NA+NS):
-    a=T_A+i if i<NA else T_S+(i-NA)
+    a=T_A+i*SEG if i<NA else T_S+(i-NA)*SEG
     add(tick(2300),a,.45); add(tick(3100),a+.03,.25)          # sélection dans le dock
     add(whoosh(.36,300,4500),a+.05,.5,.6 if i%2 else -.6)       # le produit jaillit
-    add(whoosh(.25,3500,400),a+.78,.25)                          # retour au dock
+    add(whoosh(.25,3500,400),a+SEG-.22,.25)                      # retour au dock
+    fxk=['cols','split','lid','watch','spin','airpods','cols','flip','flip','spin','pop'][i]
+    if fxk=='cols':
+        for j in range(4 if i==0 else 3): add(tick(1400+200*j),a+.12+j*.13,.3,(j-1.5)/2)
+    elif fxk=='split': add(whoosh(.3,500,4000),a+.12,.3,-.7); add(whoosh(.3,500,4000),a+.25,.3,.7); add(tick(1800),a+.5,.35)
+    elif fxk=='lid': add(whoosh(.5,200,1800),a+.35,.35); add(tick(900),a+.88,.35)
+    elif fxk=='watch': add(whoosh(.35,300,3000),a+.25,.3); add(bell(1976,1.0),a+.6,.25); add(bell(2637,.8),a+.62,.15)
+    elif fxk=='spin': add(whoosh(.5,300,3500),a+.2,.35)
+    elif fxk=='flip': add(whoosh(.45,4000,400),a+.25,.35); add(tick(1500),a+.72,.3)
+    elif fxk=='pop': add(tick(1700),a+.3,.35); add(tick(2200),a+.42,.25)
+    elif fxk=='airpods': add(tick(1300),a+.45,.4); add(tick(900),a+.5,.25); add(whoosh(.4,300,3000),a+.7,.35); add(bell(2637,.8),a+1.02,.15)
     add(bell(2637,.6),a+.3,.08)
 add(whoosh(.3,5000,300),T_SB-.1,.5); add(impact(1.6,1.1),T_SB,1.0); add(glitch(.15),T_SB+.02,.4); add(riser(.4),T_SB+.1,.4)
 add(impact(1.2),T_S,.6)
