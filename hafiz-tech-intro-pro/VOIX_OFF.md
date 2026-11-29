@@ -1,20 +1,37 @@
-# Script de la voix off (film v3, 64 s)
+# Voix off narrative · Film HAFIZ-TECH 2026-2027 (65 s)
 
-Voix de synthèse française « Tom » (Piper, hors ligne). Fichier seul : `voix_off_v3.wav`.
-Pour un rendu plus authentique, faites enregistrer ce texte par un comédien ivoirien : je recale l'audio sur les mêmes repères.
+Objectif : donner envie de venir acheter chez HAFIZ-TECH, en racontant une histoire.
+Le texte ne lit pas ce qui est écrit à l'écran : l'image montre les produits, la voix donne l'émotion et la raison de choisir HAFIZ-TECH.
+Structure : désir → offre → réassurance → passage à l'action.
 
-| Repère | Texte |
-|---|---|
-| 0:02 | HAFIZ-TECH. |
-| 0:04 | Les nouveautés 2026-2027 sont arrivées. |
-| 0:09 → 0:19 | iPhone 18 Pro. · iPhone Duo. · MacBook Pro. · Apple Watch Ultra 4. · Apple Watch Series 12. · AirPods 5. |
-| 0:20 | Et chez Samsung : |
-| 0:21 → 0:29 | Galaxy S26. · Galaxy Z Fold8 Ultra. · Galaxy Z Flip8. · Galaxy Watch Ultra2. · Galaxy Buds4. |
-| 0:30 | Écran cassé ? Batterie à plat ? |
-| 0:33 | Notre atelier répare sur place. |
-| 0:35 | Changement d'écran, batterie, connecteur de charge. |
-| 0:38 | Et tous vos accessoires : chargeurs, câbles, coques, écouteurs. |
-| 0:43 | Après l'achat comme après une réparation, vous n'êtes jamais seul. On reste disponibles. |
-| 0:48 | Retrouvez-nous à Treichville, gare Samsung, box 315-316. |
-| 0:54 | Commandez sur WhatsApp au 07 07 97 62 94. |
-| 1:01 | HAFIZ-TECH, votre partenaire high-tech. |
+## Script calé sur le film
+
+| Repère | Image | Voix off |
+|---|---|---|
+| 0:00 – 0:09 | Logo, « Les nouveautés 2026-2027 » | Il y a ce moment où l'on attend un nouveau téléphone… et celui où on le tient enfin entre ses mains. |
+| 0:09 – 0:20 | Produits Apple | Chez HAFIZ-TECH, ce moment, c'est maintenant. Les dernières nouveautés sont là, prêtes à partir avec vous. |
+| 0:20 – 0:30 | Produits Samsung | Et si votre cœur est Samsung… vous êtes aussi chez vous. |
+| 0:30 – 0:42 | Atelier, accessoires | Un écran fissuré ? Une batterie qui vous lâche ? Pas de panique : notre atelier s'en occupe. Et pour équiper votre téléphone, on a tout ce qu'il faut. |
+| 0:42 – 0:48 | Confiance | Parce qu'acheter chez nous, ce n'est pas seulement repartir avec un appareil. C'est savoir que quelqu'un sera là… même après. |
+| 0:48 – 0:54 | Carte de Treichville | Passez nous voir à Treichville, à la gare Samsung. |
+| 0:54 – 1:05 | Conversation WhatsApp, contacts | Ou écrivez-nous, tout simplement, sur WhatsApp. On vous répond, on vous conseille… et on vous attend. *(pause)* HAFIZ-TECH. La technologie, en toute confiance. |
+
+Environ 140 mots, soit un rythme posé d'environ 2,2 mots par seconde.
+
+## Version courte (30 s, Stories et publicités)
+
+> Le nouveau téléphone que vous attendiez ? Il est chez HAFIZ-TECH.
+> Apple, Samsung, les dernières sorties sont là.
+> Un souci après l'achat ? Notre atelier s'en occupe, et on reste disponibles.
+> Treichville, gare Samsung, ou directement sur WhatsApp.
+> HAFIZ-TECH. La technologie, en toute confiance.
+
+## Direction pour le comédien
+
+- **Voix** : chaleureuse et souriante, accent ivoirien naturel, homme ou femme. Il faut éviter le ton « annonce radio » qui crie.
+- **Rythme** : posé, avec de vraies respirations. Les points de suspension marquent une pause courte.
+- **Intention** : on parle à un ami qu'on conseille, pas à une foule. On sourit sur « vous êtes aussi chez vous » et « on vous attend ».
+- **Signature** : « HAFIZ-TECH. La technologie, en toute confiance. » plus lente, avec une petite pause après le nom.
+- **Enregistrement** : pièce calme et sans écho (un placard plein de vêtements fonctionne bien), micro à 15-20 cm. Fichier WAV 48 kHz, 2 ou 3 prises complètes.
+
+Envoyez l'enregistrement : il sera calé sur l'image et mixé avec la musique, qui baissera automatiquement sous la voix.
