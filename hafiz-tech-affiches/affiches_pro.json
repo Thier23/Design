@@ -1,0 +1,147 @@
+{
+  "adresse": "Gare SAMSUNG Treichville · Box 315-316",
+  "telephones": [
+    "+225 07 07 97 62 94",
+    "+225 01 01 01 28 95"
+  ],
+  "qr": "assets/qr_whatsapp_1.png",
+  "cta": "Commandez sur WhatsApp",
+  "legal": "Photos : Apple Inc. Apple, iPhone, Apple Watch, AirPods et MacBook sont des marques d'Apple Inc.",
+  "affiches": [
+    {
+      "id": "01_iphone-18-pro",
+      "eyebrow": "iPhone 18 Pro · 18 Pro Max",
+      "accroche": [
+        "L'attente est",
+        "<b>enfin terminée.</b>"
+      ],
+      "specs": [
+        "Puce A20 Pro",
+        "Caméra 48 Mpx à ouverture variable",
+        "4 coloris"
+      ],
+      "image": "assets/produits/Apple-iPhone-18-Pro-color-lineup-260909.png",
+      "img": {
+        "cx": 540,
+        "bottom": 830,
+        "w": 780
+      },
+      "glow": "#3FA8FF"
+    },
+    {
+      "id": "02_iphone-duo",
+      "eyebrow": "iPhone Duo",
+      "accroche": [
+        "Le premier iPhone",
+        "<b>pliable est arrivé.</b>"
+      ],
+      "specs": [
+        "Écran 7,6″ ouvert · 5,4″ fermé",
+        "Puce A20 Pro",
+        "Blanc étoile · Ciel nocturne"
+      ],
+      "image": "assets/produits/Apple-iPhone-Duo-colors-260909.png",
+      "img": {
+        "cx": 540,
+        "bottom": 800,
+        "w": 960
+      },
+      "glow": "#5B8CFF"
+    },
+    {
+      "id": "03_apple-watch-ultra-4",
+      "eyebrow": "Apple Watch Ultra 4",
+      "accroche": [
+        "Taillée pour",
+        "<b>l'extrême.</b>"
+      ],
+      "specs": [
+        "Puce S11",
+        "Jusqu'à 45 h d'entraînement en extérieur",
+        "GPS ultra-précis"
+      ],
+      "image": "assets/produits/apple_watch_ultra4_full.png",
+      "img": {
+        "cx": 540,
+        "bottom": 830,
+        "w": 560
+      },
+      "glow": "#FF8A3D"
+    },
+    {
+      "id": "04_apple-watch-series-12",
+      "eyebrow": "Apple Watch Series 12",
+      "accroche": [
+        "Votre santé,",
+        "<b>au poignet.</b>"
+      ],
+      "specs": [
+        "Puce S11",
+        "Nouveaux capteurs santé",
+        "Fréquence cardiaque ultra-précise"
+      ],
+      "image": "assets/produits/Apple-Watch-Series-12-2up-260909.png",
+      "img": {
+        "cx": 540,
+        "bottom": 830,
+        "w": 820
+      },
+      "glow": "#FF5A6E"
+    },
+    {
+      "id": "05_airpods-5",
+      "eyebrow": "AirPods 5",
+      "accroche": [
+        "Le silence,",
+        "<b>en toute liberté.</b>"
+      ],
+      "specs": [
+        "Réduction active du bruit",
+        "Format ouvert, sans embouts",
+        "Traduction en direct"
+      ],
+      "image": "assets/produits/Apple-AirPods-5-hero-260909.png",
+      "img": {
+        "cx": 540,
+        "bottom": 830,
+        "w": 700
+      },
+      "glow": "#7FD3FF"
+    },
+    {
+      "id": "06_macbook-pro",
+      "eyebrow": "MacBook Pro · Écran PROLED XDR",
+      "accroche": [
+        "Créez",
+        "<b>sans limite.</b>"
+      ],
+      "specs": [
+        "Puces M5 Pro et M5 Max",
+        "Jusqu'à 24 h d'autonomie",
+        "14″ et 16″"
+      ],
+      "image": "assets/produits/Apple-MacBook-Pro-with-PROLED-XDR-Display-family-lineup-261028.png",
+      "img": {
+        "cx": 540,
+        "bottom": 820,
+        "w": 960
+      },
+      "glow": "#9FD4FF"
+    },
+    {
+      "id": "07_nouveautes-apple-2026",
+      "eyebrow": "Nouveautés Apple 2026",
+      "accroche": [
+        "Tout Apple 2026.",
+        "<b>Un seul endroit.</b>"
+      ],
+      "specs": [
+        "iPhone 18 Pro · iPhone Duo",
+        "Apple Watch · AirPods 5",
+        "MacBook Pro"
+      ],
+      "collage": true,
+      "glow": "#3FA8FF"
+    }
+  ]
+}

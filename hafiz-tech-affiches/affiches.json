@@ -1,6 +1,12 @@
 {
-  "adresse": ["Gare SAMSUNG Treichville", "Box 315-316"],
-  "telephones": ["+225 07 07 97 62 94", "+225 01 01 01 28 95"],
+  "adresse": [
+    "Gare SAMSUNG Treichville",
+    "Box 315-316"
+  ],
+  "telephones": [
+    "+225 07 07 97 62 94",
+    "+225 01 01 01 28 95"
+  ],
   "qr": "assets/qr_whatsapp_1.png",
   "cta": "Commandez sur WhatsApp",
   "legal": "Photos : Apple Inc. Apple, iPhone, Apple Watch, AirPods, MacBook sont des marques d'Apple Inc.",
@@ -8,64 +14,252 @@
     {
       "id": "01_iphone-18-pro",
       "kicker": "NOUVEAU 2026",
-      "titre": [["iPhone", "w"], ["18 Pro", "c"], ["& 18 Pro Max", "s"]],
+      "titre": [
+        [
+          "iPhone",
+          "w"
+        ],
+        [
+          "18 Pro",
+          "c"
+        ],
+        [
+          "& 18 Pro Max",
+          "s"
+        ]
+      ],
       "image": "assets/produits/Apple-iPhone-18-Pro-color-lineup-260909.png",
-      "img": {"x": 18, "y": 205, "w": 600},
-      "specs": ["Puce A20 Pro", "Caméra 48 Mpx à ouverture variable", "Autonomie record sur le Pro Max"],
-      "coloris": [["#2a2a2e", "Noir"], ["#e6e6e8", "Argent"], ["#a9c4de", "Glacier"], ["#6b1f2a", "Bordeaux"]]
+      "img": {
+        "x": 18,
+        "y": 205,
+        "w": 600
+      },
+      "specs": [
+        "Puce A20 Pro",
+        "Caméra 48 Mpx à ouverture variable",
+        "Autonomie record sur le Pro Max"
+      ],
+      "coloris": [
+        [
+          "#2a2a2e",
+          "Noir"
+        ],
+        [
+          "#e6e6e8",
+          "Argent"
+        ],
+        [
+          "#a9c4de",
+          "Glacier"
+        ],
+        [
+          "#6b1f2a",
+          "Bordeaux"
+        ]
+      ]
     },
     {
       "id": "02_iphone-duo",
       "kicker": "LE PREMIER iPHONE PLIABLE",
-      "titre": [["iPhone", "w"], ["Duo", "c"]],
+      "titre": [
+        [
+          "iPhone",
+          "w"
+        ],
+        [
+          "Duo",
+          "c"
+        ]
+      ],
       "image": "assets/produits/Apple-iPhone-Duo-colors-260909.png",
-      "img": {"x": 14, "y": 255, "w": 640},
-      "specs": ["Écran intérieur 7,6″ · extérieur 5,4″", "Puce A20 Pro", "Charnière de précision"],
-      "coloris": [["#ecebe6", "Blanc étoile"], ["#2b3446", "Ciel nocturne"]]
+      "img": {
+        "x": 14,
+        "y": 255,
+        "w": 640
+      },
+      "specs": [
+        "Écran intérieur 7,6″ · extérieur 5,4″",
+        "Puce A20 Pro",
+        "Charnière de précision"
+      ],
+      "coloris": [
+        [
+          "#ecebe6",
+          "Blanc étoile"
+        ],
+        [
+          "#2b3446",
+          "Ciel nocturne"
+        ]
+      ]
     },
     {
       "id": "03_apple-watch-ultra-4",
       "kicker": "NOUVEAU 2026",
-      "titre": [["Apple", "w"], ["Watch", "w"], ["Ultra 4", "c"]],
-      "image": "assets/produits/Apple-Watch-Ultra-4-hero-260909.png",
-      "img": {"x": -150, "y": 330, "w": 900, "fade": true},
-      "specs": ["Puce S11", "Jusqu'à 45 h d'entraînement en extérieur", "Le GPS le plus précis d'une montre de sport"],
-      "coloris": [["#b9b2a5", "Titane naturel"], ["#2b2b2d", "Titane noir"]]
+      "titre": [
+        [
+          "Apple",
+          "w"
+        ],
+        [
+          "Watch",
+          "w"
+        ],
+        [
+          "Ultra 4",
+          "c"
+        ]
+      ],
+      "image": "assets/produits/apple_watch_ultra4_full.png",
+      "img": {
+        "x": 40,
+        "y": 250,
+        "w": 420
+      },
+      "specs": [
+        "Puce S11",
+        "Jusqu'à 45 h d'entraînement en extérieur",
+        "Le GPS le plus précis d'une montre de sport"
+      ],
+      "coloris": [
+        [
+          "#b9b2a5",
+          "Titane naturel"
+        ],
+        [
+          "#2b2b2d",
+          "Titane noir"
+        ]
+      ]
     },
     {
       "id": "04_apple-watch-series-12",
       "kicker": "NOUVEAU 2026",
-      "titre": [["Apple", "w"], ["Watch", "w"], ["Series 12", "c"]],
+      "titre": [
+        [
+          "Apple",
+          "w"
+        ],
+        [
+          "Watch",
+          "w"
+        ],
+        [
+          "Series 12",
+          "c"
+        ]
+      ],
       "image": "assets/produits/Apple-Watch-Series-12-2up-260909.png",
-      "img": {"x": 0, "y": 250, "w": 620},
-      "specs": ["Puce S11", "Nouveau système de capteurs santé", "Fréquence cardiaque ultra-précise"],
-      "coloris": [["#4a3a2c", "Bronze foncé"], ["#1f1f22", "Noir"], ["#e4d3b4", "Or clair"], ["#7c7f86", "Gris sidéral"]]
+      "img": {
+        "x": 0,
+        "y": 250,
+        "w": 620
+      },
+      "specs": [
+        "Puce S11",
+        "Nouveau système de capteurs santé",
+        "Fréquence cardiaque ultra-précise"
+      ],
+      "coloris": [
+        [
+          "#4a3a2c",
+          "Bronze foncé"
+        ],
+        [
+          "#1f1f22",
+          "Noir"
+        ],
+        [
+          "#e4d3b4",
+          "Or clair"
+        ],
+        [
+          "#7c7f86",
+          "Gris sidéral"
+        ]
+      ]
     },
     {
       "id": "05_airpods-5",
       "kicker": "NOUVEAU 2026",
-      "titre": [["AirPods", "w"], ["5", "c"]],
+      "titre": [
+        [
+          "AirPods",
+          "w"
+        ],
+        [
+          "5",
+          "c"
+        ]
+      ],
       "image": "assets/produits/Apple-AirPods-5-hero-260909.png",
-      "img": {"x": 40, "y": 260, "w": 560},
-      "specs": ["Réduction active du bruit, format ouvert", "Jusqu'à 50 % de bruit en moins*", "Traduction en direct"],
+      "img": {
+        "x": 40,
+        "y": 260,
+        "w": 560
+      },
+      "specs": [
+        "Réduction active du bruit, format ouvert",
+        "Jusqu'à 50 % de bruit en moins*",
+        "Traduction en direct"
+      ],
       "note": "* par rapport aux AirPods 4 avec réduction active du bruit, selon Apple.",
       "coloris": []
     },
     {
       "id": "06_macbook-pro",
       "kicker": "ÉCRAN PROLED XDR",
-      "titre": [["MacBook", "w"], ["Pro", "c"]],
+      "titre": [
+        [
+          "MacBook",
+          "w"
+        ],
+        [
+          "Pro",
+          "c"
+        ]
+      ],
       "image": "assets/produits/Apple-MacBook-Pro-with-PROLED-XDR-Display-family-lineup-261028.png",
-      "img": {"x": 10, "y": 330, "w": 660},
-      "specs": ["Écran PROLED XDR 14″ et 16″", "Puces M5 Pro et M5 Max", "Jusqu'à 24 h d'autonomie"],
-      "coloris": [["#2b2c30", "Noir sidéral"], ["#c9cbcf", "Argent"]]
+      "img": {
+        "x": 10,
+        "y": 330,
+        "w": 660
+      },
+      "specs": [
+        "Écran PROLED XDR 14″ et 16″",
+        "Puces M5 Pro et M5 Max",
+        "Jusqu'à 24 h d'autonomie"
+      ],
+      "coloris": [
+        [
+          "#2b2c30",
+          "Noir sidéral"
+        ],
+        [
+          "#c9cbcf",
+          "Argent"
+        ]
+      ]
     },
     {
       "id": "07_nouveautes-apple-2026",
       "kicker": "DISPONIBLES CHEZ HAFIZ-TECH",
-      "titre": [["Nouveautés", "w"], ["Apple 2026", "c"]],
+      "titre": [
+        [
+          "Nouveautés",
+          "w"
+        ],
+        [
+          "Apple 2026",
+          "c"
+        ]
+      ],
       "collage": true,
-      "specs": ["iPhone 18 Pro · iPhone Duo", "Apple Watch Ultra 4 · Series 12", "AirPods 5 · MacBook Pro"],
+      "specs": [
+        "iPhone 18 Pro · iPhone Duo",
+        "Apple Watch Ultra 4 · Series 12",
+        "AirPods 5 · MacBook Pro"
+      ],
       "coloris": []
     }
   ]

@@ -10,7 +10,7 @@ const fs=require('fs'), path=require('path'), { execFileSync }=require('child_pr
   const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,height:1080},deviceScaleFactor:2});
   p.on('pageerror',e=>console.error('ERR',e.message));
   for(const id of ids){
-    await p.goto('file://'+path.join(__dirname,'index.html')); await p.evaluate(()=>document.fonts.ready);
+    await p.goto('http://127.0.0.1:8766/index.html'); await p.evaluate(()=>document.fonts.ready);
     await p.evaluate(id=>render(id),id);
     await p.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
     await p.waitForTimeout(150);
