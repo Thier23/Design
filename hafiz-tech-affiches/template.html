@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HAFIZ-TECH – Affiches Apple</title>
+<style>
+@font-face{font-family:BC;font-weight:600;src:url(assets/fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:BC;font-weight:700;src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:BC;font-weight:800;src:url(assets/fonts/barlow-condensed-latin-800-normal.woff2)}
+@font-face{font-family:BC;font-weight:900;src:url(assets/fonts/barlow-condensed-latin-900-normal.woff2)}
+@font-face{font-family:ID;font-weight:500;src:url(assets/fonts/InterDisplay-Medium.otf)}
+@font-face{font-family:ID;font-weight:600;src:url(assets/fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:ID;font-weight:700;src:url(assets/fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:ID;font-weight:800;src:url(assets/fonts/InterDisplay-ExtraBold.otf)}
+:root{--blue:#1E4FD0;--navy:#0A1F5C;--cyan:#3BB4F2;--cyan2:#7FD3FF;--grey1:#F4F5F7;--grey2:#DFE2E8;--ink:#111522}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;overflow:hidden;background:#fff}
+#p{position:relative;width:1080px;height:1080px;overflow:hidden;font-family:ID,sans-serif;color:var(--ink)}
+.abs{position:absolute}
+/* panneaux */
+#L{left:0;top:0;bottom:0;width:470px;background:linear-gradient(165deg,var(--grey1) 0%,#ECEEF2 55%,var(--grey2) 100%);overflow:hidden}
+#L:before{content:"";position:absolute;inset:-40px;background:url(assets/logo_hafiz_tech_transparent.png) 0 0/250px auto repeat;filter:grayscale(1);opacity:.075}
+#L:after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(90deg,#2A8FE6,var(--cyan))}
+#R{left:470px;top:0;right:0;bottom:0;overflow:hidden;
+  background:radial-gradient(520px 520px at 62% 58%,#46B0F5 0%,rgba(70,176,245,.55) 30%,rgba(30,79,208,0) 70%),linear-gradient(160deg,#1B4BCB 0%,#1E4FD0 40%,#123A9E 100%)}
+#R:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.08) 45%,rgba(255,255,255,0) 60%)}
+#R:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(255,255,255,.55),rgba(255,255,255,0))}
+/* logo */
+#logo{left:44px;top:0;width:392px;height:122px;background:#fff;border-radius:0 0 32px 32px;display:grid;place-items:center;
+  box-shadow:0 14px 34px rgba(10,31,92,.22),0 2px 0 rgba(10,31,92,.06)}
+#logo img{width:330px;height:auto;display:block}
+/* titre */
+#kick{right:40px;top:44px;padding:9px 20px;border-radius:40px;background:#fff;color:var(--blue);font-weight:800;font-size:17px;letter-spacing:.16em;box-shadow:0 8px 20px rgba(0,15,60,.25)}
+#ttl{right:40px;top:96px;text-align:right;font-family:BC;font-weight:800;line-height:.86;letter-spacing:-.005em}
+#ttl div{white-space:nowrap}
+#ttl .w{color:#fff}
+#ttl .c{color:var(--cyan);background:linear-gradient(180deg,#9BE0FF,#3BB4F2 55%,#1F95E0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ttl .s{color:#fff;font-weight:700;margin-top:6px;letter-spacing:.01em}
+#ttl{filter:drop-shadow(0 6px 0 rgba(6,24,90,.45)) drop-shadow(0 18px 28px rgba(0,10,50,.35))}
+/* specs */
+#specs{right:40px;width:450px;display:flex;flex-direction:column;gap:12px}
+.sp{display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:18px;background:rgba(255,255,255,.1);border:1.5px solid rgba(190,225,255,.35);
+  color:#fff;font-size:23px;font-weight:600;line-height:1.2;backdrop-filter:blur(2px)}
+.sp i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#7FD3FF,#2A8FE6);box-shadow:0 4px 10px rgba(0,20,80,.3)}
+/* produit */
+#hero{filter:drop-shadow(0 34px 34px rgba(5,20,70,.38)) drop-shadow(0 6px 8px rgba(5,20,70,.2))}
+#hero img{display:block;width:100%;height:auto}
+#floor{border-radius:50%;background:radial-gradient(closest-side,rgba(10,31,92,.30),rgba(10,31,92,0))}
+.fade img{-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 30%,#000 70%,transparent 86%);mask-image:linear-gradient(90deg,transparent 6%,#000 30%,#000 70%,transparent 86%)}
+/* coloris */
+#col{left:40px;top:792px;width:400px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:16px;font-weight:600;color:#3A4152}
+#col span{display:flex;align-items:center;gap:7px}
+#col b{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.15)}
+#colT{left:40px;top:762px;font-size:13px;font-weight:800;letter-spacing:.2em;color:#7A8296}
+/* contacts */
+#ct{left:40px;bottom:40px;width:410px}
+#ct .ad{font-size:25px;font-weight:800;line-height:1.18;color:var(--ink)}
+#ct .ad small{display:block;font-size:22px;font-weight:700}
+#ct .tel{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:35px;font-weight:800;color:var(--blue);letter-spacing:.005em;line-height:1.22}
+#ct .tel svg{flex:none}
+/* CTA + QR */
+#qr{right:40px;bottom:46px;width:158px;padding:10px;border-radius:20px;background:#fff;box-shadow:0 16px 30px rgba(0,15,60,.35);text-align:center}
+#qr img{display:block;width:100%;height:auto;border-radius:6px}
+#qr .lb{margin-top:6px;font-size:13px;font-weight:800;color:var(--navy);letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:5px}
+#cta{right:222px;bottom:78px;display:flex;align-items:center;gap:12px;padding:16px 24px 16px 18px;border-radius:60px;background:#fff;color:var(--navy);font-size:22px;font-weight:800;
+  box-shadow:0 14px 30px rgba(0,15,60,.35)}
+#cta:after{content:"";position:absolute;right:-24px;top:50%;margin-top:-1px;width:18px;height:2px;background:rgba(255,255,255,.6)}
+#legal{right:40px;bottom:14px;width:560px;text-align:right;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.62);line-height:1.3}
+</style>
+</head>
+<body>
+<div id="p">
+  <div class="abs" id="L"></div>
+  <div class="abs" id="R"></div>
+  <div id="art"></div>
+  <div class="abs" id="logo"><img src="assets/logo_hafiz_tech.png" alt="HAFIZ-TECH"></div>
+  <div class="abs" id="kick"></div>
+  <div class="abs" id="ttl"></div>
+  <div class="abs" id="specs"></div>
+  <div class="abs" id="colT"></div>
+  <div class="abs" id="col"></div>
+  <div class="abs" id="ct"></div>
+  <div class="abs" id="cta"></div>
+  <div class="abs" id="qr"></div>
+  <div class="abs" id="legal"></div>
+</div>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const WA=(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M12 2.2a9.7 9.7 0 00-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1012 2.2zm0 1.7a8 8 0 11-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0112 3.9z"/><path fill="${c}" d="M9 7.2c.2 0 .4 0 .6.4l.9 2c.1.2 0 .4-.1.6l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.7c.2-.2.4-.2.6-.1l2 .9c.3.1.4.3.4.6-.1 1-.9 1.9-2 1.9C11 16.3 7.7 13 7.7 9.3c0-1.1.8-2 1.3-2.1z"/></svg>`;
+const CHECK='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function render(id){
+  const a=D.affiches.find(x=>x.id===id);
+  $('kick').textContent=a.kicker;
+  // titre : chaque ligne est ajustée à la largeur de la colonne bleue
+  const T=$('ttl');T.innerHTML=a.titre.map(([t,k])=>`<div class="${k}">${esc(t)}</div>`).join('');
+  const MAXW=560, base=a.titre.length>2&&a.titre[2][1]!=='s'?150:176;
+  [...T.children].forEach(d=>{let fs=d.className==='s'?50:base;d.style.fontSize=fs+'px';while(d.scrollWidth>MAXW&&fs>40){fs-=2;d.style.fontSize=fs+'px';}});
+  // harmonise : les grandes lignes prennent la plus petite taille trouvée
+  const big=[...T.children].filter(d=>d.className!=='s');const m=Math.min(...big.map(d=>parseFloat(d.style.fontSize)));big.forEach(d=>d.style.fontSize=m+'px');
+  const tb=T.offsetTop+T.offsetHeight;
+  $('specs').style.top=(tb+30)+'px';
+  $('specs').innerHTML=a.specs.map(s=>`<div class="sp"><i>${CHECK}</i><span>${esc(s)}</span></div>`).join('');
+  // visuel
+  let art='';
+  if(a.collage){
+    const C=[
+      ['assets/produits/Apple-MacBook-Pro-with-PROLED-XDR-Display-family-lineup-261028.png',30,250,560,''],
+      ['assets/produits/Apple-Watch-Series-12-2up-260909.png',-40,480,330,''],
+      ['assets/produits/Apple-iPhone-18-Pro-color-lineup-260909.png',220,350,330,''],
+      ['assets/produits/Apple-iPhone-Duo-colors-260909.png',300,610,330,''],
+      ['assets/produits/Apple-AirPods-5-hero-260909.png',120,600,230,'']];
+    art=`<div class="abs" id="floor" style="left:-20px;top:720px;width:720px;height:110px"></div>`+C.map(([src,x,y,w])=>`<div class="abs" id="hero" style="left:${x}px;top:${y}px;width:${w}px"><img src="${src}"></div>`).join('');
+  } else {
+    const g=a.img;
+    art=`<div class="abs" id="floor" style="left:${g.x+g.w*.1}px;top:${g.y}px;width:${g.w*.8}px;height:90px"></div><div class="abs${g.fade?' fade':''}" id="hero" style="left:${g.x}px;top:${g.y}px;width:${g.w}px"><img src="${a.image}"></div>`;
+  }
+  $('art').innerHTML=art;
+  const img=$('art').querySelector('#hero:last-child img');
+  // ombre au sol calée sous le produit
+  img.decode().then(()=>{if(!a.collage){const f=$('floor');f.style.top=(a.img.y+img.offsetHeight-55)+'px';}});
+  // coloris
+  $('colT').textContent=a.coloris.length?'COLORIS':'';
+  $('col').innerHTML=a.coloris.map(([c,n])=>`<span><b style="background:${c}"></b>${esc(n)}</span>`).join('');
+  // contacts
+  $('ct').innerHTML=`<div class="ad">${esc(D.adresse[0])}<small>${esc(D.adresse[1])}</small></div>`+D.telephones.map(t=>`<div class="tel">${WA(30,'#25A35A')}${esc(t)}</div>`).join('');
+  $('cta').innerHTML=`${WA(28,'#25A35A')}<span>${esc(D.cta)}</span>`;
+  $('qr').innerHTML=`<img src="${D.qr}" alt="QR WhatsApp"><div class="lb">${WA(14,'#25A35A')}SCANNEZ</div>`;
+  $('legal').textContent=(a.note?a.note+' ':'')+D.legal;
+}
+window.render=render;
+</script>
+</body>
+</html>
