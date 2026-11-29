@@ -1,11 +1,12 @@
 # Musique originale « ambiante & commerciale » (afro-pop / amapiano léger), synthèse pure — aucun échantillon externe.
 # 120 BPM, mesure = 2 s, progression F#m – D – A – E, calée sur le film v3 (64,3 s).
 # Sortie : musique_v4.wav (musique + effets sonores adoucis, sans voix off)
-import numpy as np, wave
-SR=48000; DUR=65.6; N=int(SR*DUR); rng=np.random.default_rng(11)
+import numpy as np, wave, os
+SHORT=os.environ.get('SHORT')=='1'
+SR=48000; DUR=33.4 if SHORT else 67.4; N=int(SR*DUR); rng=np.random.default_rng(11)
 L=np.zeros(N); R=np.zeros(N)          # bus principal
 WL=np.zeros(N); WR=np.zeros(N)        # bus envoyé en réverbération
-NA,NS,SEG=6,5,1.8; T_A=9.0; T_SB=T_A+NA*SEG; T_S=T_SB+1.0; T_R=T_S+NS*SEG; T_AC=T_R+8.5; T_T=T_AC+4.2; T_M=T_T+5.2; T_G=T_M+5.2; T_C=T_G+1.2
+NA,NS,SEG=(3,2,1.8) if SHORT else (7,5,1.8); T_A=9.0; T_SB=T_A+NA*SEG; T_S=T_SB+1.0; T_R=T_S+NS*SEG; T_AC=T_R+(2.9 if SHORT else 8.5); T_T=T_AC+(0 if SHORT else 4.2); T_M=T_T+(0 if SHORT else 5.2); T_G=T_M+(0 if SHORT else 5.2); T_C=T_G+(0 if SHORT else 1.2)
 tt=lambda d:np.arange(int(d*SR))/SR
 NOTE=lambda m:440*2**((m-69)/12)
 def add(s,t,g=1.,pan=0.,wet=0.):
@@ -116,10 +117,10 @@ def hook(t0,t1,g):
         b=bar_of(t); k=int(round((t%2.0)/.25))%8; m=HOOK[b][k]
         add(pluck(NOTE(m),.7,bright=1.6),t,g,pan=.1,wet=.4); add(pluck(NOTE(m-12),.5),t,g*.3,wet=.3)
         t+=.25
-hook(T_C+.0,DUR-1.5,.08); hook(T_A+3.6,T_A+7.6,.06)
+hook(T_C+.0,DUR-1.5,.08); hook(T_A+(1.8 if SHORT else 3.6),T_A+(5.4 if SHORT else 7.6),.06)
 # transitions musicales
-add(swell(4.0),0,.6,wet=.5); add(riser(1.5),5.5,.5); add(riser(1.0),T_SB,.4); add(riser(2.0),T_G-2.0,.5); add(riser(1.0),T_R-1.0,.3)
-for k in range(8): add(clap(),T_G-1.0+k*.125,.25+k*.06,wet=.2)       # roulement avant la mosaïque
+add(swell(4.0),0,.6,wet=.5); add(riser(1.5),5.5,.5); add(riser(1.0),T_SB,.4); add(riser(2.0 if not SHORT else 1.0),T_C-(1.0 if SHORT else 2.0),.5); add(riser(1.0),T_R-1.0,.3)
+for k in range(8): add(clap(),T_C-1.0+k*.125,.25+k*.06,wet=.2)       # roulement avant la fin
 for m in CH[2]+[69,73]: add(pad([NOTE(m)],3.2,att=.05,rel=2.8,bright=2600),DUR-3.3,.2,wet=.6)   # accord final (A)
 # ---------------- effets sonores adoucis ----------------
 def tick(f=1800): x=tt(.06); return np.sin(2*np.pi*f*x)*np.exp(-x*70)
@@ -135,12 +136,21 @@ def key(): x=tt(.05); return filt(rng.standard_normal(len(x)),1500,7000)*np.exp(
 def ring(d=.8): x=tt(d); return (np.sin(2*np.pi*1400*x)+np.sin(2*np.pi*1760*x))*.12*(np.sin(2*np.pi*20*x)>0)*np.minimum(1,(d-x)/.05)
 FX=.75
 # intro logo
-add(whoosh(.55,200,2500),.45,.4*FX,-.5,.3); add(whoosh(.55,200,2500),.47,.4*FX,.5,.3); add(impact(2.5),1.0,.75*FX,wet=.3); add(bell(1318,2.5),1.02,.3,wet=.5)
-for j in range(9): add(tick(1100+90*j),1.15+j*.07,.18,(j/8-.5))
-add(bell(2637,1.5),2.5,.25,wet=.5)
+def hum(d):
+    x=tt(d); return (np.sin(2*np.pi*55*x)+.4*np.sin(2*np.pi*110*x)+filt(rng.standard_normal(len(x)),2000,6000)*.15*(np.sin(2*np.pi*8*x)>0))*np.sin(np.pi*np.clip(x/d,0,1))*.25
+add(hum(1.0),0,.6)                                                                    # circuit qui s'allume
+for j in range(10): add(tick(2200+150*(j%4)),.05+j*.07,.08,(j%3-1)*.6)
+add(whoosh(.55,200,2500),.35,.35*FX,0,.3)                                            # le téléphone monte
+add(whoosh(.25,300,2500),.85,.2*FX); add(tick(1200),1.1,.4); add(tick(2600),1.11,.25)   # câble branché + étincelle
+add(bell(1568,.8),1.15,.15,wet=.4)                                                   # charge
+add(bell(1046,2.0),1.62,.22,wet=.6); add(bell(1568,1.8),1.64,.16,wet=.6); add(bell(2093,1.6),1.66,.12,wet=.6)   # démarrage
+add(whoosh(.5,200,4500),2.05,.45*FX)                                                 # plongée dans l'écran
+add(impact(2.5),2.5,.8*FX,wet=.3); add(bell(1318,2.5),2.52,.28,wet=.5)
+for j in range(9): add(tick(1100+90*j),2.55+j*.055,.16,(j/8-.5))
+add(bell(2637,1.5),3.15,.22,wet=.5)
 for i,t in enumerate([4.0,4.5,5.0,5.5]): add(impact(.9,.55+.1*i),t,.7*FX); add(kick(.9),t,.8)
 add(whoosh(.35,300,3000),6.0,.35*FX,-.6); add(whoosh(.35,300,3000),6.05,.35*FX,.6); add(impact(2.2,.9),7.0,.8*FX,wet=.3)
-fxk=['cols','split','lid','watch','spin','airpods','cols','flip','flip','spin','pop']
+fxk=['cols','watch','pop','cols','flip'] if SHORT else ['cols','split','lid','watch','spin','airpods','pop','cols','flip','flip','spin','pop']
 for i in range(NA+NS):
     a=T_A+i*SEG if i<NA else T_S+(i-NA)*SEG
     add(tick(2300),a,.28); add(whoosh(.36,300,4500),a+.05,.3*FX,.6 if i%2 else -.6); add(whoosh(.25,3500,400),a+SEG-.22,.15*FX)
@@ -152,15 +162,18 @@ for i in range(NA+NS):
     elif k in ('flip','spin','lid','split'): add(whoosh(.45,4000,400) if k=='flip' else whoosh(.45,300,3000),a+.25,.22*FX)
 add(whoosh(.3,5000,300),T_SB-.1,.35*FX); add(impact(1.6,.9),T_SB,.7*FX,wet=.3)
 add(impact(1.2,.6),T_R,.5*FX); add(whoosh(.5,2500,300),T_R+1.0,.25*FX); add(tick(2000),T_R+1.6,.25); add(bell(2093,1),T_R+1.75,.15,wet=.4)
-add(tick(800),T_R+3.7,.3)
-for k in range(8): add(tick(900+180*k),T_R+3.7+k*.2,.08)
-add(bell(2637,.8),T_R+5.3,.15,wet=.4)
-for k in range(4): add(tick(1600),T_R+6.3+k*.35,.2)
-for k in range(4): add(tick(1100+200*k),T_AC+1.15+k*.6,.28,(k%2-.5))
-add(bell(1046,2.2),T_T+.05,.15,wet=.5)
-add(whoosh(.8,300,2000),T_M,.25*FX); add(whoosh(.3,3000,500),T_M+.8,.3*FX); add(thud(),T_M+1.05,.6); add(bell(1760,1.2),T_M+1.08,.16,wet=.5)
-for i in range(12): add(tick(900+120*(i%6)),T_G+i*.06,.2,(i%3-1)*.5)
-add(impact(1.4,.9),T_G+.7,.6*FX); add(impact(3.0,1.0),T_C,.7*FX,wet=.3); add(bell(1318,3),T_C+.05,.22,wet=.5)
+if not SHORT:
+    add(tick(800),T_R+3.7,.3)
+    for k in range(8): add(tick(900+180*k),T_R+3.7+k*.2,.08)
+    add(bell(2637,.8),T_R+5.3,.15,wet=.4)
+    for k in range(4): add(tick(1600),T_R+6.3+k*.35,.2)
+    for k in range(4): add(tick(1100+200*k),T_AC+1.15+k*.6,.28,(k%2-.5))
+    add(bell(1046,2.2),T_T+.05,.15,wet=.5)
+if not SHORT:
+    add(whoosh(.8,300,2000),T_M,.25*FX); add(whoosh(.3,3000,500),T_M+.8,.3*FX); add(thud(),T_M+1.05,.6); add(bell(1760,1.2),T_M+1.08,.16,wet=.5)
+    for i in range(12): add(tick(900+120*(i%6)),T_G+i*.06,.2,(i%3-1)*.5)
+    add(impact(1.4,.9),T_G+.7,.6*FX); 
+add(impact(3.0,1.0),T_C,.7*FX,wet=.3); add(bell(1318,3),T_C+.05,.22,wet=.5)
 def pop(f=1200): x=tt(.12); return np.sin(2*np.pi*f*x*(1+.5*np.exp(-x*40)))*np.exp(-x*30)*.6
 def swoosh(): return whoosh(.22,600,5000)
 # conversation : frappe, envoi, réception
@@ -179,6 +192,6 @@ def conv(x,h): n=len(x)+len(h); return np.fft.irfft(np.fft.rfft(x,n)*np.fft.rfft
 L+=.55*conv(WL,irn[0]); R+=.55*conv(WR,irn[1])
 fade=np.ones(N); k=int(1.5*SR); fade[-k:]=np.linspace(1,0,k)**1.5
 st=np.stack([L*fade,R*fade],1); st=np.tanh(st*1.1)/1.1; st/=np.abs(st).max()/.89
-with wave.open('musique_v4.wav','wb') as w:
+with wave.open('musique_court.wav' if SHORT else 'musique_v4.wav','wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st*32767).astype('<i2').tobytes())
 print('musique_v4.wav ok')
