@@ -278,7 +278,20 @@ def puzzle3d():
 <div class="abs" style="left:0;right:0;bottom:0;height:92px;background:{BX};display:flex;justify-content:center;align-items:center">{contacts("#fff", "#9BE07F", 25, 56)}</div>'''
     return page(body)
 
+# =====================================================================
+# 06 — LA CLÉ POUR CONCLURE en 3D (rendu Blender/Cycles : 3d/calendar_scene.py)
+# =====================================================================
+def calendrier3d():
+    body = f'''<div class="abs" style="inset:0;background:url(3d/render_calendrier_2160x2700.png) center/cover"></div>
+<div class="abs" style="left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(40,0,8,.45),rgba(40,0,8,0))"></div>
+<div class="abs" style="left:80px;top:86px;display:flex;align-items:center;gap:14px;font:700 22px Pop;letter-spacing:5px;color:#fff"><span style="width:40px;height:4px;background:#7FD45E"></span>BON MOIS DE DÉCEMBRE</div>
+<div class="abs disp" style="left:74px;top:144px;font-size:136px;color:#fff;text-shadow:0 4px 24px rgba(30,0,6,.35)">La clé pour<br>conclure<span style="color:#7FD45E">.</span></div>
+<div class="abs" style="left:80px;top:408px;width:620px;font:500 27px/1.4 Pop;color:#fff;text-shadow:0 2px 12px rgba(30,0,6,.4)">Achat ou construction : profitez de nos <b style="font-weight:700">dernières offres de l’année</b>.</div>
+<div class="abs" style="left:0;right:0;bottom:0;height:118px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 64px">
+  <img src="assets/logo.png" style="height:76px">{contacts(INK, BX, 23, 34).replace('gap:34px','gap:34px;flex-direction:column;align-items:flex-end;gap:6px')}</div>'''
+    return page(body)
+
 if __name__ == "__main__":
-    for name, fn in [("01_puzzle", puzzle), ("02_brique", brique), ("03_calendrier", calendrier), ("04_plan", plan), ("05_puzzle_3d", puzzle3d)]:
+    for name, fn in [("01_puzzle", puzzle), ("02_brique", brique), ("03_calendrier", calendrier), ("04_plan", plan), ("05_puzzle_3d", puzzle3d), ("06_cle_3d", calendrier3d)]:
         open(f"{name}.html", "w", encoding="utf-8").write(fn())
     print("ok")
