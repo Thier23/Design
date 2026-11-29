@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HAFIZ-TECH – Spot application</title>
+<style>
+@font-face{font-family:BC;font-weight:900;src:url(assets/fonts/barlow-condensed-latin-900-normal.woff2)}
+@font-face{font-family:IDL;src:url(assets/fonts/InterDisplay-Light.otf)}
+@font-face{font-family:ID;font-weight:500;src:url(assets/fonts/InterDisplay-Medium.otf)}
+@font-face{font-family:ID;font-weight:600;src:url(assets/fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:ID;font-weight:700;src:url(assets/fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:ID;font-weight:800;src:url(assets/fonts/InterDisplay-ExtraBold.otf)}
+:root{--ink:#0A1F5C;--blue:#1E4FD0;--cyan:#50C4FF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:ID,sans-serif;color:var(--ink);background:#fff}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.abs{position:absolute}
+img{display:block}
+.mask{overflow:hidden;display:block;padding:0 20px .1em;margin:0 -20px}.mask>span{display:inline-block}
+/* ===== A · style Apple ===== */
+#A{background:#f5f5f7}
+#hA{left:0;right:0;top:300px;text-align:center;font-size:104px;font-weight:700;letter-spacing:-.04em;color:#1d1d1f}
+#subA{left:0;right:0;top:430px;text-align:center;font-size:44px;font-weight:600;color:#6e6e73;letter-spacing:-.02em}
+#duoW{left:540px;top:1040px;perspective:2400px}
+#duo{position:relative;transform:translate(-50%,-50%);width:1020px;height:525px;transform-style:preserve-3d}
+#duo .h{position:absolute;top:0;width:50%;height:100%;overflow:hidden}
+#duo .h img{position:absolute;top:0;width:1020px;height:525px}
+#duo .L{left:0;transform-origin:100% 50%}#duo .R{left:50%;transform-origin:0 50%}#duo .R img{left:-510px}
+#duoSh{left:240px;top:1300px;width:600px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),rgba(0,0,0,0))}
+#brandA{left:0;right:0;bottom:170px;text-align:center}
+#brandA img{width:420px;margin:0 auto}
+#portal{left:540px;top:1040px;width:10px;height:10px;margin:-5px;border-radius:30px;background:linear-gradient(160deg,#1E52D8,#071650)}
+/* ===== LOGO ===== */
+#L{background:radial-gradient(900px 900px at 50% 50%,#1a49c8,#0a246f 55%,#020a26)}
+#card{left:390px;top:810px;width:300px;height:300px;border-radius:70px;background:#fff;overflow:hidden;box-shadow:0 30px 70px rgba(0,8,40,.55),0 0 60px rgba(120,200,255,.5)}
+#card img{position:absolute;height:240px;width:auto;left:28px;top:30px;max-width:none}
+#lg{left:90px;top:860px;width:900px;height:241px;perspective:900px}
+#lg .seg{position:absolute;inset:0}#lg .seg img{width:900px;height:241px}
+#lgShine{left:90px;top:860px;width:900px;height:241px;-webkit-mask:url(assets/logo_hafiz_tech_blanc.png) 0 0/100% 100%;mask:url(assets/logo_hafiz_tech_blanc.png) 0 0/100% 100%;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,#fff 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;background-repeat:no-repeat}
+#eS{width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;box-shadow:0 0 24px 10px rgba(120,210,255,1),0 0 70px 26px rgba(80,160,255,.7)}
+#tagL{left:0;right:0;top:1170px;text-align:center;color:#DCEBFF;font-weight:700;font-size:28px;letter-spacing:.5em;text-indent:.5em}
+#lgWipe{left:540px;top:960px;width:10px;height:10px;margin:-5px;border-radius:50%;background:#f5f5f7}
+/* ===== B · application 3D ===== */
+#B{background:radial-gradient(900px 1000px at 50% 40%,#2c63e6,#123a9e 55%,#061543)}
+.blob{position:absolute;border-radius:50%;filter:blur(1px)}
+.ringO{position:absolute;border-radius:50%;border:44px solid rgba(160,215,255,.55);box-shadow:inset 0 0 30px rgba(255,255,255,.5),0 30px 60px rgba(0,8,40,.35)}
+#stg{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:2400px;perspective-origin:50% 40%}
+#ph{position:absolute;left:280px;top:420px;width:520px;height:1080px;transform-style:preserve-3d}
+#ph .fr{position:absolute;inset:0;border-radius:78px;background:linear-gradient(135deg,#d8dcf2,#4a4f78 30%,#272a43 60%,#a6acd8);transform:translateZ(-2px)}
+#ph .scr{position:absolute;left:14px;top:14px;right:14px;bottom:14px;border-radius:66px;background:#f3f6fd;transform-style:preserve-3d}
+#ph .isl{position:absolute;left:50%;top:18px;width:120px;height:34px;margin-left:-60px;border-radius:18px;background:#000;transform:translateZ(1px)}
+.pg{position:absolute;inset:0;transform-style:preserve-3d}
+.ah{position:absolute;left:28px;right:28px;top:70px;display:flex;align-items:center;justify-content:space-between}
+.ah img{height:40px}
+.ah i{width:46px;height:46px;border-radius:50%;background:#e3ebff}
+.srch{position:absolute;left:28px;right:28px;top:136px;height:56px;border-radius:30px;background:#fff;box-shadow:0 2px 10px rgba(10,40,120,.08);font-size:19px;color:#8a93ad;display:flex;align-items:center;padding:0 22px}
+.ttl{position:absolute;left:30px;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.grid{position:absolute;left:24px;right:24px;top:270px;height:560px;transform-style:preserve-3d}
+.cd{position:absolute;width:224px;height:270px;border-radius:26px;background:#fff;box-shadow:0 4px 14px rgba(10,40,120,.1);transform-style:preserve-3d}
+.cd .im{position:absolute;left:12px;right:12px;top:12px;height:170px;border-radius:18px;background:linear-gradient(160deg,#eef3ff,#d9e4fb);display:grid;place-items:center}
+.cd .im img{max-width:86%;max-height:86%}
+.cd .pop{position:absolute;left:12px;right:12px;top:12px;height:170px;display:grid;place-items:center}
+.cd .pop img{max-width:86%;max-height:86%;filter:drop-shadow(0 30px 24px rgba(0,8,40,.45))}
+.cd b{position:absolute;left:16px;right:10px;top:192px;font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden}
+.cd span{position:absolute;left:16px;top:222px;font-size:15px;font-weight:600;color:#2E9E4F}
+.bnr{position:absolute;left:24px;right:24px;top:850px;height:150px;border-radius:26px;background:linear-gradient(120deg,#1E4FD0,#50C4FF);color:#fff;padding:22px 26px}
+.bnr b{display:block;font-size:30px;font-weight:800}.bnr span{display:block;font-size:19px;margin-top:6px;opacity:.9}
+/* fiche produit */
+#p2 .hero{position:absolute;left:24px;right:24px;top:80px;height:470px;border-radius:30px;background:linear-gradient(160deg,#eef3ff,#d4e0fa);display:grid;place-items:center;transform-style:preserve-3d}
+#p2 .hero img{width:88%;filter:drop-shadow(0 30px 26px rgba(0,8,40,.35))}
+#p2 h4{position:absolute;left:30px;top:580px;font-size:42px;font-weight:800;letter-spacing:-.03em}
+#p2 .sub{position:absolute;left:30px;top:640px;font-size:21px;font-weight:600;color:#5a6688}
+#p2 .cols{position:absolute;left:30px;top:690px;display:flex;gap:14px}
+#p2 .cols i{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+#p2 .row{position:absolute;left:24px;right:24px;top:770px;display:flex;gap:14px}
+#p2 .row div{flex:1;height:70px;border-radius:20px;background:#fff;box-shadow:0 2px 10px rgba(10,40,120,.08);display:grid;place-items:center;font-size:20px;font-weight:700}
+#buy{position:absolute;left:24px;right:24px;top:880px;height:96px;border-radius:30px;background:#0A1F5C;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:28px;font-weight:800;overflow:hidden;transform-style:preserve-3d}
+#buyGlow{position:absolute;left:24px;right:24px;top:880px;height:96px;border-radius:30px;opacity:0}
+#tapB{position:absolute;left:230px;top:928px;width:90px;height:90px;margin:-45px;border-radius:50%;border:4px solid rgba(255,255,255,.95);opacity:0}
+/* catégories (couleurs qui changent) */
+#p3 .cat{position:absolute;left:24px;right:24px;height:150px;border-radius:26px;color:#fff;display:flex;align-items:center;gap:20px;padding:0 26px;font-size:30px;font-weight:800}
+#p3 .cat img{height:110px}
+/* ===== C · widget de services ===== */
+#C{background:radial-gradient(900px 1000px at 50% 55%,#2c63e6,#123a9e 55%,#061543)}
+#C .gridbg{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:90px 90px}
+#cPh{left:620px;top:860px;width:380px;height:790px;border-radius:58px;padding:11px;background:linear-gradient(135deg,#d8dcf2,#4a4f78 30%,#272a43 60%,#a6acd8);box-shadow:30px 50px 80px rgba(0,8,40,.55);transform:rotate(-6deg)}
+#cPh .s{width:100%;height:100%;border-radius:48px;overflow:hidden;background:#071a5c;position:relative}
+#cPh .s img.lg{position:absolute;left:40px;right:40px;top:80px;width:280px}
+#cPh .s .it{position:absolute;left:24px;right:24px;height:120px;border-radius:22px;background:rgba(255,255,255,.1);display:flex;align-items:center;gap:14px;padding:0 16px;color:#fff;font-size:20px;font-weight:700}
+#cPh .s .it img{height:92px}
+#svImg{left:540px;top:760px;width:480px;height:640px;border-radius:44px;overflow:hidden;box-shadow:0 40px 80px rgba(0,8,40,.5),0 0 0 3px rgba(200,235,255,.7)}
+#svImg .c{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#eef3ff,#c9d8f8)}
+#svImg .c img{max-width:88%;max-height:80%;filter:drop-shadow(0 26px 24px rgba(0,8,40,.35))}
+#svImg .c img.ph{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover;filter:none}
+#wdg{left:40px;top:1440px;width:500px;height:230px;border-radius:44px;background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,.14));border:2px solid rgba(255,255,255,.7);
+  box-shadow:0 30px 60px rgba(0,8,40,.35),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(14px)}
+#wdg .tl{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:24px;font-weight:800;letter-spacing:.18em;color:#fff}
+#wdg .bar{position:absolute;left:50px;right:50px;top:78px;height:6px;border-radius:3px;background:rgba(255,255,255,.35)}
+#wdg .bar i{display:block;height:100%;width:0;border-radius:3px;background:#fff}
+#wdg .ctl{position:absolute;left:0;right:0;top:110px;display:flex;justify-content:center;gap:70px}
+#wdg .ctl div{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+#tap{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,.25) 60%,rgba(255,255,255,0))}
+#tapR{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;border:4px solid #fff;opacity:0}
+#dash{position:absolute;left:0;top:0}
+#svc{left:60px;right:60px;top:300px;text-align:left;color:#fff;font-family:BC;font-weight:900;text-transform:uppercase;line-height:.88}
+#svc .k{font-size:76px;color:#9FE0FF}
+#svc .t{font-size:150px}
+#icon{left:390px;top:120px;width:300px;height:300px;border-radius:70px;background:#fff;display:grid;place-items:center;box-shadow:0 30px 60px rgba(0,8,40,.4)}
+#icon img{width:250px}
+/* ===== D · fin sur motif ===== */
+#D{background:#fff}
+#pat{position:absolute;inset:-200px;opacity:.6;background-size:180px 180px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='%2350C4FF' stroke-width='2.5' opacity='.55'><rect x='40' y='40' width='56' height='56' rx='10' transform='rotate(45 68 68)'/><rect x='130' y='120' width='34' height='34' rx='7' transform='rotate(45 147 137)'/></g></svg>")}
+#dIcon{left:390px;top:520px;width:300px;height:300px;border-radius:70px;background:#fff;display:grid;place-items:center;box-shadow:0 30px 70px rgba(10,40,120,.25),0 0 0 2px #e3ebff}
+#dIcon img{width:250px}
+#tag{left:0;right:0;top:880px;text-align:center;font-size:44px;font-weight:800;letter-spacing:.04em;color:var(--blue);min-height:60px}
+#tag .cur{display:inline-block;width:4px;height:46px;background:var(--blue);vertical-align:-6px;margin-left:4px}
+#dBtn{left:120px;width:840px;top:1060px;height:120px;border-radius:70px;display:flex;align-items:center;justify-content:center;gap:20px;font-size:44px;font-weight:800;color:#fff;background:linear-gradient(180deg,#2E6BF0,#0A1F5C);box-shadow:0 20px 50px rgba(30,79,208,.35);overflow:hidden}
+#dBtn .sh{position:absolute;top:-30px;bottom:-30px;width:160px;left:-240px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg)}
+#dTel{left:0;right:0;top:1230px;text-align:center;font-size:56px;font-weight:800;color:var(--ink)}
+#dTel small{display:block;font-size:42px;margin-top:6px;color:#2a3a6a}
+#dAdr{left:0;right:0;top:1420px;text-align:center;font-size:34px;font-weight:700;color:#3A4566}
+#leg{left:120px;right:120px;bottom:40px;text-align:center;font-size:16px;color:#8a93ad}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#J{background:radial-gradient(900px 800px at 60% 55%,#3C8CFF 0%,#1E52D8 40%,#0F2F96 75%,#081E66 100%);color:#fff}
+#jLogo{left:390px;top:70px;width:300px}#jLogo img{width:100%}
+#jH1{left:60px;width:400px;top:330px;font-family:IDL;font-size:66px;line-height:1.02;letter-spacing:-.03em}
+#jH1 b{font-family:ID;font-weight:800}
+#jH2{left:60px;top:1130px;width:380px}
+#jH2 span{display:block;font-family:BC;font-weight:900;font-size:56px;line-height:.9}
+#jH2 b{display:block;font-family:BC;font-weight:900;font-size:120px;line-height:.86;color:#9FE0FF}
+#jH2 em{display:block;font-style:normal;font-size:20px;font-weight:800;letter-spacing:.14em;margin-top:10px}
+#jFloor{left:300px;top:1440px;width:900px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,20,90,.55),rgba(5,20,90,.15) 60%,rgba(0,0,0,0))}
+#jFloor2{left:410px;top:1500px;width:700px;height:170px;border-radius:50%;border:2px solid rgba(160,215,255,.3)}
+#jPhW{left:440px;top:470px;width:560px;height:1150px;perspective:2400px}
+#jPh{position:absolute;inset:0;border-radius:80px;padding:15px;background:linear-gradient(135deg,#d8dcf2,#4a4f78 30%,#272a43 60%,#a6acd8);box-shadow:40px 60px 100px rgba(0,8,40,.55);transform-origin:50% 60%}
+#jPh .s{position:relative;width:100%;height:100%;border-radius:66px;overflow:hidden;background:#f4f7fd;color:#0A1F5C}
+#jPh .sbar{height:64px;display:flex;justify-content:space-between;align-items:center;padding:14px 50px 0 60px;font-size:21px;font-weight:700}
+#jPh .isl{position:absolute;left:50%;top:18px;width:130px;height:36px;margin-left:-65px;border-radius:20px;background:#000}
+.jh{display:flex;justify-content:space-between;align-items:center;padding:8px 26px}
+.jh img{height:46px}
+.cart{position:relative;width:54px;height:54px;border-radius:50%;background:#e3ebff;display:grid;place-items:center}
+.cart i{position:absolute;right:-4px;top:-4px;width:26px;height:26px;border-radius:50%;background:#25D366;color:#fff;font-size:15px;font-style:normal;font-weight:800;display:grid;place-items:center;transform:scale(0)}
+.jsr{margin:8px 26px 14px;height:56px;border-radius:30px;background:#fff;box-shadow:0 2px 10px rgba(10,40,120,.08);display:flex;align-items:center;padding:0 22px;font-size:19px;color:#8a93ad}
+.jbn{position:relative;margin:0 22px;height:200px;border-radius:26px;overflow:hidden;background:linear-gradient(120deg,#0A1F5C,#1E4FD0 60%,#50C4FF);color:#fff;padding:24px}
+.jbn small{display:block;font-size:15px;font-weight:800;letter-spacing:.2em;color:#9FE0FF}.jbn b{display:block;font-family:BC;font-weight:900;font-size:62px;line-height:1}.jbn span{display:block;font-size:18px;margin-top:4px}
+.jbn img{position:absolute;right:-10px;top:20px;height:180px}
+.jcat{display:flex;justify-content:space-between;padding:18px 26px 6px}
+.jcat div{width:90px;text-align:center;font-size:14px;font-weight:700;color:#3A4566}
+.jcat i{display:grid;place-items:center;width:74px;height:74px;margin:0 auto 6px;border-radius:50%;background:#e3ebff}
+.jcat img{max-width:58px;max-height:58px}
+.jsec{display:flex;justify-content:space-between;align-items:baseline;padding:10px 26px}
+.jsec b{font-size:24px}.jsec span{font-size:16px;font-weight:700;color:#1E4FD0}
+.jgrid{display:flex;gap:12px;padding:0 22px}
+.jc{position:relative;flex:1;background:#fff;border-radius:20px;padding:10px;box-shadow:0 3px 12px rgba(10,40,120,.08)}
+.jc .im{height:150px;border-radius:14px;background:linear-gradient(160deg,#eef3ff,#d9e4fb);display:grid;place-items:center}
+.jc .im img{max-width:90%;max-height:90%}
+.jc b{display:block;margin-top:8px;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden}
+.jc .st{font-size:13px;color:#F6A623;margin-top:2px}.jc .st em{font-style:normal;color:#8a93ad}
+.jc .ad{margin-top:8px;height:40px;border-radius:12px;background:#0A1F5C;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center}
+.jcta{position:absolute;left:22px;right:22px;bottom:110px;height:84px;border-radius:24px;background:#25D366;color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 30px rgba(37,211,102,.45);opacity:0}
+.jtab{position:absolute;left:0;right:0;bottom:0;height:90px;background:#fff;border-top:1px solid #e3e9f5;display:flex;justify-content:space-around;align-items:center}
+.jtab i{width:34px;height:34px;border-radius:10px;background:#d3dcf0}.jtab i.on{background:#1E4FD0}
+#jTap{position:absolute;width:110px;height:110px;margin:-55px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25);opacity:0}
+#jPill{left:50%;bottom:60px;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;border-radius:60px;border:2.5px solid rgba(255,255,255,.9);overflow:hidden;box-shadow:0 18px 40px rgba(0,8,40,.4)}
+#jPill b{padding:20px 34px;background:#fff;color:#0A1F5C;font-size:32px;font-weight:800;border-radius:60px}
+#jPill span{padding:20px 34px 20px 26px;font-size:32px;font-weight:700}
+#jAdr{left:0;right:0;bottom:160px;text-align:center;font-size:24px;font-weight:600;color:rgba(230,240,255,.92)}
+#grain{position:absolute;inset:-160px;opacity:.05;mix-blend-mode:overlay;background-size:256px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>")}
+</style>
+</head>
+<body>
+<div id="st">
+ <div class="sc" id="L"><canvas id="spk" width="1080" height="1920" class="abs" style="left:0;top:0"></canvas>
+  <svg class="abs" id="ol" width="1080" height="1920" style="left:0;top:0"><rect id="olR" x="390" y="810" width="300" height="300" rx="70" fill="none" stroke="#9FE0FF" stroke-width="5"/></svg>
+  <div class="abs" id="card"><img src="assets/logo_hafiz_tech.png"></div>
+  <div class="abs" id="lg"></div><div class="abs" id="lgShine"></div>
+  <div class="abs" id="eS"></div>
+  <div class="abs" id="tagL">VENTE · RÉPARATION · ACCESSOIRES</div>
+  <div class="abs" id="lgWipe"></div>
+ </div>
+ <!-- A -->
+ <div class="sc" id="A">
+  <div class="abs" id="hA"><div class="mask"><span id="hAt">Akwaba.</span></div></div>
+  <div class="abs" id="subA"><div class="mask"><span>Les nouveautés sont chez HAFIZ-TECH.</span></div></div>
+  <div class="abs" id="duoSh"></div>
+  <div class="abs" id="duoW"><div id="duo"><div class="h L"><img src="assets/produits/apple_iphone_duo.png"></div><div class="h R"><img src="assets/produits/apple_iphone_duo.png"></div></div></div>
+  <div class="abs" id="brandA"><img src="assets/logo_hafiz_tech.png"></div>
+  <div class="abs" id="portal"></div>
+ </div>
+ <!-- B -->
+ <div class="sc" id="B">
+  <div id="shapes"></div>
+  <div id="stg"><div id="ph"><div class="fr"></div><div class="scr">
+   <div class="pg" id="p1">
+    <div class="ah"><img src="assets/logo_hafiz_tech.png"><i></i></div>
+    <div class="srch">Rechercher un appareil…</div>
+    <div class="ttl" style="top:222px">Nouveautés 2026</div>
+    <div class="grid" id="grid"></div>
+    <div class="bnr"><b>Réparation sur place</b><span>Écran · Batterie · Connecteur de charge</span></div>
+   </div>
+   <div class="pg" id="p2">
+    <div class="hero"><img src="assets/produits/apple_iphone18pro.png"></div>
+    <h4>iPhone 18 Pro</h4><div class="sub">Puce A20 Pro · Disponible en 4 coloris</div>
+    <div class="cols"><i style="background:#2a2a2e"></i><i style="background:#e6e6e8"></i><i style="background:#a9c4de"></i><i style="background:#6b1f2a"></i></div>
+    <div class="row"><div>256 Go</div><div>512 Go</div><div>1 To</div></div>
+    <div id="buyGlow"></div><div id="buy"><span id="buyT">Commander</span></div><div id="tapB"></div>
+   </div>
+   <div class="pg" id="p3">
+    <div class="ah"><img src="assets/logo_hafiz_tech.png"><i></i></div>
+    <div class="ttl" style="top:150px">Tout pour votre téléphone</div>
+    <div id="cats"></div>
+   </div>
+   <div class="isl"></div>
+  </div></div></div>
+ </div>
+ <!-- C -->
+ <div class="sc" id="C"><div class="gridbg"></div>
+  <svg id="dash" width="1080" height="1920"><path id="dp" d="M290 1440 C 290 1100, 120 980, 200 700" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 14" stroke-linecap="round"/></svg>
+  <div class="abs" id="svc"><div class="mask"><span class="k" id="svK"></span></div><div class="mask"><span class="t" id="svT"></span></div></div>
+  <div class="abs" id="svImg"></div>
+  <div class="abs" id="cPh" style="display:none"><div class="s"><img class="lg" src="assets/logo_hafiz_tech_blanc.png"><div id="cItems"></div></div></div>
+  <div class="abs" id="wdg"><div class="tl">HAFIZ-TECH</div><div class="bar"><i id="bar"></i></div>
+   <div class="ctl"><div>__PREV__</div><div>__PLAY__</div><div>__NEXT__</div></div></div>
+  <div id="tapR"></div><div id="tap"></div>
+  <div class="abs" id="icon"><img src="assets/logo_hafiz_tech.png"></div>
+ </div>
+ <!-- D -->
+ <div class="sc" id="D"><div id="pat"></div>
+  <div class="abs" id="dIcon"><img src="assets/logo_hafiz_tech.png"></div>
+  <div class="abs" id="tag"></div>
+  <div class="abs" id="dBtn"><div class="sh"></div><span>__WA__</span><span>Commandez sur WhatsApp</span></div>
+  <div class="abs" id="dTel">07 07 97 62 94<small>01 01 01 28 95</small></div>
+  <div class="abs" id="dAdr">Gare SAMSUNG Treichville · Box 315-316</div>
+  <div class="abs" id="leg">Photos produits : Apple Inc. et Samsung Electronics. Interface illustrative. Les noms de produits sont des marques de leurs propriétaires respectifs.</div>
+ </div>
+ <div class="sc" id="J">
+  <div class="abs" id="jLogo"><img src="assets/logo_hafiz_tech_blanc.png"></div>
+  <div class="abs" id="jH1">Tout ce qu’il faut,<br><b>en un clic.</b></div>
+  <div class="abs" id="jFloor"></div><div class="abs" id="jFloor2"></div>
+  <div class="abs" id="jPhW"><div id="jPh"><div class="s">
+   <div class="sbar"><span>9:41</span><span>●●●</span></div><div class="isl"></div>
+   <div class="jh"><img src="assets/logo_hafiz_tech.png"><div class="cart">__CART__<i id="jBadge">1</i></div></div>
+   <div class="jsr">Rechercher un appareil, une marque…</div>
+   <div class="jbn"><div><small>NOUVEAUTÉS</small><b>2026–2027</b><span>Apple · Samsung</span></div><img src="assets/produits/apple_iphone18pro.png"></div>
+   <div class="jcat">__CATS__</div>
+   <div class="jsec"><b>Les plus demandés</b><span>Voir tout ›</span></div>
+   <div class="jgrid" id="jgrid"></div>
+   <div class="jcta" id="jcta">__WA2__ Commander sur WhatsApp</div>
+   <div class="jtab"><i class="on"></i><i></i><i></i><i></i></div>
+  </div></div><div id="jTap"></div></div>
+  <div class="abs" id="jH2"><span>NOUVEAUTÉS</span><b>2026–2027</b><em>APPLE · SAMSUNG · ACCESSOIRES</em></div>
+  <div class="abs" id="jPill"><b>Commander</b><span>07 07 97 62 94</span></div>
+  <div class="abs" id="jAdr">Gare SAMSUNG Treichville · Box 315-316 · Abidjan</div>
+ </div>
+ <div id="flash"></div><div id="grain"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k;
+const E={oX:x=>x>=1?1:1-Math.pow(2,-10*x),iX:x=>x<=0?0:Math.pow(2,10*x-10),oC:x=>1-Math.pow(1-x,3),iC:x=>x*x*x,io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+  oB:x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},lin:x=>x};
+const P=(t,a,b,e=E.oX)=>e(clamp((t-a)/(b-a)));
+const TA=0,TB=5,TC=13,TD=19.5,TJ=23.5,DUR=33;
+const IC={prev:'<svg width="44" height="44" viewBox="0 0 24 24"><path fill="#fff" d="M6 5h2v14H6zM20 5L9 12l11 7z"/></svg>',play:'<svg width="46" height="46" viewBox="0 0 24 24"><path fill="#fff" d="M7 4l13 8-13 8z"/></svg>',next:'<svg width="44" height="44" viewBox="0 0 24 24"><path fill="#fff" d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg>',
+ wa:'<svg width="54" height="54" viewBox="0 0 24 24"><path fill="#fff" d="M12 2.2a9.7 9.7 0 00-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1012 2.2zm0 1.7a8 8 0 11-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0112 3.9z"/><path fill="#fff" d="M9 7.2c.2 0 .4 0 .6.4l.9 2c.1.2 0 .4-.1.6l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.7c.2-.2.4-.2.6-.1l2 .9c.3.1.4.3.4.6-.1 1-.9 1.9-2 1.9C11 16.3 7.7 13 7.7 9.3c0-1.1.8-2 1.3-2.1z"/></svg>'};
+const WA2='<svg width="34" height="34" viewBox="0 0 24 24"><path fill="#fff" d="M12 2.2a9.7 9.7 0 00-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1012 2.2zm0 1.7a8 8 0 11-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0112 3.9z"/><path fill="#fff" d="M9 7.2c.2 0 .4 0 .6.4l.9 2c.1.2 0 .4-.1.6l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.7c.2-.2.4-.2.6-.1l2 .9c.3.1.4.3.4.6-.1 1-.9 1.9-2 1.9C11 16.3 7.7 13 7.7 9.3c0-1.1.8-2 1.3-2.1z"/></svg>';
+const CATS=[['apple_iphone_duo','iPhone'],['samsung_z_flip8','Samsung'],['apple_watch_s12','Montres'],['apple_airpods5','Audio']].map(([f,n])=>`<div><i><img src="assets/produits/${f}.png"></i>${n}</div>`).join('');
+document.body.innerHTML=document.body.innerHTML.replace('__CART__','<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A1F5C" stroke-width="2"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>').replace('__CATS__',CATS).replace('__WA2__',WA2).replace('__PREV__',IC.prev).replace('__PLAY__',IC.play).replace('__NEXT__',IC.next).replace('__WA__',IC.wa);
+/* grille produits */
+const GP=[['apple_iphone18pro','iPhone 18 Pro'],['apple_airpods_pro3','AirPods Pro 3'],['apple_watch_ultra4','Watch Ultra 4'],['samsung_z_flip8','Galaxy Z Flip8']];
+$('grid').innerHTML=GP.map(([f,n],i)=>`<div class="cd" id="cd${i}" style="left:${(i%2)*240}px;top:${Math.floor(i/2)*290}px"><div class="im"></div><div class="pop"><img src="assets/produits/${f}.png"></div><b>${n}</b><span>● Disponible</span></div>`).join('');
+const CT=[['apple_iphone_duo','Smartphones'],['apple_watch_s12','Montres'],['apple_airpods5','Écouteurs'],['samsung_buds4','Accessoires'],['samsung_s26_series','Samsung Galaxy']];
+const PAL=['#1E4FD0','#E8505B','#F6A623','#7B5CF0','#18A999','#2A8FE6'];
+$('cats').innerHTML=CT.map(([f,n],i)=>`<div class="cat" style="top:${210+i*170}px"><img src="assets/produits/${f}.png">${n}</div>`).join('');
+$('svImg').innerHTML=[['p','apple_iphone18pro'],['ph','people/photo_19895841.jpg'],['ph','people/photo_6238108.jpg'],['p','apple_airpods_pro3'],['ph','people/photo_5915255.jpg']].map(([k,f])=>`<div class="c">${k==='p'?`<img src="assets/produits/${f}.png">`:`<img class="ph" src="assets/${f}">`}</div>`).join('');
+$('cItems').innerHTML=[['apple_iphone18pro','iPhone 18 Pro'],['samsung_z_fold8_ultra','Galaxy Z Fold8'],['apple_airpods_pro3','AirPods Pro 3'],['apple_watch_ultra4','Watch Ultra 4']].map(([f,n],i)=>`<div class="it" style="top:${230+i*135}px"><img src="assets/produits/${f}.png">${n}</div>`).join('');
+/* formes flottantes */
+$('shapes').innerHTML=[[60,180,230,0],[820,300,170,1],[740,1500,260,0],[40,1450,150,1]].map(([x,y,s,k],i)=>k?`<div class="ringO" id="sh${i}" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"></div>`:`<div class="blob" id="sh${i}" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:radial-gradient(circle at 35% 30%,#ffffff,#9FE0FF 35%,#2A8FE6 75%);box-shadow:0 30px 60px rgba(0,8,40,.35)"></div>`).join('');
+const SV=[['Vente','Apple & Samsung'],['Réparation','d’écran'],['Batterie','& charge'],['Tous les','accessoires'],['Suivi','après-vente']];
+const TAPS=[13.7,14.75,15.8,16.85,17.9];
+function seek(T){
+ let fl=0;const t=T-4;
+ ['A','B','C','D'].forEach(id=>$(id).style.visibility='hidden');
+ if(T<4.05)sceneL(T); else $('L').style.visibility='hidden';
+ if(T>=TJ-.4)sceneJ(T); else $('J').style.visibility='hidden';
+ if(T<3.9||t>=TD+.05){$('flash').style.opacity=0;return;}
+ ['A','B','C'].forEach((id,i)=>{const a=[TA,TB,TC][i],b=[TB,TC,TD][i];$(id).style.visibility=t>=a-.02&&t<b+.02?'visible':'hidden';});
+ $('grain').style.transform=`translate(${(Math.floor(t*30)*37)%128}px,${(Math.floor(t*30)*91)%128}px)`;
+ /* A : style Apple, fond clair, titre qui change, Duo qui se déplie */
+ if(t<TB+.05){
+  const s=$('hAt');let txt='Akwaba.',k=P(t,.15,.6);if(t>=2.3){txt='Akwaba, akwaba.';k=P(t,2.3,2.7);}s.textContent=txt;s.style.transform=`translateY(${lerp(110,0,k)}%)`;
+  $('subA').querySelector('span').style.transform=`translateY(${lerp(110,0,P(t,2.9,3.4))}%)`;
+  const u=P(t,1.0,1.9,E.io),ang=lerp(88,0,u);$('duo').querySelector('.L').style.transform=`rotateY(${-ang}deg)`;$('duo').querySelector('.R').style.transform=`rotateY(${ang}deg)`;
+  const z=P(t,4.3,5.0,E.iC);
+  $('duo').style.transform=`translate(-50%,-50%) rotateY(${-12+10*Math.sin(t*.9)}deg) rotateX(${6*Math.sin(t*.7)}deg) translateY(${lerp(120,0,P(t,0,.8))}px) scale(${lerp(.9,1,P(t,0,.8))*(1-z*.3)})`;
+  $('duo').style.opacity=1-z;$('duoSh').style.opacity=P(t,1.2,2)*(1-z);
+  $('brandA').style.opacity=P(t,3.3,3.8)*(1-z);$('brandA').style.transform=`translateY(${lerp(30,0,P(t,3.3,3.8))}px)`;
+  const pk=P(t,4.4,5.0,E.iX);$('portal').style.width=lerp(10,1080*1.2,pk)+'px';$('portal').style.height=lerp(10,1920*1.2,pk)+'px';$('portal').style.margin=`${-lerp(5,1152,pk)}px 0 0 ${-lerp(5,648,pk)}px`;$('portal').style.opacity=t>=4.4?1:0;$('portal').style.borderRadius=lerp(30,0,pk)+'px';
+ }
+ /* B : application en 3D */
+ if(t>=TB-.02&&t<TC+.05){const a=TB,lt=t-a;
+  [0,1,2,3].forEach(i=>{const e=$('sh'+i);e.style.transform=`translate(${20*Math.sin(lt*.8+i)}px,${-30*lt*.2+25*Math.cos(lt*.7+i)}px) rotate(${lt*12*(i%2?-1:1)}deg)`;e.style.opacity=P(t,a,a+.5);});
+  // caméra : vue inclinée qui glisse, puis vue de face
+  const fv=P(t,a+3.0,a+4.0,E.io);
+  const rx=lerp(52,0,fv),rz=lerp(-28,0,fv),tx=lerp(lerp(-60,40,P(t,a,a+3,E.io)),0,fv),ty=lerp(160,-20,fv),sc=lerp(lerp(1.3,1.18,P(t,a,a+3,E.io)),1.08,fv);
+  $('ph').style.transform=`translate(${tx}px,${ty+lerp(500,0,P(t,a,a+.7))}px) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${sc})`;
+  // pages
+  const p2=P(t,a+3.2,a+3.6,E.lin),p3=P(t,a+6.4,a+6.8,E.lin);
+  $('p1').style.opacity=1-p2;$('p2').style.opacity=p2*(1-p3);$('p3').style.opacity=p3;
+  // les produits jaillissent de l'écran
+  GP.forEach((g,i)=>{const s=a+.9+i*.35,k=P(t,s,s+.45,E.oB),bk=P(t,a+2.6,a+3.1,E.io),h=clamp(k)*(1-bk);
+   const pop=$('cd'+i).querySelector('.pop');pop.style.transform=`translateZ(${280*h}px) scale(${1+.75*h}) rotate(${(i%2?6:-6)*h}deg)`;
+   $('cd'+i).style.boxShadow=`0 ${4+40*h}px ${14+40*h}px rgba(10,40,120,${.1+.2*h})`;});
+  // bouton commander : appui puis confirmation lumineuse
+  const tp=a+5.0,pr=t>=tp&&t<tp+.18;const ok=t>=tp+.18;
+  $('buy').style.transform=pr?'scale(.95)':'';$('buy').style.background=ok?'linear-gradient(90deg,#25D366,#7DF0A8,#25D366)':'#0A1F5C';
+  $('buyT').innerHTML=ok?'✓ Commande envoyée':'Commander';$('buy').style.color=ok?'#063b22':'#fff';
+  $('buyGlow').style.opacity=ok?.9*Math.exp(-(t-tp-.18)*1.2):0;$('buyGlow').style.boxShadow='0 0 60px 20px rgba(37,211,102,.75)';
+  const rk=P(t,tp,tp+.45,E.oC);$('tapB').style.opacity=t>=tp&&t<tp+.45?1-rk:0;$('tapB').style.transform=`scale(${lerp(.3,1.8,rk)})`;
+  if(t>=tp+.18&&t<tp+.4)fl=Math.max(fl,.15);
+  // catégories qui changent de couleur + défilement
+  [...$('cats').children].forEach((c,i)=>{c.style.background=PAL[(i+Math.floor((t-a-6.6)/.45)+12)%PAL.length];c.style.transform=`translateY(${-60*P(t,a+6.8,a+8,E.io)}px)`;});
+  const z=P(t,TC-.3,TC,E.iX);$('stg').style.transform=`scale(${1+z*1.5})`;$('stg').style.filter=`blur(${z*14}px)`;
+ }
+ /* C : widget en verre, le doigt fait défiler les services */
+ if(t>=TC-.02&&t<TD+.05){const a=TC,lt=t-a;
+  const wk=P(t,a,a+.5,E.oB);$('wdg').style.transform=`translateY(${lerp(400,0,clamp(wk))}px) scale(${lerp(.8,1,clamp(wk))})`;
+  const pk=P(t,a+.1,a+.6);$('cPh').style.transform=`translateX(${lerp(500,0,pk)}px) rotate(-6deg) translateY(${-12*Math.sin(lt*1.6)}px)`;
+  const dp=$('dp'),L=dp.getTotalLength();dp.style.strokeDashoffset=-lt*40;dp.style.opacity=P(t,a+.4,a+.8);
+  let ci=-1;TAPS.forEach((tp,i)=>{if(t>=tp-.05)ci=i;});
+  const tp=ci>=0?TAPS[ci]:a+.7;const tx=80+250+(ci<=0?0:100),ty=1100+155;
+  // doigt : s'approche, appuie, se retire
+  const ph=t-tp;const prs=ph>=0&&ph<.2;$('tap').style.left=(ci<=0?290:390)+'px';$('tap').style.top=(1595+(prs?6:0)+(ph<0?40:0))+'px';
+  $('tap').style.opacity=t>=a+.6&&t<TD-.6?(prs?1:.6):0;$('tap').style.transform=`scale(${prs?.85:1})`;
+  const rk=clamp(ph/.45);$('tapR').style.left=$('tap').style.left;$('tapR').style.top='1595px';$('tapR').style.opacity=ph>=0&&ph<.45?1-rk:0;$('tapR').style.transform=`scale(${lerp(.4,1.8,rk)})`;
+  $('wdg').querySelectorAll('.ctl div')[ci<=0?1:2].style.background=prs?'rgba(255,255,255,.55)':'rgba(255,255,255,.18)';
+  $('wdg').querySelectorAll('.ctl div')[ci<=0?2:1].style.background='rgba(255,255,255,.18)';
+  $('bar').style.width=(clamp((t-a-.7)/(TD-a-1.5))*100)+'%';
+  if(ci>=0){const [k1,k2]=SV[ci];$('svK').textContent=k1;$('svT').textContent=k2;const sk=P(t,tp+.05,tp+.4),ek=ci<SV.length-1?P(t,TAPS[ci+1]-.2,TAPS[ci+1]-.05,E.iC):P(t,TD-.9,TD-.6,E.iC);
+   $('svK').style.transform=`translateY(${lerp(115,0,sk)-115*ek}%)`;$('svT').style.transform=`translateY(${lerp(115,0,P(t,tp+.1,tp+.45))-115*ek}%)`;}
+  else{$('svK').textContent='';$('svT').textContent='';}
+  [...$('svImg').children].forEach((c,i)=>{const s=i===0?a+.4:TAPS[i],k=P(t,s,s+.45,E.oB),e=i<SV.length-1?P(t,TAPS[i+1],TAPS[i+1]+.3,E.iC):P(t,TD-.6,TD-.3,E.iC);
+   c.style.transform=`translateX(${lerp(520,0,clamp(k))-520*e}px) rotate(${lerp(8,0,clamp(k))}deg)`;c.style.opacity=t>=s?1:0;});
+  $('svImg').style.transform=`rotate(-4deg) translateY(${-10*Math.sin(lt*1.6)}px)`;
+  const ik=P(t,TD-.9,TD-.4,E.oB);$('icon').style.transform=`scale(${clamp(ik)})`;$('icon').style.opacity=clamp(ik*2);
+  const z=P(t,TD-.35,TD,E.iC);$('C').style.opacity=1-z;
+  if(t>=tp+.02&&t<tp+.1)fl=Math.max(fl,.06);
+ }
+ /* D : fond à motif, icône, slogan tapé, contacts */
+ if(false){const a=TD,lt=t-a;
+  $('D').style.visibility='visible';$('D').style.opacity=P(t,TD-.35,TD,E.lin);
+  $('pat').style.transform=`translate(${-lt*20}px,${-lt*30}px)`;
+  const ik=P(t,a,a+.6,E.oB);$('dIcon').style.transform=`translateY(${lerp(-460,0,clamp(ik))}px) scale(${lerp(1,1,ik)})`;
+  const msg='La technologie, en toute confiance.',q=Math.floor(msg.length*clamp((t-a-.6)/1.4));$('tag').innerHTML=msg.slice(0,q)+(t<a+2.4&&Math.floor(t*4)%2===0?'<span class="cur"></span>':'');
+  const bk=P(t,a+2.1,a+2.5,E.oB);$('dBtn').style.transform=`scale(${bk*(t>a+2.6?1+.02*Math.sin(lt*Math.PI*2):1)})`;$('dBtn').style.opacity=clamp(bk*2);
+  $('dBtn').querySelector('.sh').style.left=(t>a+2.6?lerp(-240,1100,clamp(((lt-2.6)%1.6)/.7)):-240)+'px';
+  const tk=P(t,a+2.5,a+3.0);$('dTel').style.opacity=tk;$('dTel').style.transform=`translateY(${lerp(30,0,tk)}px)`;
+  const ak=P(t,a+2.9,a+3.4);$('dAdr').style.opacity=ak;$('leg').style.opacity=P(t,a+3.2,a+3.7);
+ }
+ $('flash').style.opacity=fl;
+}
+
+/* --- logo --- */
+const LW=732,pc=p=>'polygon('+p.map(([x,y])=>`${x/LW*100}% ${y/196*100}%`).join(',')+')';
+const SG={mL:[[0,0],[140,0],[112,196],[0,196]],mR:[[140,0],[266,0],[236,196],[112,196]],A:[[266,60],[312,60],[312,196],[236,196]],F:[[312,60],[363,60],[363,196],[312,196]],I:[[363,60],[387,60],[387,196],[363,196]],Z:[[387,60],[457,60],[457,196],[387,196]],D:[[457,60],[487,60],[487,196],[457,196]],T:[[487,60],[525,60],[525,196],[487,196]],E:[[525,62],[566,62],[566,196],[525,196]],C:[[566,62],[616,62],[616,196],[566,196]],H:[[616,62],[732,62],[732,196],[616,196]],cab:[[515,0],[732,0],[732,62],[515,62]]};
+for(const [k,p] of Object.entries(SG)){const d=document.createElement('div');d.className='seg';d.id='g_'+k;d.style.clipPath=pc(p);d.innerHTML='<img src="assets/logo_hafiz_tech_blanc.png">';$('lg').appendChild(d);}
+const LET=['A','F','I','Z','D','T','E','C','H'];
+const spc=$('spk').getContext('2d');let sd=3;const Rn=()=>(sd=sd*16807%2147483647)/2147483647;
+const SP=[...Array(70)].map(()=>({a:Rn()*6.283,v:300+Rn()*900,r:1.5+Rn()*3}));
+const olR=$('olR'),olL=olR.getTotalLength();olR.style.strokeDasharray=olL;
+function sceneL(T){$('L').style.visibility='visible';
+ // 1) le contour de l'icône se trace en lumière
+ const d=P(T,0,.6,E.io);olR.style.strokeDashoffset=olL*(1-d);$('ol').style.opacity=1-P(T,.7,.9,E.lin);$('ol').style.transform=`rotate(${lerp(-30,0,d)}deg)`;$('ol').style.transformOrigin='540px 960px';
+ // 2) la carte se retourne en 3D et le H apparaît dedans
+ const f=P(T,.55,1.0,E.oB),mv=P(T,1.25,1.7,E.io);
+ const cx=lerp(540,253,mv),cy=lerp(960,980,mv),cs=lerp(1,241/300,mv);
+ $('card').style.transform=`translate(${cx-540}px,${cy-960}px) perspective(1200px) rotateY(${lerp(180,0,clamp(f))}deg) scale(${lerp(.6,1,clamp(f))*cs})`;
+ $('card').style.opacity=T>=.55?1-P(T,1.6,1.75,E.lin):0;$('card').style.background=`rgba(255,255,255,${1-P(T,1.45,1.7,E.lin)})`;
+ // 3) le H blanc prend le relais, verrouillage + éclats
+ const hk=P(T,1.6,1.75,E.lin);['g_mL','g_mR'].forEach(id=>{$(id).style.opacity=hk;$(id).style.filter=`drop-shadow(0 0 ${30*Math.exp(-Math.max(0,T-1.7)*4)}px rgba(120,210,255,.95))`;});
+ spc.clearRect(0,0,1080,1920);if(T>=.95&&T<1.8){const k=(T-.95)/.85;SP.forEach(s=>{const r=s.v*E.oC(k);spc.fillStyle=`rgba(190,235,255,${1-k})`;spc.beginPath();spc.arc(540+Math.cos(s.a)*r,960+Math.sin(s.a)*r,s.r*(1-k*.5),0,6.283);spc.fill();});}
+ // 4) les lettres basculent en 3D une par une
+ LET.forEach((L,j)=>{const a=1.75+j*.06,k=P(T,a,a+.42,E.oB),el=$('g_'+L);el.style.opacity=clamp((T-a)/.1);el.style.transformOrigin='50% 100%';el.style.transform=`rotateX(${lerp(-95,0,clamp(k))}deg) translateY(${lerp(-40,0,clamp(k))}px)`;});
+ // 5) le câble USB se trace avec une étincelle électrique
+ const c=P(T,2.35,2.75,E.io);$('g_cab').style.opacity=T>=2.35?1:0;$('g_cab').style.clipPath=pc([[515,0],[515+(732-515)*c,0],[515+(732-515)*c,62],[515,62]]);
+ $('eS').style.left=(90+(515+(732-515)*c)*900/LW)+'px';$('eS').style.top=(860+lerp(22,40,c)*900/LW)+'px';$('eS').style.opacity=T>=2.35&&T<2.85?1:0;
+ // 6) reflet chromé, slogan, puis sortie vers le blanc
+ const g=P(T,2.75,3.25,E.io);$('lgShine').style.backgroundPosition=`${lerp(130,-30,g)}% 0`;$('lgShine').style.opacity=T>2.75&&T<3.3?1:0;
+ const tk=P(T,2.85,3.3);$('tagL').style.opacity=tk*(1-P(T,3.5,3.7,E.lin));$('tagL').style.letterSpacing=lerp(1.2,.5,tk)+'em';
+ $('lg').style.transform=`scale(${1+.04*P(T,1.7,3.6,E.lin)})`;
+ const w=P(T,3.45,4.0,E.iC);$('lgWipe').style.transform=`scale(${w*480})`;
+ if(T>=1.6&&T<1.75)$('flash').style.opacity=.5*(1-hk);}
+/* --- fin façon Jumia --- */
+const JG=[['apple_iphone18pro','iPhone 18 Pro','4,9'],['apple_airpods_pro3','AirPods Pro 3','4,8'],['samsung_s26_series','Galaxy S26','4,8']];
+$('jgrid').innerHTML=JG.map(([f,n,r],i)=>`<div class="jc" id="jc${i}"><div class="im"><img src="assets/produits/${f}.png"></div><b>${n}</b><div class="st">★★★★★ <em>${r}</em></div><div class="ad">${i===0?'<span id="jAdd">Ajouter</span>':'Ajouter'}</div></div>`).join('');
+function sceneJ(T){const a=TJ,lt=T-a;$('J').style.visibility='visible';
+ const ph=$('jPh'),k=P(T,a,a+.7,E.oB);
+ ph.style.transform=`translateY(${lerp(900,0,clamp(k))}px) rotateX(${lerp(20,8,clamp(k))}deg) rotateY(${-14+4*Math.sin(lt*.9)}deg) rotateZ(${-7+1.5*Math.sin(lt*.7)}deg)`;
+ $('jFloor').style.opacity=$('jFloor2').style.opacity=P(T,a+.2,a+.8);
+ $('jLogo').style.opacity=P(T,a+.3,a+.8);$('jH1').style.opacity=P(T,a+.5,a+1);$('jH1').style.transform=`translateX(${lerp(60,0,P(T,a+.5,a+1))}px)`;
+ $('jH2').style.opacity=P(T,a+.8,a+1.3);$('jH2').style.transform=`translateY(${lerp(40,0,P(T,a+.8,a+1.3))}px)`;
+ // sélection du produit : appui sur « Ajouter » de l'iPhone, panier +1
+ const t1=a+1.8,t2=a+3.3;const card=$('jc0');
+ card.style.transform=T>=t1-.15&&T<t1+.6?`translateY(${-10*Math.sin(clamp((T-t1+.15)/.75)*Math.PI)}px) scale(${1+.06*Math.sin(clamp((T-t1+.15)/.75)*Math.PI)})`:'';
+ card.style.boxShadow=T>=t1?'0 0 0 3px #25D366,0 10px 30px rgba(37,211,102,.35)':'';
+ $('jAdd').textContent=T>=t1+.12?'✓ Ajouté':'Ajouter';$('jAdd').parentNode.style.background=T>=t1+.12?'#25D366':'#0A1F5C';
+ $('jBadge').style.transform=`scale(${T>=t1+.3?E.oB(clamp((T-t1-.3)/.35)):0})`;
+ // le bouton WhatsApp apparaît puis est pressé
+ const ck=P(T,a+2.5,a+2.9,E.oB);$('jcta').style.opacity=clamp(ck*2);$('jcta').style.transform=`translateY(${lerp(60,0,clamp(ck))}px) scale(${T>=t2&&T<t2+.18?.94:1})`;
+ if(T>=t2+.18)$('jcta').innerHTML=`${WA2} Commande envoyée ✓`;else $('jcta').innerHTML=`${WA2} Commander sur WhatsApp`;
+ const tap=(T>=t1-.05&&T<t1+.45)?[t1,0]:(T>=t2-.05&&T<t2+.45)?[t2,1]:null;
+ if(tap){const r=clamp((T-tap[0])/.45);const pos=tap[1]?[530,975]:[145,808];$('jTap').style.left=(440+pos[0])+'px';$('jTap').style.top=(470+pos[1])+'px';$('jTap').style.opacity=1-r;$('jTap').style.transform=`scale(${lerp(.4,1.6,r)})`;}else $('jTap').style.opacity=0;
+ const pk=P(T,a+3.9,a+4.4,E.oB);$('jPill').style.transform=`translateX(-50%) scale(${clamp(pk)})`;$('jPill').style.opacity=clamp(pk*2);
+ $('jAdr').style.opacity=P(T,a+4.4,a+4.9);
+ if(T>=t1+.1&&T<t1+.2||T>=t2+.18&&T<t2+.28)$('flash').style.opacity=.12;}
+window.seek=seek;window.DUR=DUR;seek(0);
+</script>
+</body>
+</html>
