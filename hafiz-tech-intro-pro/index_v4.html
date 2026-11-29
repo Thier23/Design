@@ -101,9 +101,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .ghost{visibility:hidden}
 .scr{position:absolute;background:#000;pointer-events:none}
 .scrFlash{position:absolute;pointer-events:none;background:radial-gradient(closest-side,rgba(200,235,255,.95),rgba(120,200,255,0));mix-blend-mode:screen}
-.apPanel{position:absolute;left:50%;top:50%;width:700px;height:860px;margin:-430px 0 0 -350px;border-radius:64px;background:#fff;
-  box-shadow:0 0 0 3px rgba(150,220,255,.9),0 0 50px rgba(80,180,255,.7),0 40px 80px rgba(0,6,30,.6)}
-.apPanel img{position:absolute;left:50%;transform:translateX(-50%);filter:none!important;height:auto}
+.apPanel{position:absolute;left:50%;top:50%;width:700px;height:860px;margin:-430px 0 0 -350px;background:none}
+.apPanel img{position:absolute;left:50%;transform:translateX(-50%);height:auto;filter:drop-shadow(0 40px 40px rgba(0,4,24,.55)) drop-shadow(0 8px 10px rgba(0,4,24,.35))!important}
 /* ---------- dock de sélection ---------- */
 .dock{position:absolute;left:0;right:0;top:1610px;height:200px;visibility:hidden}
 .dock .tray{position:absolute;left:40px;right:40px;top:20px;height:170px;border-radius:40px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1.5px solid rgba(190,225,255,.3);box-shadow:0 20px 50px rgba(0,6,30,.5)}
@@ -423,7 +422,7 @@ function layers(p){const f=p.fx||{},s=src(p);
   if(f.t==='cols'||f.t==='split'){const c=[0,...f.c,1];let h=`<img class="ghost" src="${s}" alt="">`;
     for(let j=0;j<c.length-1;j++)h+=`<img class="lay col" src="${s}" alt="" style="clip-path:inset(0 ${(100-c[j+1]*100).toFixed(2)}% 0 ${(c[j]*100).toFixed(2)}%)">`;return h;}
   if(f.t==='watch'){const [x0,y0,x1,y1]=f.s;return `<img src="${s}" alt=""><div class="scr" style="left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%;border-radius:${f.r}"></div><div class="scrFlash" style="left:${x0*100-10}%;top:${y0*100-10}%;width:${(x1-x0)*100+20}%;height:${(y1-y0)*100+20}%"></div>`;}
-  if(f.t==='airpods')return `<img class="ghost" src="${s}" alt=""><div class="apPanel"><img class="apC" src="assets/produits/apple_airpods5.png" style="width:482px;top:350px"><img class="apI" src="assets/produits/airpods5_in.jpg" style="width:500px;top:40px"><img class="apO" src="assets/produits/airpods5_out.jpg" style="width:500px;top:40px"></div>`;
+  if(f.t==='airpods')return `<img class="ghost" src="${s}" alt=""><div class="apPanel"><img class="apC" src="assets/produits/apple_airpods5.png" style="width:482px;top:350px"><img class="apI" src="assets/produits/airpods5_in.png" style="width:494px;top:41px"><img class="apO" src="assets/produits/airpods5_out.png" style="width:494px;top:41px"></div>`;
   return `<img src="${s}" alt="">`;}
 PR.forEach((p,i)=>{
   const d=document.createElement('div');d.className='scene';d.id='p'+i;const word=(p.k+' ').repeat(6);
