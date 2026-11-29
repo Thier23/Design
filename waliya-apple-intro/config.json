@@ -5,18 +5,66 @@
   "whatsapp": "+000 00 000 00 00",
   "adresse": "Votre adresse, Ville",
   "instagram": "@waliyastore",
-  "accroche": ["L'attente", "est enfin", "terminée."],
-  "sous_titre": ["Les nouveautés Apple 2026", "sont arrivées chez Waliya Store."],
-  "titre_grille": ["Tout l'univers Apple,", "au même endroit."],
-  "titre_final": ["Vos nouveautés Apple", "vous attendent."],
+  "accroche": [
+    "L'attente",
+    "est enfin",
+    "terminée."
+  ],
+  "sous_titre": [
+    "Les nouveautés Apple 2026",
+    "sont arrivées chez Waliya Store."
+  ],
+  "titre_grille": [
+    "Tout l'univers Apple,",
+    "au même endroit."
+  ],
+  "titre_final": [
+    "Vos nouveautés Apple",
+    "vous attendent."
+  ],
   "bouton": "Commandez sur WhatsApp",
   "mention_legale": "Apple, iPhone, AirPods, Apple Watch et MagSafe sont des marques d'Apple Inc. Illustrations non contractuelles.",
   "produits": [
-    {"art": "iphone", "nom": "iPhone 18 Pro", "court": "iPhone 18 Pro", "detail": "Puce A20 Pro · Ouverture variable"},
-    {"art": "duo", "nom": "iPhone Duo", "court": "iPhone Duo", "detail": "Le tout premier iPhone pliable"},
-    {"art": "airpods", "nom": "AirPods 5", "court": "AirPods 5", "detail": "Réduction active du bruit"},
-    {"art": "watch", "nom": "Apple Watch Series 12", "court": "Series 12", "detail": "Votre santé, au poignet"},
-    {"art": "ultra", "nom": "Apple Watch Ultra 4", "court": "Ultra 4", "detail": "Jusqu'à 50 h d'autonomie"},
-    {"art": "magsafe", "nom": "Accessoires MagSafe", "court": "MagSafe", "detail": "Chargeurs · Coques · Batteries"}
-  ]
+    {
+      "art": "iphone",
+      "nom": "iPhone 18 Pro",
+      "court": "iPhone 18 Pro",
+      "detail": "Puce A20 Pro · Ouverture variable"
+    },
+    {
+      "art": "duo",
+      "nom": "iPhone Duo",
+      "court": "iPhone Duo",
+      "detail": "Le tout premier iPhone pliable"
+    },
+    {
+      "art": "airpods",
+      "nom": "AirPods 5",
+      "court": "AirPods 5",
+      "detail": "Réduction active du bruit"
+    },
+    {
+      "art": "watch",
+      "nom": "Apple Watch Series 12",
+      "court": "Series 12",
+      "detail": "Votre santé, au poignet"
+    },
+    {
+      "art": "ultra",
+      "nom": "Apple Watch Ultra 4",
+      "court": "Ultra 4",
+      "detail": "Jusqu'à 50 h d'autonomie"
+    },
+    {
+      "art": "magsafe",
+      "nom": "Accessoires MagSafe",
+      "court": "MagSafe",
+      "detail": "Chargeurs · Coques · Batteries"
+    }
+  ],
+  "titre_app": [
+    "Toute la boutique",
+    "dans votre <b class=\"gold\">poche.</b>"
+  ],
+  "pastille_app": "Commande en un message"
 }
