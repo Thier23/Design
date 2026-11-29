@@ -6,3 +6,9 @@
 - photo_7049517.jpg : Pexels 7049517 (Elsimage)
 - photo_6755075.jpg, photo_6755053.jpg : Pexels (Tima Miroshnichenko)
 - photo_19895841.jpg : Pexels 19895841 (ThisIsEngineering)
+- photo_3825580.jpg : Pexels 3825580 (technicien en atelier)
+- photo_34264956.jpg : Pexels 34264956 (réparation électronique, Kaduna, Nigeria)
+- photo_33763155.jpg : Pexels 33763155 (stand de coques, Accra, Ghana)
+- photo_6238108.jpg : Pexels 6238108 (jeune homme qui recharge son téléphone)
+# Carte
+- map_treichville.png : tuiles © OpenStreetMap contributors (CC BY-SA 2.0, données ODbL)
