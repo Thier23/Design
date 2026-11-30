@@ -83,7 +83,7 @@ const CATP=[
  ['APPLE','AIRPODS','apple_airpods_pro3','AirPods Pro',520,'#2f6cc9'],
  ['APPLE','AIRPODS','../acc/airpods_max','AirPods Max',560,'#3d7dff'],
  ['SAMSUNG','GALAXY','samsung_s26_series','Samsung Galaxy',780,'#7b5cff'],
-['SAMSUNG','GALAXY A','samsung_galaxy_a','Galaxy A',900,'#6a8cff'],
+['SAMSUNG','GALAXY A','samsung_galaxy_a2','Galaxy A',920,'#6a8cff'],
  ['SAMSUNG','FOLD','samsung_z_fold8_ultra','Galaxy Z Fold',400,'#6a3cff'],
  ['SAMSUNG','FLIP','samsung_z_flip8','Galaxy Z Flip',560,'#e0458f'],
  ['SAMSUNG','WATCH','samsung_watch_ultra2','Galaxy Watch',780,'#e08a2a'],
@@ -106,14 +106,14 @@ function seek(T){
  // 4–8 temps : logo (animation accélérée)
  if(b>=4&&b<8.05){sceneL((b-4)*BT*2.05);const z=P(b,7.4,8,E.iC);$('L').style.opacity=1-z;}
  // 8–38 temps : TOUT APPLE / catalogue / TOUT SAMSUNG / catalogue
- if(b>=8&&b<48.05)catalogue(T,b);
+ if(b>=8&&b<44.05)catalogue(T,b);
  // 38–42 temps : le mur de produits
- if(b>=48&&b<52.05)wall(T,b);
+ if(b>=44&&b<48.05)wall(T,b);
  // 42–50 temps : services en cartes néon (accéléré)
- if(b>=52&&b<60.05)brands(T,b);
- if(b>=60&&b<68.05){const tl=(b-60)*BT;sceneNeon(T_NEO+tl*1.38);}
+ if(b>=48&&b<56.05)brands(T,b);
+ if(b>=56&&b<64.05){const tl=(b-56)*BT;sceneNeon(T_NEO+tl*1.38);}
  // 50 temps → fin : contacts
- if(b>=68)sceneEnd(T_END+(b-68)*BT);
+ if(b>=64)sceneEnd(T_END+(b-64)*BT);
  $('grain').style.transform=`translate(${(Math.floor(T*30)*37)%128}px,${(Math.floor(T*30)*91)%128}px)`;
 }
 function flashOn(b,beats,amt=.35){let f=0;for(const k of beats){if(b>=k)f=Math.max(f,amt*Math.exp(-(b-k)*BT*12));}$('flash').style.opacity=f;}
@@ -137,40 +137,40 @@ function catalogue(T,b){$('CAT').style.visibility='visible';HOOKP.forEach((f,k)=
  // produit courant : 2 temps chacun
  let idx=-1,pb=0;CL=2;
  if(b>=10&&b<30){idx=Math.floor((b-10)/2);pb=(b-10)-idx*2;}
- if(b>=32&&b<48){const SL=[2,6,2,2,2,2];let a0=32;for(let k=0;k<SL.length;k++){if(b<a0+SL[k]){idx=10+k;pb=b-a0;CL=SL[k];break;}a0+=SL[k];}}
+ if(b>=32&&b<44){const SL=[2,2,2,2,2,2];let a0=32;for(let k=0;k<SL.length;k++){if(b<a0+SL[k]){idx=10+k;pb=b-a0;CL=SL[k];break;}a0+=SL[k];}}
  CATP.forEach((p,i)=>{const e=$('cp'+i);if(i!==idx){e.style.opacity=0;return;}
   const t=pb*BT,k=E.oX(clamp(t/.3)),out=E.iC(clamp((t-(CL*BT-.16))/.16)),dir=i%2?-1:1;
-  if(p[2]==='samsung_galaxy_a'){const kb=E.oB(clamp(t/.45)),zs=E.io(clamp((t-.55)/.35)),pan=E.io(clamp((t-.75)/1.9)),sc=lerp(1,1.85,zs),tx=lerp(0,lerp(560,-330,pan),zs);
+  if(false){const kb=E.oB(clamp(t/.45)),zs=E.io(clamp((t-.55)/.35)),pan=E.io(clamp((t-.75)/1.9)),sc=lerp(1,1.85,zs),tx=lerp(0,lerp(560,-330,pan),zs);
    const W=900,H=450,cx=W/2-tx/sc,hw=W/2/sc,hh=H/2/sc;e.style.clipPath=`inset(${H/2-hh}px ${W-(cx+hw)}px ${H/2-hh}px ${cx-hw}px round ${70/sc}px)`;
    e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translateY(${600*out}px) translateX(${tx}px) scale(${lerp(.1,1,clamp(kb))*sc}) rotate(${lerp(-180,0,E.oX(clamp(t/.45)))}deg)`;
    e.style.filter=`blur(${(1-clamp(kb))*10+out*18}px) drop-shadow(0 0 ${60*Math.exp(-t*3)}px rgba(125,240,168,.9)) drop-shadow(0 50px 60px rgba(0,0,0,.6))`;return;}
   e.style.clipPath='';
   if(p[2]==='apple_iphone17'){const kb=E.oB(clamp(t/.45));e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translateY(${600*out}px) scale(${lerp(.1,1,clamp(kb))*(1+.05*t)}) rotate(${lerp(-180,0,E.oX(clamp(t/.45)))}deg)`;e.style.filter=`blur(${(1-clamp(kb))*10+out*18}px) drop-shadow(0 0 ${60*Math.exp(-t*3)}px rgba(125,240,168,.9)) drop-shadow(0 50px 60px rgba(0,0,0,.6))`;return;}
   e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translateX(${dir*lerp(420,0,k)-dir*600*out}px) scale(${lerp(.85,1,k)*(1+.05*t)}) rotate(${dir*lerp(8,0,k)}deg)`;e.style.filter=`blur(${(1-k)*14+out*18}px) drop-shadow(0 50px 60px rgba(0,0,0,.6))`;});
- const isNew=idx>=0&&(CATP[idx][2]==='apple_iphone17'||CATP[idx][2]==='samsung_galaxy_a'),tN=pb*BT;
+ const isNew=idx>=0&&(CATP[idx][2]==='apple_iphone17'||CATP[idx][2]==='samsung_galaxy_a2'),tN=pb*BT;
  $('newB').style.opacity=isNew?E.oB(clamp(tN/.3))*(1-E.iC(clamp((tN-CL*BT+.3)/.15))):0;$('newB').style.transform=`translate(-50%,-50%) scale(${isNew?lerp(.3,1,E.oB(clamp(tN/.3))):1}) rotate(${isNew?lerp(-8,0,E.oX(clamp(tN/.3))):0}deg)`;
  [['bu1',0],['bu2',.12]].forEach(([id,d])=>{const r=clamp((tN-d)/.6);$(id).style.opacity=isNew&&tN>=d?(1-r)*.9:0;$(id).style.transform=`scale(${lerp(.2,1.6,r)})`;});
  const on=idx>=0;['cBrand','cCount','cTag','cName','cWord'].forEach(id=>$(id).style.opacity=on?1:0);
  if(on){const p=CATP[idx];const t=pb*BT;
   $('cBrand').textContent=p[0];$('cCount').textContent=String(idx<10?idx+1:idx-9).padStart(2,'0')+(idx<10?' / 10':' / 06');
   $('cTag').textContent=(isNew?'NOUVEL ARRIVAGE · ':'NOUVEAUTÉ · ')+p[1];
-  if(p[2]==='samsung_galaxy_a')$('cName').textContent='Galaxy A57 · A37';$('cName').textContent=p[3];$('cWord').textContent=p[1];
+$('cName').textContent=p[3];$('cWord').textContent=p[1];
   const tk=E.oX(clamp((t-.06)/.3));$('cName').style.transform=`translateY(${lerp(50,0,tk)}px)`;$('cName').style.opacity=tk;$('cTag').style.opacity=tk*.9;
   $('cWord').style.transform=`translateX(${-(t*120)}px) scale(${lerp(1.15,1,E.oX(clamp(t/.4)))})`;
   $('cGlow').style.background=`radial-gradient(closest-side,${p[5]},rgba(0,0,0,0))`;}
  else $('cGlow').style.background='radial-gradient(closest-side,#1E4FD0,rgba(0,0,0,0))';
- const beats=[8,10,12,14,16,18,20,22,24,26,28,30,32,34,40,42,44,46];flashOn(b,beats,.08);
- $('CAT').style.opacity=1-P(b,47.7,48,E.lin);}
-function brands(T,b){$('BR').style.visibility='visible';const t=(b-52)*BT;
+ const beats=[8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42];flashOn(b,beats,.08);
+ $('CAT').style.opacity=1-P(b,43.7,44,E.lin);}
+function brands(T,b){$('BR').style.visibility='visible';const t=(b-48)*BT;
  $('brK').style.opacity=E.oX(clamp(t/.4));$('brK').style.letterSpacing=lerp(.8,.35,E.oX(clamp(t/.6)))+'em';
  $('brT').querySelectorAll('.mask>span').forEach((s2,j)=>{const k=E.oX(clamp((t-.1-j*.12)/.45));s2.style.transform=`translateY(${lerp(115,0,k)}%)`;});
  const sk=E.oX(clamp((t-.7)/.45));$('brS').style.opacity=sk;$('brS').style.transform=`translateY(${lerp(30,0,sk)}px)`;
  $('brL').querySelectorAll('.bl').forEach((r,j)=>{const s0=1.4+j*.45,k=E.oB(clamp((t-s0)/.4));r.style.opacity=clamp((t-s0)/.1);r.style.transform=`translateX(${lerp(-160,0,clamp(k))}px)`;r.querySelector('i').style.transform=`scale(${E.oB(clamp((t-s0-.1)/.35))})`;});
- flashOn(b,[52],.12);$('BR').style.opacity=1-P(b,59.7,60,E.lin);}
-function wall(T,b){$('WALL').style.visibility='visible';const t=(b-48)*BT;
+ flashOn(b,[48],.12);$('BR').style.opacity=1-P(b,55.7,56,E.lin);}
+function wall(T,b){$('WALL').style.visibility='visible';const t=(b-44)*BT;
  for(let i=0;i<17;i++){const e=$('wt'+i),s=i*.045,k=E.oB(clamp((t-s)/.35));e.style.opacity=clamp((t-s)/.1);e.style.transform=`translateY(${lerp(140,0,clamp(k))}px) scale(${lerp(.6,1,k)})`;}
  const tk=E.oX(clamp(t/.4));$('wallT').style.opacity=tk;$('wallT').querySelector('small').textContent='Toutes marques · Authentiques · Garantie';$('wallT').style.transform=`scale(${lerp(1.3,1,tk)})`;
- $('WALL').style.transform=`scale(${1+.03*t})`;flashOn(b,[48],.14);$('WALL').style.opacity=1-P(b,51.7,52,E.lin);}
+ $('WALL').style.transform=`scale(${1+.03*t})`;flashOn(b,[44],.14);$('WALL').style.opacity=1-P(b,47.7,48,E.lin);}
 '''
 h=h[:i]+NEWSEEK+h[j:]
 R("const TA=0,TB=5,TC=13,TD=19.5,TJ=24.5,DUR=35;","const TA=0,TB=5,TC=13,TD=19.5,TJ=24.5,DUR=30;")
