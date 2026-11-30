@@ -283,7 +283,7 @@ SERIES3D = {
     "10_terrain_3d": dict(render="render_terrain_2160x2700.png", shade=(620, .6, "10,20,8"), dark=False, title_px=136,
         title=[[("Offrez-vous", None)], [("votre terrain", None), (".", "acc")]],
         sub_top=408, sub=[[("Le plus beau cadeau de décembre. Profitez", None)], [("de nos ", None), ("dernières offres de l’année", "b"), (".", None)]]),
-    "11_vision_3d": dict(render="render_vision_2160x2700.png", shade=(640, .6, "15,25,40"), dark=False, title_px=136,
+    "11_vision_3d": dict(render="render_vision_2160x2700.png", shade=(720, .78, "15,25,40"), dark=False, title_px=136,
         title=[[("Votre villa", None)], [("commence ici", None), (".", "acc")]],
         sub_top=408, sub=[[("Décembre, le bon moment pour ", None), ("lancer", "b")], [("votre construction", "b"), (".", None)]]),
 }
