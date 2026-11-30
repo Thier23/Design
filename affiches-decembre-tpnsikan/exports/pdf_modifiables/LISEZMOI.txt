@@ -1,0 +1,13 @@
+PDF MODIFIABLES — SÉRIE DÉCEMBRE · TP N'SIKAN · PROJET ESPOIR
+Format : 810 x 1013 pt (1080 x 1350 px, 4:5 Instagram / Facebook)
+
+Ouvrir dans Illustrator : Fichier > Ouvrir > choisir le PDF.
+  - Titres, surtitre, sous-titre : TEXTE VECTORIEL modifiable (outil Texte).
+    Installez d'abord les polices : Barlow Condensed ExtraBold, Poppins Medium / Bold
+    (fournies dans le kit, dossier « polices »).
+  - En-tête (onglet logo) et pied de page (mention légale, contacts, réseaux) :
+    VECTORIELS, repris tels quels de votre PAGE_CONCEPTION (polices Arial Bold / Avant Garde).
+  - Visuel 3D / photo : image haute définition incorporée.
+
+Astuce : après ouverture, Objet > Masque d'écrêtage > Annuler la création si un élément
+est verrouillé dans un masque, puis Objet > Dégrouper pour isoler chaque texte.
