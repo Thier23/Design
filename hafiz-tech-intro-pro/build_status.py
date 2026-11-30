@@ -40,16 +40,16 @@ NEW_CSS=f'''
 #newB{{position:absolute;left:540px;top:420px;transform:translate(-50%,-50%);padding:14px 34px;border-radius:40px;background:linear-gradient(180deg,#7DF0A8,#25D366);color:#032;font-family:UB;font-weight:800;font-size:34px;letter-spacing:.06em;box-shadow:0 0 40px rgba(37,211,102,.7);opacity:0}}
 .burst{{position:absolute;left:540px;top:930px;width:600px;height:600px;margin:-300px;border-radius:50%;border:6px solid rgba(125,240,168,.9);box-shadow:0 0 40px rgba(125,240,168,.8);opacity:0}}
 #BR{{background:radial-gradient(900px 900px at 50% 45%,#1E52D8,#0b2a8a 50%,#030A24 85%);color:#fff}}
-#brK{{position:absolute;left:0;right:0;top:300px;text-align:center;font-family:IT;font-weight:800;font-size:30px;letter-spacing:.35em;color:#9FE0FF}}
-#brT{{position:absolute;left:0;right:0;top:360px;text-align:center;font-family:UB;font-weight:800;font-size:104px;line-height:1.08;letter-spacing:-.04em}}
+#brK{{position:absolute;left:0;right:0;top:230px;text-align:center;font-family:IT;font-weight:800;font-size:30px;letter-spacing:.35em;color:#9FE0FF}}
+#brT{{position:absolute;left:0;right:0;top:300px;text-align:center;font-family:UB;font-weight:800;font-size:92px;line-height:1.08;letter-spacing:-.04em}}
 #brT .c{{color:#50C4FF}}
-#brS{{position:absolute;left:90px;right:90px;top:690px;text-align:center;font-family:IT;font-weight:500;font-size:40px;line-height:1.3;color:#DCEBFF}}
-#brS b{{font-weight:800;color:#fff}}
-#brL{{position:absolute;left:110px;right:110px;top:930px;display:flex;flex-direction:column;gap:26px}}
+#brS{{position:absolute;left:60px;right:60px;top:760px;text-align:center;font-family:IT;font-weight:700;font-size:56px;line-height:1.25;color:#fff}}
+#brS b{{font-weight:800;color:#FFD23F}}
+#brL{{position:absolute;left:80px;right:80px;top:1040px;display:flex;flex-direction:column;gap:26px}}
 .bl{{display:flex;align-items:center;gap:26px;padding:26px 34px;border-radius:34px;background:rgba(255,255,255,.1);border:2px solid rgba(190,225,255,.45);box-shadow:0 20px 40px rgba(0,8,40,.35)}}
 .bl i{{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#7DF0A8,#25A35A);flex:none}}
-.bl b{{display:block;font-family:UB;font-weight:700;font-size:44px;letter-spacing:-.02em}}
-.bl span{{display:block;font-family:IT;font-weight:500;font-size:28px;color:rgba(220,236,255,.8);margin-top:4px}}
+.bl b{{display:block;font-family:UB;font-weight:700;font-size:50px;letter-spacing:-.02em}}
+.bl span{{display:block;font-family:IT;font-weight:600;font-size:32px;color:rgba(220,236,255,.8);margin-top:4px}}
 /* MUR */
 #WALL{{background:radial-gradient(900px 900px at 50% 45%,#10256e,#05070f 65%,#020306)}}
 #wallT{{position:absolute;left:0;right:0;top:170px;text-align:center;font-family:UB;font-weight:800;font-size:96px;letter-spacing:-.04em;color:#fff;line-height:1}}
@@ -64,8 +64,8 @@ NEW_HTML='''
  <div class="sc" id="CAT"><div id="cGlow"></div><div id="cWord"></div><div id="cFloor"></div><div id="cProd"></div>
   <div id="cBrand"></div><div id="cCount"></div><div id="cTag"></div><div id="cName"></div>
   <div id="hook"></div><div id="slam"></div><div class="burst" id="bu1"></div><div class="burst" id="bu2"></div><div id="newB">✦ NOUVEAU ✦</div></div>
- <div class="sc" id="BR"><div id="brK">CHEZ HAFIZ‑TECH</div><div id="brT"><div class="mask"><span>TOUTES</span></div><div class="mask"><span class="c">LES MARQUES.</span></div></div>
-  <div id="brS">Apple et Samsung sont nos <b>meilleures ventes</b>,<br>mais on a aussi <b>toutes les autres marques</b>.</div><div id="brL"></div></div>
+ <div class="sc" id="BR"><div id="brK">CHEZ HAFIZ‑TECH</div><div id="brT"><div class="mask"><span>NOUS VENDONS</span></div><div class="mask"><span class="c">TOUTES</span></div><div class="mask"><span class="c">LES MARQUES.</span></div></div>
+  <div id="brS">Pas seulement<br><b>Apple et Samsung.</b></div><div id="brL"></div></div>
  <div class="sc" id="WALL"><div id="wallT">Tout est ici.<small>Apple · Samsung · Accessoires · Réparation</small></div><div id="wall"></div></div>
  <div id="flash"></div>'''
 R(' <div id="flash"></div>',NEW_HTML)
@@ -106,14 +106,14 @@ function seek(T){
  // 4–8 temps : logo (animation accélérée)
  if(b>=4&&b<8.05){sceneL((b-4)*BT*2.05);const z=P(b,7.4,8,E.iC);$('L').style.opacity=1-z;}
  // 8–38 temps : TOUT APPLE / catalogue / TOUT SAMSUNG / catalogue
- if(b>=8&&b<44.05)catalogue(T,b);
+ if(b>=8&&b<48.05)catalogue(T,b);
  // 38–42 temps : le mur de produits
- if(b>=44&&b<48.05)wall(T,b);
+ if(b>=48&&b<52.05)wall(T,b);
  // 42–50 temps : services en cartes néon (accéléré)
- if(b>=48&&b<54.05)brands(T,b);
- if(b>=54&&b<62.05){const tl=(b-54)*BT;sceneNeon(T_NEO+tl*1.38);}
+ if(b>=52&&b<60.05)brands(T,b);
+ if(b>=60&&b<68.05){const tl=(b-60)*BT;sceneNeon(T_NEO+tl*1.38);}
  // 50 temps → fin : contacts
- if(b>=62)sceneEnd(T_END+(b-62)*BT);
+ if(b>=68)sceneEnd(T_END+(b-68)*BT);
  $('grain').style.transform=`translate(${(Math.floor(T*30)*37)%128}px,${(Math.floor(T*30)*91)%128}px)`;
 }
 function flashOn(b,beats,amt=.35){let f=0;for(const k of beats){if(b>=k)f=Math.max(f,amt*Math.exp(-(b-k)*BT*12));}$('flash').style.opacity=f;}
@@ -127,6 +127,7 @@ function hook(T,b){$('CAT').style.visibility='visible';
  const hk=$('hook');hk.innerHTML='Le téléphone<br>que vous voulez&nbsp;?<br><em>On l’a.</em>';hk.style.opacity=P(b,0,.5);hk.style.transform=`translateY(${lerp(40,0,P(b,0,.6))}px)`;
  flashOn(b,[0,1,2,3],.1);
  $('CAT').style.opacity=1-P(b,3.7,4,E.lin);}
+let CL=2;
 function catalogue(T,b){$('CAT').style.visibility='visible';HOOKP.forEach((f,k)=>$('hp'+k).style.opacity=0);$('hook').style.opacity=0;
  // titres « TOUT APPLE. » (8–10) et « TOUT SAMSUNG. » (26–28)
  const sl=$('slam');let showSlam=false;
@@ -134,36 +135,42 @@ function catalogue(T,b){$('CAT').style.visibility='visible';HOOKP.forEach((f,k)=
  else if(b>=30&&b<32){showSlam=true;sl.innerHTML='<span>TOUT</span><span class="c">SAMSUNG.</span>';}
  const sb=b<10?b-8:b-30;sl.style.opacity=showSlam?1:0;sl.style.transform=`scale(${showSlam?lerp(1.6,1,E.oX(clamp(sb*BT/.25)))*(1+.03*sb):1})`;sl.style.filter=`blur(${showSlam?(1-E.oX(clamp(sb*BT/.25)))*14:0}px)`;
  // produit courant : 2 temps chacun
- let idx=-1,pb=0;
+ let idx=-1,pb=0;CL=2;
  if(b>=10&&b<30){idx=Math.floor((b-10)/2);pb=(b-10)-idx*2;}
- if(b>=32&&b<44){idx=10+Math.floor((b-32)/2);pb=(b-32)-(idx-10)*2;}
+ if(b>=32&&b<48){const SL=[2,6,2,2,2,2];let a0=32;for(let k=0;k<SL.length;k++){if(b<a0+SL[k]){idx=10+k;pb=b-a0;CL=SL[k];break;}a0+=SL[k];}}
  CATP.forEach((p,i)=>{const e=$('cp'+i);if(i!==idx){e.style.opacity=0;return;}
-  const t=pb*BT,k=E.oX(clamp(t/.3)),out=E.iC(clamp((t-(2*BT-.16))/.16)),dir=i%2?-1:1;
-  if(p[2]==='apple_iphone17'||p[2]==='samsung_galaxy_a'){const kb=E.oB(clamp(t/.45));e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translateY(${600*out}px) scale(${lerp(.1,1,clamp(kb))*(1+.05*t)}) rotate(${lerp(-180,0,E.oX(clamp(t/.45)))}deg)`;e.style.filter=`blur(${(1-clamp(kb))*10+out*18}px) drop-shadow(0 0 ${60*Math.exp(-t*3)}px rgba(125,240,168,.9)) drop-shadow(0 50px 60px rgba(0,0,0,.6))`;return;}
+  const t=pb*BT,k=E.oX(clamp(t/.3)),out=E.iC(clamp((t-(CL*BT-.16))/.16)),dir=i%2?-1:1;
+  if(p[2]==='samsung_galaxy_a'){const kb=E.oB(clamp(t/.45)),zs=E.io(clamp((t-.55)/.35)),pan=E.io(clamp((t-.75)/1.9)),sc=lerp(1,1.85,zs),tx=lerp(0,lerp(560,-330,pan),zs);
+   const W=900,H=450,cx=W/2-tx/sc,hw=W/2/sc,hh=H/2/sc;e.style.clipPath=`inset(${H/2-hh}px ${W-(cx+hw)}px ${H/2-hh}px ${cx-hw}px round ${70/sc}px)`;
+   e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translateY(${600*out}px) translateX(${tx}px) scale(${lerp(.1,1,clamp(kb))*sc}) rotate(${lerp(-180,0,E.oX(clamp(t/.45)))}deg)`;
+   e.style.filter=`blur(${(1-clamp(kb))*10+out*18}px) drop-shadow(0 0 ${60*Math.exp(-t*3)}px rgba(125,240,168,.9)) drop-shadow(0 50px 60px rgba(0,0,0,.6))`;return;}
+  e.style.clipPath='';
+  if(p[2]==='apple_iphone17'){const kb=E.oB(clamp(t/.45));e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translateY(${600*out}px) scale(${lerp(.1,1,clamp(kb))*(1+.05*t)}) rotate(${lerp(-180,0,E.oX(clamp(t/.45)))}deg)`;e.style.filter=`blur(${(1-clamp(kb))*10+out*18}px) drop-shadow(0 0 ${60*Math.exp(-t*3)}px rgba(125,240,168,.9)) drop-shadow(0 50px 60px rgba(0,0,0,.6))`;return;}
   e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translateX(${dir*lerp(420,0,k)-dir*600*out}px) scale(${lerp(.85,1,k)*(1+.05*t)}) rotate(${dir*lerp(8,0,k)}deg)`;e.style.filter=`blur(${(1-k)*14+out*18}px) drop-shadow(0 50px 60px rgba(0,0,0,.6))`;});
  const isNew=idx>=0&&(CATP[idx][2]==='apple_iphone17'||CATP[idx][2]==='samsung_galaxy_a'),tN=pb*BT;
- $('newB').style.opacity=isNew?E.oB(clamp(tN/.3))*(1-E.iC(clamp((tN-.8)/.15))):0;$('newB').style.transform=`translate(-50%,-50%) scale(${isNew?lerp(.3,1,E.oB(clamp(tN/.3))):1}) rotate(${isNew?lerp(-8,0,E.oX(clamp(tN/.3))):0}deg)`;
+ $('newB').style.opacity=isNew?E.oB(clamp(tN/.3))*(1-E.iC(clamp((tN-CL*BT+.3)/.15))):0;$('newB').style.transform=`translate(-50%,-50%) scale(${isNew?lerp(.3,1,E.oB(clamp(tN/.3))):1}) rotate(${isNew?lerp(-8,0,E.oX(clamp(tN/.3))):0}deg)`;
  [['bu1',0],['bu2',.12]].forEach(([id,d])=>{const r=clamp((tN-d)/.6);$(id).style.opacity=isNew&&tN>=d?(1-r)*.9:0;$(id).style.transform=`scale(${lerp(.2,1.6,r)})`;});
  const on=idx>=0;['cBrand','cCount','cTag','cName','cWord'].forEach(id=>$(id).style.opacity=on?1:0);
  if(on){const p=CATP[idx];const t=pb*BT;
   $('cBrand').textContent=p[0];$('cCount').textContent=String(idx<10?idx+1:idx-9).padStart(2,'0')+(idx<10?' / 10':' / 06');
-  $('cTag').textContent=(isNew?'NOUVEL ARRIVAGE · ':'NOUVEAUTÉ · ')+p[1];$('cName').textContent=p[3];$('cWord').textContent=p[1];
+  $('cTag').textContent=(isNew?'NOUVEL ARRIVAGE · ':'NOUVEAUTÉ · ')+p[1];
+  if(p[2]==='samsung_galaxy_a')$('cName').textContent='Galaxy A57 · A37';$('cName').textContent=p[3];$('cWord').textContent=p[1];
   const tk=E.oX(clamp((t-.06)/.3));$('cName').style.transform=`translateY(${lerp(50,0,tk)}px)`;$('cName').style.opacity=tk;$('cTag').style.opacity=tk*.9;
   $('cWord').style.transform=`translateX(${-(t*120)}px) scale(${lerp(1.15,1,E.oX(clamp(t/.4)))})`;
   $('cGlow').style.background=`radial-gradient(closest-side,${p[5]},rgba(0,0,0,0))`;}
  else $('cGlow').style.background='radial-gradient(closest-side,#1E4FD0,rgba(0,0,0,0))';
- const beats=[8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42];flashOn(b,beats,.08);
- $('CAT').style.opacity=1-P(b,43.7,44,E.lin);}
-function brands(T,b){$('BR').style.visibility='visible';const t=(b-48)*BT;
+ const beats=[8,10,12,14,16,18,20,22,24,26,28,30,32,34,40,42,44,46];flashOn(b,beats,.08);
+ $('CAT').style.opacity=1-P(b,47.7,48,E.lin);}
+function brands(T,b){$('BR').style.visibility='visible';const t=(b-52)*BT;
  $('brK').style.opacity=E.oX(clamp(t/.4));$('brK').style.letterSpacing=lerp(.8,.35,E.oX(clamp(t/.6)))+'em';
  $('brT').querySelectorAll('.mask>span').forEach((s2,j)=>{const k=E.oX(clamp((t-.1-j*.12)/.45));s2.style.transform=`translateY(${lerp(115,0,k)}%)`;});
- const sk=E.oX(clamp((t-.55)/.45));$('brS').style.opacity=sk;$('brS').style.transform=`translateY(${lerp(30,0,sk)}px)`;
- $('brL').querySelectorAll('.bl').forEach((r,j)=>{const s0=.9+j*.3,k=E.oB(clamp((t-s0)/.4));r.style.opacity=clamp((t-s0)/.1);r.style.transform=`translateX(${lerp(-160,0,clamp(k))}px)`;r.querySelector('i').style.transform=`scale(${E.oB(clamp((t-s0-.1)/.35))})`;});
- flashOn(b,[48],.12);$('BR').style.opacity=1-P(b,53.7,54,E.lin);}
-function wall(T,b){$('WALL').style.visibility='visible';const t=(b-44)*BT;
+ const sk=E.oX(clamp((t-.7)/.45));$('brS').style.opacity=sk;$('brS').style.transform=`translateY(${lerp(30,0,sk)}px)`;
+ $('brL').querySelectorAll('.bl').forEach((r,j)=>{const s0=1.4+j*.45,k=E.oB(clamp((t-s0)/.4));r.style.opacity=clamp((t-s0)/.1);r.style.transform=`translateX(${lerp(-160,0,clamp(k))}px)`;r.querySelector('i').style.transform=`scale(${E.oB(clamp((t-s0-.1)/.35))})`;});
+ flashOn(b,[52],.12);$('BR').style.opacity=1-P(b,59.7,60,E.lin);}
+function wall(T,b){$('WALL').style.visibility='visible';const t=(b-48)*BT;
  for(let i=0;i<17;i++){const e=$('wt'+i),s=i*.045,k=E.oB(clamp((t-s)/.35));e.style.opacity=clamp((t-s)/.1);e.style.transform=`translateY(${lerp(140,0,clamp(k))}px) scale(${lerp(.6,1,k)})`;}
  const tk=E.oX(clamp(t/.4));$('wallT').style.opacity=tk;$('wallT').querySelector('small').textContent='Toutes marques · Authentiques · Garantie';$('wallT').style.transform=`scale(${lerp(1.3,1,tk)})`;
- $('WALL').style.transform=`scale(${1+.03*t})`;flashOn(b,[44],.14);$('WALL').style.opacity=1-P(b,47.7,48,E.lin);}
+ $('WALL').style.transform=`scale(${1+.03*t})`;flashOn(b,[48],.14);$('WALL').style.opacity=1-P(b,51.7,52,E.lin);}
 '''
 h=h[:i]+NEWSEEK+h[j:]
 R("const TA=0,TB=5,TC=13,TD=19.5,TJ=24.5,DUR=35;","const TA=0,TB=5,TC=13,TD=19.5,TJ=24.5,DUR=30;")
