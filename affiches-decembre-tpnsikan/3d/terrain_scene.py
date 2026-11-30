@@ -104,7 +104,7 @@ bpy.ops.mesh.primitive_uv_sphere_add(radius=0.5, location=C + Vector((0, 0, 0.3)
 kn.scale = (1.25, 0.95, 0.75); bpy.ops.object.shade_smooth()
 
 # inscription imprimée sur le ruban (côté avant)
-text3d(E("RTXT", "VOTRE TERRAIN"), 0.62, M_GOLD_TXT, (0, -4.2, 0.035), rot=(0, 0, math.radians(-90)), extrude=0.001, spacing=1.15)
+text3d(E("RTXT", "VOTRE TERRAIN"), 0.5, M_GOLD_TXT, (0, -3.0, 0.035), rot=(0, 0, math.radians(-90)), extrude=0.001, spacing=1.15)
 
 # ------------------------------------------------------------------ végétation
 def load_gltf(name):
