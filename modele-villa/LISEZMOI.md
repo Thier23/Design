@@ -1,4 +1,4 @@
-# Modèle vidéo « Villa » — TP N'SIKAN · Projet Espoir
+# Modèle vidéo « Villa » — TP N'SIKAN · Projet Elixir
 
 Intro officielle (0 – 9,5 s, reprise de la vidéo d'origine) + présentation animée (9,5 – 54,25 s),
 calée sur la musique et les effets sonores d'origine. Les images sont affichées en entier (cadres 3:2).
