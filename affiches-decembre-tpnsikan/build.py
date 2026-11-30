@@ -263,54 +263,63 @@ document.fonts.ready.then(()=>{{
     return page(body)
 
 # =====================================================================
-# SÉRIE 3D (rendus Blender/Cycles dans 3d/) — gabarit commun
+# SÉRIE 3D (rendus Blender/Cycles dans 3d/) — données communes HTML + SVG (kit.py)
+# Chaque affiche = 3 calques : #fond (rendu 3D), #entete (titres), #pied (logo + contacts)
+# Segments de texte : (texte, style) avec style None | "acc" (accent) | "dim" (atténué) | "b" (gras)
 # =====================================================================
+SERIES3D = {
+    "05_puzzle_3d": dict(render="render_puzzle_2160x2700.png", shade=(600, .55, "25,14,8"), dark=False, title_px=136,
+        title=[[("La dernière", None)], [("pièce", None), (".", "acc")]],
+        sub_top=408, sub=[[("Décembre, le moment idéal pour ", None), ("conclure", "b")], [("votre projet", "b"), (".", None)]]),
+    "06_cle_3d": dict(render="render_calendrier_2160x2700.png", shade=(560, .45, "40,0,8"), dark=False, title_px=136,
+        title=[[("La clé pour", None)], [("conclure", None), (".", "acc")]],
+        sub_top=408, sub=[[("Achat ou construction : profitez de nos", None)], [("dernières offres de l’année", "b"), (".", None)]]),
+    "07_brique_3d": dict(render="render_brique_2160x2700.png", shade=None, dark=True, title_px=124,
+        title=[[("On pose la", None)], [("dernière brique", "acc"), (".", None)]],
+        sub_top=384, sub=[[("Achat, construction, finitions : profitez de", None)], [("nos ", None), ("dernières offres de l’année", "b"), (".", None)]]),
+    "08_plan_3d": dict(render="render_plan_2160x2700.png", shade=(560, .6, "25,14,8"), dark=False, title_px=104,
+        title=[[("Le plan est prêt", None), (".", "acc")], [("À vous de conclure.", "dim")]],
+        sub_top=360, sub=[[("Décembre : signature et remise des clés.", None)]]),
+}
+EYEBROW = "BON MOIS DE DÉCEMBRE"
+def colors3d(d):
+    return dict(c=INK if d["dark"] else "#FFFFFF", acc=BX if d["dark"] else "#7FD45E", bar=VE if d["dark"] else "#7FD45E")
+
+def seg_html(segs, acc):
+    out = ""
+    for t, st in segs:
+        if st == "acc": out += f'<span style="color:{acc}">{t}</span>'
+        elif st == "dim": out += f'<span style="opacity:.7">{t}</span>'
+        elif st == "b": out += f'<b style="font-weight:700">{t}</b>'
+        else: out += t
+    return out
+
 def band3d():
-    return (f'<div class="abs" style="left:0;right:0;bottom:0;height:118px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 64px">'
+    return (f'<div id="pied" class="abs" style="left:0;right:0;bottom:0;height:118px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 64px">'
             f'<img src="assets/logo.png" style="height:76px">'
             + contacts(INK, BX, 23, 34).replace('gap:34px', 'gap:34px;flex-direction:column;align-items:flex-end;gap:6px') + '</div>')
 
-def head3d(eyebrow, title, sub, dark=False, title_px=136, sub_top=408, sub_w=620, accent=None):
-    eyebrow = eyebrow.upper()
-    c = INK if dark else "#fff"; acc = accent or (BX if dark else "#7FD45E")
-    sh = "" if dark else "text-shadow:0 4px 24px rgba(20,8,4,.45);"
-    return f'''<div class="abs" style="left:80px;top:86px;display:flex;align-items:center;gap:14px;font:700 22px Pop;letter-spacing:5px;color:{c};{sh}"><span style="width:40px;height:4px;background:{VE if dark else '#7FD45E'}"></span>{eyebrow}</div>
-<div class="abs disp" style="left:74px;top:144px;font-size:{title_px}px;color:{c};{sh}">{title.replace('/ACC', '</span>').replace('ACC', f'<span style="color:{acc}">')}</div>
-<div class="abs" style="left:80px;top:{sub_top}px;width:{sub_w}px;font:500 27px/1.4 Pop;color:{c};{sh}">{sub}</div>'''
-
-def shade_top(h=560, a=.5):
-    return f'<div class="abs" style="left:0;right:0;top:0;height:{h}px;background:linear-gradient(180deg,rgba(25,14,8,{a}),rgba(25,14,8,0))"></div>'
-
-def bg3d(f):
-    return f'<div class="abs" style="inset:0;background:url(3d/{f}) center/cover"></div>'
-
-def puzzle3d():
-    return page(bg3d("render_puzzle_2160x2700.png") + shade_top(600, .55)
-        + head3d("Bon mois de décembre", "La dernière<br>pièceACC./ACC", "Décembre, le moment idéal pour <b style=\"font-weight:700\">conclure votre projet</b>.")
-        + band3d())
-
-def brique3d():
-    return page(bg3d("render_brique_2160x2700.png")
-        + head3d("Bon mois de décembre", "On pose la<br>ACCdernière brique/ACC.", "Achat, construction, finitions : profitez de nos <b style=\"font-weight:700\">dernières offres de l’année</b>.", dark=True, title_px=124, sub_top=384, sub_w=560)
-        + band3d())
-
-def plan3d():
-    return page(bg3d("render_plan_2160x2700.png") + shade_top(560, .6)
-        + head3d("Bon mois de décembre", "Le plan est prêt<span style=\"color:#7FD45E\">.</span><br><span style=\"opacity:.7\">À vous de conclure.</span>", "Décembre : signature et remise des clés.", title_px=104, sub_top=360, sub_w=700)
-        + band3d())
-
-# =====================================================================
-# 06 — LA CLÉ POUR CONCLURE en 3D (rendu Blender/Cycles : 3d/calendar_scene.py)
-# =====================================================================
-def calendrier3d():
-    body = f'''<div class="abs" style="inset:0;background:url(3d/render_calendrier_2160x2700.png) center/cover"></div>
-<div class="abs" style="left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(40,0,8,.45),rgba(40,0,8,0))"></div>
-<div class="abs" style="left:80px;top:86px;display:flex;align-items:center;gap:14px;font:700 22px Pop;letter-spacing:5px;color:#fff"><span style="width:40px;height:4px;background:#7FD45E"></span>BON MOIS DE DÉCEMBRE</div>
-<div class="abs disp" style="left:74px;top:144px;font-size:136px;color:#fff;text-shadow:0 4px 24px rgba(30,0,6,.35)">La clé pour<br>conclure<span style="color:#7FD45E">.</span></div>
-<div class="abs" style="left:80px;top:408px;width:620px;font:500 27px/1.4 Pop;color:#fff;text-shadow:0 2px 12px rgba(30,0,6,.4)">Achat ou construction : profitez de nos <b style="font-weight:700">dernières offres de l’année</b>.</div>
-<div class="abs" style="left:0;right:0;bottom:0;height:118px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 64px">
-  <img src="assets/logo.png" style="height:76px">{contacts(INK, BX, 23, 34).replace('gap:34px','gap:34px;flex-direction:column;align-items:flex-end;gap:6px')}</div>'''
+def poster3d(name):
+    d = SERIES3D[name]; k = colors3d(d)
+    sh = "" if d["dark"] else "text-shadow:0 4px 24px rgba(20,8,4,.45);"
+    shade = ""
+    if d["shade"]:
+        h, a, rgb = d["shade"]
+        shade = f'<div class="abs" style="left:0;right:0;top:0;height:{h}px;background:linear-gradient(180deg,rgba({rgb},{a}),rgba({rgb},0))"></div>'
+    title = "<br>".join(seg_html(l, k["acc"]) for l in d["title"])
+    sub = "<br>".join(seg_html(l, k["acc"]) for l in d["sub"])
+    body = f'''<div id="fond" class="abs" style="inset:0;background:url(3d/{d["render"]}) center/cover"></div>
+<div id="entete" class="abs" style="inset:0">{shade}
+<div class="abs" style="left:80px;top:86px;display:flex;align-items:center;gap:14px;font:700 22px Pop;letter-spacing:5px;color:{k["c"]};{sh}"><span style="width:40px;height:4px;background:{k["bar"]}"></span>{EYEBROW}</div>
+<div class="abs disp" style="left:74px;top:144px;font-size:{d["title_px"]}px;color:{k["c"]};{sh}">{title}</div>
+<div class="abs" style="left:80px;top:{d["sub_top"]}px;white-space:nowrap;font:500 27px/1.4 Pop;color:{k["c"]};{sh}">{sub}</div></div>
+{band3d()}'''
     return page(body)
+
+def puzzle3d(): return poster3d("05_puzzle_3d")
+def calendrier3d(): return poster3d("06_cle_3d")
+def brique3d(): return poster3d("07_brique_3d")
+def plan3d(): return poster3d("08_plan_3d")
 
 if __name__ == "__main__":
     for name, fn in [("01_puzzle", puzzle), ("02_brique", brique), ("03_calendrier", calendrier), ("04_plan", plan), ("05_puzzle_3d", puzzle3d), ("06_cle_3d", calendrier3d), ("07_brique_3d", brique3d), ("08_plan_3d", plan3d)]:
