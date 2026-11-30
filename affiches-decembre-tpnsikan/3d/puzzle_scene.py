@@ -1,54 +1,13 @@
-"""Rendu 3D photoréaliste (Blender / Cycles) — « La dernière pièce » TP N'SIKAN.
-Usage : python puzzle_scene.py  (variables d'env : SAMPLES, SCALE, OUT)
-Le rendu ne contient AUCUN texte de mise en page : les titres sont posés ensuite en HTML (net et lisible).
-"""
-import bpy, math, os, random
+"""« La dernière pièce » — puzzle des 12 mois sur table en noyer, pièce DÉC tenue au-dessus de sa place. Rendu Cycles."""
+import bpy, math, os, sys, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from studio import *
 from mathutils import Vector
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SAMPLES = int(os.environ.get("SAMPLES", 64))
-SCALE = int(os.environ.get("SCALE", 50))
-OUT = os.environ.get("OUT", os.path.join(HERE, "render_puzzle.png"))
-FONT = os.path.join(HERE, "BarlowCondensed-ExtraBold.ttf")
+sc = setup(expo=-0.25)
+table(mat_wood(scale=1.3))
 MONTHS = ["JAN", "FÉV", "MARS", "AVR", "MAI", "JUIN", "JUIL", "AOÛT", "SEPT", "OCT", "NOV", "DÉC"]
-
-def srgb(h):
-    h = h.lstrip("#"); c = [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
-    return tuple(((x+0.055)/1.055)**2.4 if x > 0.04045 else x/12.92 for x in c) + (1,)
-
-# ---------------------------------------------------------------- scène
-bpy.ops.wm.read_factory_settings(use_empty=True)
-sc = bpy.context.scene
-sc.render.engine = "CYCLES"
-sc.cycles.device = "CPU"
-sc.cycles.samples = SAMPLES
-sc.cycles.use_denoising = True
-sc.render.resolution_x, sc.render.resolution_y = 1080, 1350
-sc.render.resolution_percentage = SCALE
-sc.view_settings.view_transform = "Standard"
-sc.view_settings.look = "None"; sc.view_settings.exposure = -0.35
-sc.render.film_transparent = False
-
-# ---------------------------------------------------------------- matières
-def mat_card(name, color, rough=0.62, bump=0.12, scale=420):
-    m = bpy.data.materials.new(name); m.use_nodes = True
-    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = srgb(color)
-    b.inputs["Roughness"].default_value = rough
-    b.inputs["Specular IOR Level"].default_value = 0.35
-    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = 8
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump; bp.inputs["Distance"].default_value = 0.002
-    nt.links.new(n.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
-    return m
-
-M_WHITE = mat_card("piece", "#F7F6F3")
-M_RED = mat_card("rouge", "#8A0A1F", rough=0.5, bump=0.18)
-M_INK = mat_card("encre", "#2E2A27", rough=0.7, bump=0.02)
-M_WHITE_INK = mat_card("encre_blanche", "#FFFFFF", rough=0.6, bump=0.02)
-M_FLOOR = mat_card("sol", "#EFEBE6", rough=0.85, bump=0.05, scale=180)
-
-# ---------------------------------------------------------------- géométrie
-S, T, BEV = 1.0, 0.13, 0.02
+S, T, BEV = 0.068, 0.0055, 0.0008
 COLS, ROWS = 4, 3
 random.seed(12)
 hz = [[random.choice([1, -1]) for _ in range(COLS)] for _ in range(ROWS - 1)]
@@ -62,9 +21,8 @@ def bez(p0, p1, p2, p3, n=14):
             for t in (i/n for i in range(1, n+1))]
 
 def edge(p0, p1, s):
-    """Points (y vers le haut, sens anti-horaire) ; s=+1 tenon extérieur, -1 mortaise, 0 droit."""
     if s == 0: return [p1]
-    dx, dy = p1[0]-p0[0], p1[1]-p0[1]; nx, ny = dy, -dx          # normale extérieure (anti-horaire, y haut)
+    dx, dy = p1[0]-p0[0], p1[1]-p0[1]; nx, ny = dy, -dx
     P = lambda u, v: (p0[0]+dx*u+nx*v*s, p0[1]+dy*u+ny*v*s)
     pts, cur = [P(0.40, 0)], P(0.40, 0)
     for seg in TAB:
@@ -72,82 +30,43 @@ def edge(p0, p1, s):
     return pts + [p1]
 
 def outline(r, c):
-    """Contour d'une pièce, origine au coin bas-gauche. r=0 : rangée du haut."""
     top = 0 if r == 0 else -hz[r-1][c]; bottom = 0 if r == ROWS-1 else hz[r][c]
     left = 0 if c == 0 else -vt[r][c-1]; right = 0 if c == COLS-1 else vt[r][c]
-    # sens anti-horaire (y haut) : bas (G->D), droite (B->H), haut (D->G), gauche (H->B)
     pts = [(0, 0)]
     pts += edge((0, 0), (S, 0), bottom); pts += edge((S, 0), (S, S), right)
     pts += edge((S, S), (0, S), top); pts += edge((0, S), (0, 0), left)
-    return pts[:-1]
+    return [(x - S/2, y - S/2) for x, y in pts[:-1]]          # origine au centre de la pièce
 
-def make_piece(name, pts, mat):
-    cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "2D"; cu.fill_mode = "BOTH"
-    cu.extrude = T/2 - BEV; cu.bevel_depth = BEV; cu.bevel_resolution = 4; cu.offset = -BEV*1.15
-    sp = cu.splines.new("POLY"); sp.points.add(len(pts)-1)
-    for p, (x, y) in zip(sp.points, pts): p.co = (x, y, 0, 1)
-    sp.use_cyclic_u = True
-    ob = bpy.data.objects.new(name, cu); ob.data.materials.append(mat)
-    bpy.context.collection.objects.link(ob)
-    return ob
+card = principled("carton", "#F6F4EF", 0.7, spec=0.35); add_bump(card[2], card[1], 900, 0.08)
+red = principled("rouge", "#8A0A1F", 0.45, spec=0.45, coat=0.15); add_bump(red[2], red[1], 900, 0.08)
+ink = principled("encre", "#2B2826", 0.6)[0]; white = principled("blanc", "#FFFFFF", 0.5)[0]
 
-def make_text(body, size, mat, parent, x, y, z):
-    cu = bpy.data.curves.new("t_"+body, "FONT"); cu.body = body; cu.size = size
-    cu.font = bpy.data.fonts.load(FONT, check_existing=True)
-    cu.align_x, cu.align_y = "CENTER", "CENTER"; cu.space_character = 1.12; cu.extrude = 0.0015
-    ob = bpy.data.objects.new("t_"+body, cu); ob.data.materials.append(mat)
-    bpy.context.collection.objects.link(ob); ob.parent = parent; ob.location = (x, y, z)
-    return ob
+def piece(name, r, c, mat):
+    ob = flat(name, outline(r, c), thick=T, bev=BEV, mat=mat); ob.data.offset = -BEV*2.4; return ob
 
-TOPZ = T/2 + 0.0016
-root = bpy.data.objects.new("puzzle", None); bpy.context.collection.objects.link(root)
+root = bpy.data.objects.new("puzzle", None); coll().objects.link(root)
 for r in range(ROWS):
     for c in range(COLS):
         i = r*COLS + c
         if i == 11: continue
-        ob = make_piece(MONTHS[i], outline(r, c), M_WHITE)
-        ob.parent = root; ob.location = (c*S, (ROWS-1-r)*S, T/2)
-        make_text(MONTHS[i], 0.29, M_INK, ob, S/2, S/2, TOPZ)
-# empreinte au sol de l'emplacement vide : rien (le sol apparaît)
-root.location = (-0.35, -0.55, 0); root.rotation_euler = (0, 0, math.radians(-7))
-
-dec = make_piece("DEC", outline(2, 3), M_RED)
-dec.location = (float(os.environ.get("DX", -0.75)), float(os.environ.get("DY", -1.5)), T/2 + 0.002)
-dec.rotation_euler = (math.radians(-4), math.radians(7), math.radians(24)); dec.location.z += 0.09
-make_text("DÉC", 0.36, M_WHITE_INK, dec, S/2, S/2 - 0.03, TOPZ)
-
-# ---------------------------------------------------------------- sol + lumière + caméra
-bpy.ops.mesh.primitive_plane_add(size=60); fl = bpy.context.object; fl.data.materials.append(M_FLOOR)
-
-w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
-w.node_tree.nodes["Background"].inputs["Color"].default_value = srgb("#ECEAE7")
-w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.5
-
-sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
-sun.data.energy = 4.6; sun.data.angle = math.radians(5); sun.data.color = srgb("#FFFAF4")[:3]
-sun.rotation_euler = (math.radians(-46), math.radians(-30), 0)
-bpy.context.collection.objects.link(sun)
-
-cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
-cam.data.lens = 50; cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 30
-bpy.context.collection.objects.link(cam); sc.camera = cam
-root.location = (0, 0, 0)
+        ob = piece(MONTHS[i], r, c, card[0]); ob.parent = root
+        ob.location = (c*S, (ROWS-1-r)*S, T/2)
+        text3d(MONTHS[i], 0.0165, ink, (0, 0, T/2 + 0.00006), parent=ob, extrude=0.00003, spacing=1.12)
+gx, gy = -1.5*S, -1.0*S
+root.location = (gx, gy, 0); root.rotation_euler = (0, 0, math.radians(E("GROT", -6.0)))
 bpy.context.view_layer.update()
-GC = root.matrix_world @ Vector((2.0, 1.5, 0))          # centre de la grille
-EL, DIST = math.radians(float(os.environ.get("EL", 50))), float(os.environ.get("DIST", 13))
-cam.location = GC + Vector((0, -math.cos(EL)*DIST, math.sin(EL)*DIST))
-cam.rotation_euler = (GC - cam.location).to_track_quat("-Z", "Y").to_euler()
-cam.data.shift_x = float(os.environ.get("SX", -0.136)); cam.data.shift_y = float(os.environ.get("SY", 0.06))
-target = GC
-cam.data.dof.use_dof = True; cam.data.dof.focus_distance = (target - cam.location).length; cam.data.dof.aperture_fstop = 5.6
+slot = root.matrix_world @ Vector((3*S, 0, 0))
 
-from bpy_extras.object_utils import world_to_camera_view as w2c
-bpy.context.view_layer.update()
-for nm, p in [("grille BG", root.matrix_world @ Vector((0,0,0))), ("grille BD", root.matrix_world @ Vector((4,0,0))),
-              ("grille HG", root.matrix_world @ Vector((0,3,0))), ("grille HD", root.matrix_world @ Vector((4,3,0))),
-              ("DEC", dec.matrix_world @ Vector((0.5,0.5,0)))]:
-    v = w2c(sc, cam, p); print(f"PROJ {nm}: x={v.x:.2f} y={v.y:.2f}")
-if os.environ.get("RENDER", "1") == "0": raise SystemExit
-sc.render.filepath = OUT
-bpy.ops.render.render(write_still=True)
-print("rendu :", OUT)
+dec = piece("DEC", 2, 3, red[0])
+dec.location = slot + Vector((E("DDX", -0.03), E("DDY", -0.085), E("LIFT", 0.05)))
+dec.rotation_euler = (math.radians(E("TX", 18.0)), math.radians(E("TY", -14.0)), math.radians(E("TZ", 10.0)))
+text3d("DÉC", 0.022, white, (0, -0.002, T/2 + 0.00006), parent=dec, extrude=0.00003, spacing=1.12)
+
+lights(sc, sun_dir=(0.62, 0.55, -0.56), sun=6.0, center=(0, 0, 0.05), spacing=0.085)
+tgt = (0.0, 0.0, 0.0)
+cam = camera(sc, tgt, E("EL", 52.0), E("DIST", 0.78), lens=E("LENS", 50.0), az_deg=E("AZ", -6.0),
+             shift=(E("SX", 0.0), E("SY", 0.03)), fstop=E("FSTOP", 3.5), focus=tuple(slot))
+report(sc, cam, [("grille HG", tuple(root.matrix_world @ Vector((-S/2, 2.5*S, 0)))),
+                 ("grille BD", tuple(root.matrix_world @ Vector((3.5*S, -S/2, 0)))),
+                 ("grille BG", tuple(root.matrix_world @ Vector((-S/2, -S/2, 0)))), ("DEC", tuple(dec.location))])
+render(sc, os.path.join(HERE, "render_puzzle_2160x2700.png"))

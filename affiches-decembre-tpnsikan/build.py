@@ -263,20 +263,41 @@ document.fonts.ready.then(()=>{{
     return page(body)
 
 # =====================================================================
-# 05 — LA DERNIÈRE PIÈCE en 3D (rendu Blender/Cycles : 3d/puzzle_scene.py)
+# SÉRIE 3D (rendus Blender/Cycles dans 3d/) — gabarit commun
 # =====================================================================
+def band3d():
+    return (f'<div class="abs" style="left:0;right:0;bottom:0;height:118px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 64px">'
+            f'<img src="assets/logo.png" style="height:76px">'
+            + contacts(INK, BX, 23, 34).replace('gap:34px', 'gap:34px;flex-direction:column;align-items:flex-end;gap:6px') + '</div>')
+
+def head3d(eyebrow, title, sub, dark=False, title_px=136, sub_top=408, sub_w=620, accent=None):
+    eyebrow = eyebrow.upper()
+    c = INK if dark else "#fff"; acc = accent or (BX if dark else "#7FD45E")
+    sh = "" if dark else "text-shadow:0 4px 24px rgba(20,8,4,.45);"
+    return f'''<div class="abs" style="left:80px;top:86px;display:flex;align-items:center;gap:14px;font:700 22px Pop;letter-spacing:5px;color:{c};{sh}"><span style="width:40px;height:4px;background:{VE if dark else '#7FD45E'}"></span>{eyebrow}</div>
+<div class="abs disp" style="left:74px;top:144px;font-size:{title_px}px;color:{c};{sh}">{title.replace('/ACC', '</span>').replace('ACC', f'<span style="color:{acc}">')}</div>
+<div class="abs" style="left:80px;top:{sub_top}px;width:{sub_w}px;font:500 27px/1.4 Pop;color:{c};{sh}">{sub}</div>'''
+
+def shade_top(h=560, a=.5):
+    return f'<div class="abs" style="left:0;right:0;top:0;height:{h}px;background:linear-gradient(180deg,rgba(25,14,8,{a}),rgba(25,14,8,0))"></div>'
+
+def bg3d(f):
+    return f'<div class="abs" style="inset:0;background:url(3d/{f}) center/cover"></div>'
+
 def puzzle3d():
-    body = f'''<div class="abs" style="inset:0;background:url(3d/render_puzzle_2160x2700.png) center/cover"></div>
-<div class="abs" style="inset:0;background:radial-gradient(120% 95% at 55% 50%,rgba(0,0,0,0) 60%,rgba(40,30,25,.10))"></div>
-<img class="abs" src="assets/logo.png" style="right:72px;top:50px;width:200px">
-<div class="abs" style="left:80px;top:96px;display:flex;align-items:center;gap:14px;font:700 22px Pop;letter-spacing:5px;color:{INK}"><span style="width:40px;height:4px;background:{VE}"></span>DÉCEMBRE {A}</div>
-<div class="abs disp" style="left:74px;top:156px;font-size:146px;color:#111">La dernière<br>pièce<span style="color:{BX}">.</span></div>
-<div class="abs" style="left:80px;top:432px;font:600 34px Pop;color:#111">Le moment idéal pour <span style="color:{BX};font-weight:800">conclure</span>.</div>
-<div class="abs" style="left:420px;right:72px;top:1040px;color:#111">
-  <div class="disp" style="font-size:52px;line-height:1">Bon mois de décembre<span style="color:{BX}">.</span></div>
-  <div style="font:500 24px/1.45 Pop;color:#2A2624;margin-top:10px">Achat ou construction : terminez l’année en beauté et profitez de nos <b style="color:{BX};font-weight:700">dernières offres</b>.</div></div>
-<div class="abs" style="left:0;right:0;bottom:0;height:92px;background:{BX};display:flex;justify-content:center;align-items:center">{contacts("#fff", "#9BE07F", 25, 56)}</div>'''
-    return page(body)
+    return page(bg3d("render_puzzle_2160x2700.png") + shade_top(600, .55)
+        + head3d("Bon mois de décembre", "La dernière<br>pièceACC./ACC", "Décembre, le moment idéal pour <b style=\"font-weight:700\">conclure votre projet</b>.")
+        + band3d())
+
+def brique3d():
+    return page(bg3d("render_brique_2160x2700.png")
+        + head3d("Bon mois de décembre", "On pose la<br>ACCdernière brique/ACC.", "Achat, construction, finitions : profitez de nos <b style=\"font-weight:700\">dernières offres de l’année</b>.", dark=True, title_px=124, sub_top=384, sub_w=560)
+        + band3d())
+
+def plan3d():
+    return page(bg3d("render_plan_2160x2700.png") + shade_top(560, .6)
+        + head3d("Bon mois de décembre", "Le plan est prêt<span style=\"color:#7FD45E\">.</span><br><span style=\"opacity:.7\">À vous de conclure.</span>", "Décembre : signature et remise des clés.", title_px=104, sub_top=360, sub_w=700)
+        + band3d())
 
 # =====================================================================
 # 06 — LA CLÉ POUR CONCLURE en 3D (rendu Blender/Cycles : 3d/calendar_scene.py)
@@ -292,6 +313,6 @@ def calendrier3d():
     return page(body)
 
 if __name__ == "__main__":
-    for name, fn in [("01_puzzle", puzzle), ("02_brique", brique), ("03_calendrier", calendrier), ("04_plan", plan), ("05_puzzle_3d", puzzle3d), ("06_cle_3d", calendrier3d)]:
+    for name, fn in [("01_puzzle", puzzle), ("02_brique", brique), ("03_calendrier", calendrier), ("04_plan", plan), ("05_puzzle_3d", puzzle3d), ("06_cle_3d", calendrier3d), ("07_brique_3d", brique3d), ("08_plan_3d", plan3d)]:
         open(f"{name}.html", "w", encoding="utf-8").write(fn())
     print("ok")
