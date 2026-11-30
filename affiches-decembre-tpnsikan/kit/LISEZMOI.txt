@@ -6,19 +6,21 @@ AVANT D'OUVRIR : installez les polices du dossier « polices »
   - Poppins-Medium.ttf / Poppins-Bold.ttf  (textes, contacts)
   (double-clic sur chaque fichier > Installer), puis relancez Illustrator.
 
-CONTENU (un dossier par affiche : 05_puzzle_3d, 06_cle_3d, 07_brique_3d, 08_plan_3d)
+CONTENU (un dossier par affiche : 05_puzzle_3d, 06_cle_3d, 07_brique_3d, 08_plan_3d, 10_terrain_3d, 11_vision_3d)
   <affiche>.svg  -> À OUVRIR DANS ILLUSTRATOR (Fichier > Ouvrir)
                     Plan de travail 1080 x 1350 (4:5). Trois groupes :
                       • Fond_3D      : rendu 3D sans texte (image incorporée)
-                      • En-tete      : voile dégradé + surtitre + titre + sous-titre (TEXTES MODIFIABLES)
-                      • Bas_de_page  : bande blanche + logo + téléphone + e-mail (TEXTES MODIFIABLES)
+                      • Titres              : voile dégradé + surtitre + titre + sous-titre (TEXTES MODIFIABLES)
+                      • Charte_entete_pied  : VOTRE en-tête (onglet logo) et VOTRE pied de page
+                                              (mention légale, contacts, réseaux) issus de PAGE_CONCEPTION.pdf.
+                                              Vous pouvez les remplacer par votre fichier .ai d'origine (vectoriel).
                     Astuce : Objet > Dégrouper puis glisser chaque groupe dans son propre calque.
-  fond.jpg       -> fond 3D seul, 2160 x 2700, pour repartir de zéro avec VOTRE en-tête / bas de page
-  entete.png     -> en-tête seul, fond transparent
-  pied.png       -> bas de page seul, fond transparent
+  fond.jpg       -> fond 3D seul, 2160 x 2700, sans aucun texte
+  titres.png     -> titres seuls, fond transparent
+  charte.png     -> en-tête + pied de page seuls, fond transparent
   apercu.jpg     -> affiche finale de référence
 
-  logo/          -> logo TP N'SIKAN (PNG transparent)
+  logo/          -> logo TP N'SIKAN (PNG transparent) + PAGE_CONCEPTION.pdf (votre charte)
 
 EXPORT CONSEILLÉ (réseaux sociaux)
   Fichier > Exporter > Exporter pour les écrans : PNG ou JPG, 2x (2160 x 2700), sRVB.
