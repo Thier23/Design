@@ -12,3 +12,6 @@
 - photo_6238108.jpg : Pexels 6238108 (jeune homme qui recharge son téléphone)
 # Carte
 - map_treichville.png : tuiles © OpenStreetMap contributors (CC BY-SA 2.0, données ODbL)
+- photo_32942100.jpg : Pexels 32942100 (remplacement de batterie iPhone)
+- photo_37475677.jpg : Pexels 37475677 (charge sur batterie externe)
+# Accessoires : images officielles Apple (apple.com/store)

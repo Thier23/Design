@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HAFIZ-TECH – Batterie & Accessoires</title>
+<style>
+@font-face{font-family:BC;font-weight:900;src:url(assets/fonts/barlow-condensed-latin-900-normal.woff2)}
+@font-face{font-family:UB;font-weight:700;src:url(assets/fonts/unbounded-latin-700-normal.woff2)}
+@font-face{font-family:UB;font-weight:800;src:url(assets/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:IT;font-weight:300;src:url(assets/fonts/inter-tight-latin-300-normal.woff2)}
+@font-face{font-family:IT;font-weight:500;src:url(assets/fonts/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(assets/fonts/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:IT;font-weight:700;src:url(assets/fonts/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:IT;font-weight:800;src:url(assets/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#030A24}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:IT,sans-serif;color:#fff;background:#030A24}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.abs{position:absolute}img{display:block}
+.mask{overflow:hidden;display:block;padding:0 20px .06em;margin:0 -20px}.mask>span{display:inline-block}
+/* ---- BATTERIE (même habillage que la séquence réparation) ---- */
+#bg1{position:absolute;left:0;right:0;top:0;height:1100px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0));mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0))}
+#bg1 img{position:absolute;left:50%;top:50%;min-width:100%;min-height:100%;object-fit:cover;transform:translate(-50%,-50%);filter:saturate(.85) contrast(1.08)}
+#bg1:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,36,.92) 0%,rgba(3,10,36,.25) 34%,rgba(3,10,36,.25) 58%,rgba(3,10,36,.95) 100%),linear-gradient(0deg,rgba(30,79,208,.28),rgba(30,79,208,.28))}
+#BAT{background:radial-gradient(900px 900px at 50% 70%,#1E52D8 0%,#0b2a8a 45%,#030A24 80%)}
+#t1{left:70px;right:70px;top:230px}
+#t1 .k{font-size:26px;font-weight:800;letter-spacing:.3em;color:#50C4FF}
+#t1 .t{margin-top:10px;font-family:BC;font-weight:900;font-size:210px;line-height:.86;text-transform:uppercase}
+#ph1{left:120px;top:1060px;width:300px}
+#ph1 img{width:100%;filter:drop-shadow(0 40px 40px rgba(0,6,30,.6))}
+#mag{left:175px;top:1200px;width:190px}
+#mag img{width:100%;filter:drop-shadow(0 20px 20px rgba(0,6,30,.5))}
+#ring{left:270px;top:1290px;width:200px;height:200px;margin:-100px;border-radius:50%;border:6px solid #7DF0A8;box-shadow:0 0 30px rgba(125,240,168,.9),inset 0 0 20px rgba(125,240,168,.6)}
+#bt{left:470px;right:60px;top:1120px}
+#bt h3{font-size:62px;font-weight:800;letter-spacing:-.03em}
+#pct{font-family:UB;font-weight:800;font-size:130px;line-height:1.05;color:#7DF0A8}
+#bt p{margin-top:8px;font-size:29px;font-weight:500;color:rgba(220,236,255,.85)}
+#bar{margin-top:22px;width:480px;height:22px;border-radius:12px;background:rgba(255,255,255,.12);overflow:hidden}
+#bar i{display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,#FF6B5B,#FFC24A,#7DF0A8)}
+/* ---- ACCESSOIRES ---- */
+#ACC{background:radial-gradient(1000px 900px at 50% 55%,#2a62e6 0%,#123596 45%,#061543 80%)}
+#t2{left:70px;right:70px;top:150px}
+#t2 .k{font-size:26px;font-weight:800;letter-spacing:.3em;color:#9FE0FF}
+#t2 .t{margin-top:8px;font-family:IT;font-weight:300;font-size:86px;line-height:1.02;letter-spacing:-.03em}
+#t2 .t b{font-weight:800;color:#9FE0FF}
+#stage{position:absolute;inset:0;perspective:2400px;perspective-origin:50% 45%}
+#ph{position:absolute;left:310px;top:500px;width:460px;height:940px;transform-style:preserve-3d}
+#ph .fr{position:absolute;inset:0;border-radius:70px;background:linear-gradient(135deg,#d8dcf2,#4a4f78 30%,#272a43 60%,#a6acd8);box-shadow:0 60px 120px rgba(0,6,30,.6)}
+#ph .scr{position:absolute;left:12px;top:12px;right:12px;bottom:12px;border-radius:58px;background:#f4f7fd;overflow:hidden;color:#0A1F5C}
+#ph .isl{position:absolute;left:50%;top:16px;width:110px;height:32px;margin-left:-55px;border-radius:16px;background:#000;z-index:3}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:62px 22px 8px}
+.ah img{height:38px}
+.cart{position:relative;width:48px;height:48px;border-radius:50%;background:#e3ebff;display:grid;place-items:center}
+.cart i{position:absolute;right:-4px;top:-4px;width:24px;height:24px;border-radius:50%;background:#25D366;color:#fff;font-size:14px;font-style:normal;font-weight:800;display:grid;place-items:center;transform:scale(0)}
+.tabs{display:flex;gap:8px;padding:8px 22px 12px}
+.tabs span{padding:8px 14px;border-radius:20px;font-size:15px;font-weight:700;background:#e3ebff}
+.tabs span.on{background:#0A1F5C;color:#fff}
+#list{position:absolute;left:18px;right:18px;top:200px}
+.it{display:flex;align-items:center;gap:14px;height:120px;margin-bottom:12px;padding:10px;border-radius:20px;background:#fff;box-shadow:0 3px 12px rgba(10,40,120,.08)}
+.it .im{width:100px;height:100px;border-radius:16px;background:linear-gradient(160deg,#eef3ff,#d9e4fb);display:grid;place-items:center;flex:none}
+.it .im img{max-width:84%;max-height:84%}
+.it b{display:block;font-size:19px;font-weight:800}
+.it small{display:block;font-size:14px;font-weight:600;color:#2E9E4F;margin-top:4px}
+.it .ad{margin-left:auto;padding:10px 14px;border-radius:12px;background:#0A1F5C;color:#fff;font-size:14px;font-weight:800}
+#tap{position:absolute;width:90px;height:90px;margin:-45px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.3);opacity:0}
+.pop{position:absolute;left:0;top:0;text-align:center}
+.pop img{filter:drop-shadow(0 30px 30px rgba(0,6,30,.55));margin:0 auto}
+.pop b{display:inline-block;margin-top:12px;padding:8px 18px;border-radius:24px;background:rgba(255,255,255,.14);border:1.5px solid rgba(200,230,255,.45);font-size:24px;font-weight:700;white-space:nowrap}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#grain{position:absolute;inset:-160px;opacity:.06;mix-blend-mode:overlay;background-size:256px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>")}
+</style>
+</head>
+<body>
+<div id="st">
+ <div class="sc" id="BAT">
+  <div id="bg1"><img src="assets/people/photo_32942100.jpg"></div>
+  <div class="abs" id="t1"><div class="mask"><span class="k">ATELIER HAFIZ-TECH</span></div><div class="mask"><span class="t">Réparation</span></div></div>
+  <div class="abs" id="ring"></div>
+  <div class="abs" id="ph1"><img src="assets/produits/apple_iphone_air.png"></div>
+  <div class="abs" id="mag"><img src="assets/acc/magsafe.png"></div>
+  <div class="abs" id="bt"><div class="mask"><span><h3>Batterie &amp; charge</h3></span></div><div id="pct">10%</div><p>Remplacement de batterie<br>Connecteur de charge</p><div id="bar"><i></i></div></div>
+ </div>
+ <div class="sc" id="ACC">
+  <div class="abs" id="t2"><div class="mask"><span class="k">ACCESSOIRES</span></div><div class="mask"><span class="t">Tout pour</span></div><div class="mask"><span class="t"><b>votre téléphone.</b></span></div></div>
+  <div id="stage"><div id="ph"><div class="fr"></div><div class="scr">
+   <div class="ah"><img src="assets/logo_hafiz_tech.png"><div class="cart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A1F5C" stroke-width="2"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><i id="badge">1</i></div></div>
+   <div class="tabs"><span class="on">Accessoires</span><span>Audio</span><span>Charge</span></div>
+   <div id="list"></div></div><div class="isl"></div></div>
+   <div id="pops"></div></div>
+  <div id="tap"></div>
+ </div>
+ <div id="flash"></div><div id="grain"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k;
+const E={oX:x=>x>=1?1:1-Math.pow(2,-10*x),iX:x=>x<=0?0:Math.pow(2,10*x-10),oC:x=>1-Math.pow(1-x,3),iC:x=>x*x*x,io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,oB:x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}};
+const P=(t,a,b,e=E.oX)=>e(clamp((t-a)/(b-a)));
+const T_BAT=0,T_ACC=3.6,DUR=11.6;
+const LIST=[['airpods_max','AirPods Max'],['magsafe','Chargeur MagSafe'],['adaptateur_20w','Adaptateur secteur 20 W'],['cable_usbc','Câble USB‑C tressé'],['airtag_4','AirTag'],['coque_magsafe','Coque MagSafe'],['earpods','EarPods USB‑C']];
+$('list').innerHTML=LIST.map(([f,n],i)=>`<div class="it" id="it${i}"><div class="im"><img src="assets/acc/${f}.png"></div><div><b>${n}</b><small>● Disponible</small></div><div class="ad">${i===0?'<span id="add">Ajouter</span>':'Ajouter'}</div></div>`).join('');
+// accessoires qui sortent de l'écran (position finale autour du téléphone)
+const POPS=[['airpods_max','AirPods Max',170,560,250],['magsafe','Chargeur MagSafe',900,560,150],['adaptateur_20w','Adaptateur 20 W',150,930,120],['cable_usbc','Câble USB‑C',915,930,200],['airtag_4','AirTag',160,1290,230],['apple_pencil','Apple Pencil',960,1360,24],['chargeur_watch','Chargeur Watch',540,1600,240],['adaptateur_35w','Adaptateur 35 W',880,1580,180],['coque_magsafe','Coque MagSafe',200,1600,120]];
+$('pops').innerHTML=POPS.map(([f,n,x,y,w],i)=>`<div class="pop" id="po${i}"><img src="assets/acc/${f}.png" style="width:${w}px"><b>${n}</b></div>`).join('');
+function seek(T){
+ $('BAT').style.visibility=T<T_ACC+.05?'visible':'hidden';$('ACC').style.visibility=T>=T_ACC-.05?'visible':'hidden';$('flash').style.opacity=0;
+ $('grain').style.transform=`translate(${(Math.floor(T*30)*37)%128}px,${(Math.floor(T*30)*91)%128}px)`;
+ /* BATTERIE : vraie photo + iPhone réel + chargeur MagSafe qui se colle */
+ if(T<T_ACC+.05){const a=T_BAT,lt=T-a;
+  $('bg1').querySelector('img').style.transform=`translate(-50%,-50%) scale(${1.1+.04*lt})`;
+  $('t1').querySelectorAll('.mask>span').forEach((s,j)=>s.style.transform=`translateY(${lerp(115,0,P(T,a+.05+j*.08,a+.5+j*.08))-115*P(T,T_ACC-.3,T_ACC-.05,E.iC)}%)`);
+  const pk=P(T,a+.1,a+.6,E.oB);$('ph1').style.transform=`translateY(${lerp(500,0,clamp(pk))}px) rotate(${lerp(-12,-6,clamp(pk))}deg)`;
+  const mk=P(T,a+.6,a+1.0,E.iC);$('mag').style.transform=`translate(${lerp(-340,0,mk)}px,${lerp(260,0,mk)}px) rotate(${lerp(-40,-6,mk)}deg) scale(${lerp(1.2,1,mk)})`;$('mag').style.opacity=clamp((T-a-.55)/.1);
+  const snap=T>=a+1.0;if(T>=a+1.0&&T<a+1.12)$('flash').style.opacity=.15;
+  const rk=((T-a-1.0)%0.9+.9)%.9/.9;$('ring').style.opacity=snap?(1-rk)*.9:0;$('ring').style.transform=`scale(${lerp(.6,1.6,rk)})`;
+  const fk=P(T,a+1.05,a+3.0,E.io),pct=Math.round(lerp(10,100,fk));$('pct').textContent=pct+'%';$('pct').style.color=fk<.3?'#FF8A7A':(fk<.6?'#FFD27A':'#7DF0A8');
+  $('bar').firstChild.style.width=(lerp(10,100,fk))+'%';
+  const tk=P(T,a+.4,a+.9);$('bt').style.opacity=tk;$('bt').querySelector('.mask>span').style.transform=`translateY(${lerp(115,0,tk)}%)`;
+  $('BAT').style.opacity=1-P(T,T_ACC-.25,T_ACC,E.iC);}
+ /* ACCESSOIRES : application dans le téléphone, les accessoires réels jaillissent de l'écran */
+ if(T>=T_ACC-.05){const a=T_ACC,lt=T-a;
+  $('t2').querySelectorAll('.mask>span').forEach((s,j)=>s.style.transform=`translateY(${lerp(115,0,P(T,a+.1+j*.1,a+.6+j*.1))}%)`);
+  const k=P(T,a,a+.7,E.oB);$('ph').style.transform=`translateY(${lerp(900,0,clamp(k))}px) rotateX(${lerp(25,10,clamp(k))}deg) rotateY(${-12+5*Math.sin(lt*.8)}deg) rotateZ(${-4+2*Math.sin(lt*.6)}deg)`;
+  $('list').style.transform=`translateY(${-260*P(T,a+3.6,a+5.2,E.io)}px)`;
+  POPS.forEach(([f,n,x,y,w],i)=>{const s=a+.8+i*.32,pk=P(T,s,s+.55,E.oB),e=$('po'+i);
+   const sx=540,sy=950,cx=lerp(sx,x,clamp(pk)),cy=lerp(sy,y,clamp(pk))-Math.sin(clamp(pk)*Math.PI)*120;
+   e.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%) scale(${lerp(.2,1,clamp(pk))}) rotate(${lerp(i%2?20:-20,0,clamp(pk))+3*Math.sin(lt*1.6+i)}deg)`;e.style.opacity=T>=s?1:0;
+   e.querySelector('b').style.opacity=P(T,s+.35,s+.6);});
+  const tp=a+3.0;const ok=T>=tp+.12;$('add').textContent=ok?'✓ Ajouté':'Ajouter';$('add').parentNode.style.background=ok?'#25D366':'#0A1F5C';
+  $('badge').style.transform=`scale(${T>=tp+.3?E.oB(clamp((T-tp-.3)/.35)):0})`;
+  const it0=$('it0').getBoundingClientRect();const rk=clamp((T-tp)/.45);$('tap').style.left=(it0.right-60)+'px';$('tap').style.top=(it0.top+it0.height/2)+'px';$('tap').style.opacity=T>=tp&&T<tp+.45?1-rk:0;$('tap').style.transform=`scale(${lerp(.4,1.6,rk)})`;
+  if(T>=tp+.12&&T<tp+.22)$('flash').style.opacity=.1;
+  $('ACC').style.opacity=1-P(T,DUR-.3,DUR,E.iC);}
+}
+window.seek=seek;window.DUR=DUR;seek(0);
+</script>
+</body>
+</html>

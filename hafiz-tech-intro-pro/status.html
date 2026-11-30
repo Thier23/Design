@@ -454,9 +454,9 @@ function seek(T){
  // 4–8 temps : logo (animation accélérée)
  if(b>=4&&b<8.05){sceneL((b-4)*BT*2.05);const z=P(b,7.4,8,E.iC);$('L').style.opacity=1-z;}
  // 8–38 temps : TOUT APPLE / catalogue / TOUT SAMSUNG / catalogue
- if(b>=8&&b<38.05)catalogue(T,b);
+ if(b>=8&&b<40.05)catalogue(T,b);
  // 38–42 temps : le mur de produits
- if(b>=38&&b<42.05)wall(T,b);
+ if(b>=40&&b<44.05)wall(T,b);
  // 42–50 temps : services en cartes néon (accéléré)
  if(b>=42&&b<50.05){const tl=(b-42)*BT;sceneNeon(T_NEO+tl*1.38);}
  // 50 temps → fin : contacts
@@ -478,29 +478,29 @@ function catalogue(T,b){$('CAT').style.visibility='visible';HOOKP.forEach((f,k)=
  // titres « TOUT APPLE. » (8–10) et « TOUT SAMSUNG. » (26–28)
  const sl=$('slam');let showSlam=false;
  if(b<10){showSlam=true;sl.innerHTML='<span>TOUT</span><span class="c">APPLE.</span>';}
- else if(b>=26&&b<28){showSlam=true;sl.innerHTML='<span>TOUT</span><span class="c">SAMSUNG.</span>';}
- const sb=b<10?b-8:b-26;sl.style.opacity=showSlam?1:0;sl.style.transform=`scale(${showSlam?lerp(1.6,1,E.oX(clamp(sb*BT/.25)))*(1+.03*sb):1})`;sl.style.filter=`blur(${showSlam?(1-E.oX(clamp(sb*BT/.25)))*14:0}px)`;
+ else if(b>=28&&b<30){showSlam=true;sl.innerHTML='<span>TOUT</span><span class="c">SAMSUNG.</span>';}
+ const sb=b<10?b-8:b-28;sl.style.opacity=showSlam?1:0;sl.style.transform=`scale(${showSlam?lerp(1.6,1,E.oX(clamp(sb*BT/.25)))*(1+.03*sb):1})`;sl.style.filter=`blur(${showSlam?(1-E.oX(clamp(sb*BT/.25)))*14:0}px)`;
  // produit courant : 2 temps chacun
  let idx=-1,pb=0;
- if(b>=10&&b<26){idx=Math.floor((b-10)/2);pb=(b-10)-idx*2;}
- if(b>=28&&b<38){idx=8+Math.floor((b-28)/2);pb=(b-28)-(idx-8)*2;}
+ if(b>=10&&b<28){idx=Math.floor((b-10)/2);pb=(b-10)-idx*2;}
+ if(b>=30&&b<40){idx=9+Math.floor((b-30)/2);pb=(b-30)-(idx-9)*2;}
  CATP.forEach((p,i)=>{const e=$('cp'+i);if(i!==idx){e.style.opacity=0;return;}
   const t=pb*BT,k=E.oX(clamp(t/.3)),out=E.iC(clamp((t-(2*BT-.16))/.16)),dir=i%2?-1:1;
   e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translateX(${dir*lerp(420,0,k)-dir*600*out}px) scale(${lerp(.85,1,k)*(1+.05*t)}) rotate(${dir*lerp(8,0,k)}deg)`;e.style.filter=`blur(${(1-k)*14+out*18}px) drop-shadow(0 50px 60px rgba(0,0,0,.6))`;});
  const on=idx>=0;['cBrand','cCount','cTag','cName','cWord'].forEach(id=>$(id).style.opacity=on?1:0);
  if(on){const p=CATP[idx];const t=pb*BT;
-  $('cBrand').textContent=p[0];$('cCount').textContent=String(idx<8?idx+1:idx-7).padStart(2,'0')+(idx<8?' / 08':' / 05');
+  $('cBrand').textContent=p[0];$('cCount').textContent=String(idx<9?idx+1:idx-8).padStart(2,'0')+(idx<9?' / 09':' / 05');
   $('cTag').textContent='NOUVEAUTÉ · '+p[1];$('cName').textContent=p[3];$('cWord').textContent=p[1];
   const tk=E.oX(clamp((t-.06)/.3));$('cName').style.transform=`translateY(${lerp(50,0,tk)}px)`;$('cName').style.opacity=tk;$('cTag').style.opacity=tk*.9;
   $('cWord').style.transform=`translateX(${-(t*120)}px) scale(${lerp(1.15,1,E.oX(clamp(t/.4)))})`;
   $('cGlow').style.background=`radial-gradient(closest-side,${p[5]},rgba(0,0,0,0))`;}
  else $('cGlow').style.background='radial-gradient(closest-side,#1E4FD0,rgba(0,0,0,0))';
- const beats=[8,10,12,14,16,18,20,22,24,26,28,30,32,34,36];flashOn(b,beats,.08);
- $('CAT').style.opacity=1-P(b,37.7,38,E.lin);}
-function wall(T,b){$('WALL').style.visibility='visible';const t=(b-38)*BT;
- for(let i=0;i<14;i++){const e=$('wt'+i),s=i*.045,k=E.oB(clamp((t-s)/.35));e.style.opacity=clamp((t-s)/.1);e.style.transform=`translateY(${lerp(140,0,clamp(k))}px) scale(${lerp(.6,1,k)})`;}
+ const beats=[8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38];flashOn(b,beats,.08);
+ $('CAT').style.opacity=1-P(b,39.7,40,E.lin);}
+function wall(T,b){$('WALL').style.visibility='visible';const t=(b-40)*BT;
+ for(let i=0;i<15;i++){const e=$('wt'+i),s=i*.045,k=E.oB(clamp((t-s)/.35));e.style.opacity=clamp((t-s)/.1);e.style.transform=`translateY(${lerp(140,0,clamp(k))}px) scale(${lerp(.6,1,k)})`;}
  const tk=E.oX(clamp(t/.4));$('wallT').style.opacity=tk;$('wallT').style.transform=`scale(${lerp(1.3,1,tk)})`;
- $('WALL').style.transform=`scale(${1+.03*t})`;flashOn(b,[38],.14);$('WALL').style.opacity=1-P(b,41.7,42,E.lin);}
+ $('WALL').style.transform=`scale(${1+.03*t})`;flashOn(b,[40],.14);$('WALL').style.opacity=1-P(b,43.7,44,E.lin);}
 
 /* --- logo --- */
 const LW=732,pc=p=>'polygon('+p.map(([x,y])=>`${x/LW*100}% ${y/196*100}%`).join(',')+')';
@@ -577,6 +577,7 @@ const CATP=[
  ['APPLE','WATCH','apple_watch_s12','Apple Watch',800,'#e0304f'],
  ['APPLE','AIRPODS','airpods5_out','AirPods',470,'#2a9bd6'],
  ['APPLE','AIRPODS','apple_airpods_pro3','AirPods Pro',520,'#2f6cc9'],
+ ['APPLE','AIRPODS','../acc/airpods_max','AirPods Max',560,'#3d7dff'],
  ['SAMSUNG','GALAXY','samsung_s26_series','Samsung Galaxy',780,'#7b5cff'],
  ['SAMSUNG','FOLD','samsung_z_fold8_ultra','Galaxy Z Fold',400,'#6a3cff'],
  ['SAMSUNG','FLIP','samsung_z_flip8','Galaxy Z Flip',560,'#e0458f'],
@@ -584,7 +585,7 @@ const CATP=[
  ['SAMSUNG','BUDS','samsung_buds4','Galaxy Buds',480,'#4a58d6']];
 const HOOKP=['apple_iphone18pro','samsung_z_fold8_ultra','apple_watch_ultra4','apple_airpods_pro3'];
 $('cProd').innerHTML=CATP.map((p,i)=>`<img id="cp${i}" src="assets/produits/${p[2]}.png" style="width:${p[4]}px">`).join('')+HOOKP.map((f,i)=>`<img id="hp${i}" src="assets/produits/${f}.png" style="width:${[700,380,500,520][i]}px">`).join('');
-$('wall').innerHTML=CATP.map((p,i)=>`<div class="wt" id="wt${i}" style="left:${(i%4)*254}px;top:${Math.floor(i/4)*306}px"><img src="assets/produits/${p[2]}.png"><b>${p[3]}</b></div>`).join('')+`<div class="wt" id="wt13" style="left:${254}px;top:${3*306}px;width:490px;background:#fff"><img src="assets/logo_hafiz_tech.png" style="max-width:86%;filter:none"></div>`;
+$('wall').innerHTML=CATP.map((p,i)=>`<div class="wt" id="wt${i}" style="left:${(i%4)*254}px;top:${Math.floor(i/4)*306}px"><img src="assets/produits/${p[2]}.png"><b>${p[3]}</b></div>`).join('')+`<div class="wt" id="wt14" style="left:${508}px;top:${3*306}px;width:490px;background:#fff"><img src="assets/logo_hafiz_tech.png" style="max-width:86%;filter:none"></div>`;
 
 window.seek=seek;window.DUR=DUR;seek(0);
 </script>
