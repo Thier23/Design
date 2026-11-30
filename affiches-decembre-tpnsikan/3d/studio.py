@@ -194,3 +194,35 @@ def keyring(loc, rot_deg=18.0, scale=1.5):
     for o in (ring, k1, k2, tag): o.parent = root
     root.location = loc; root.rotation_euler = (0, 0, math.radians(rot_deg)); root.scale = (scale,)*3
     return root
+
+# ------------------------------------------------------------------ extérieurs (terrain, végétation)
+def tex_mat(name, base, scale, nor=1.0, hue=None):
+    """Matière Poly Haven tex/<base>_diff|rough|nor.jpg, projetée en coordonnées objet."""
+    m, b, nt = principled(name, "#808080", 0.8)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale, scale, scale); nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    d, r, n = img(nt, f"{TEX}/{base}_diff.jpg"), img(nt, f"{TEX}/{base}_rough.jpg", True), img(nt, f"{TEX}/{base}_nor.jpg", True)
+    for t in (d, r, n): nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+    col = d.outputs["Color"]
+    if hue:
+        hs = nt.nodes.new("ShaderNodeHueSaturation")
+        hs.inputs["Hue"].default_value, hs.inputs["Saturation"].default_value, hs.inputs["Value"].default_value = hue
+        nt.links.new(col, hs.inputs["Color"]); col = hs.outputs["Color"]
+    nt.links.new(col, b.inputs["Base Color"]); nt.links.new(r.outputs["Color"], b.inputs["Roughness"])
+    nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = nor
+    nt.links.new(n.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+def load_gltf(name):
+    """Importe models/<name>/<name>_1k.gltf, masqué : sert de source pour instance()."""
+    d = os.path.join(HERE, "models", name); before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(d, f"{name}_1k.gltf"))
+    objs = [o for o in bpy.data.objects if o not in before]
+    for o in objs: o.hide_render = True; o.hide_viewport = True; o.location = (1000, 1000, -1000)
+    return objs
+
+def instance(objs, loc, rot, s):
+    for o in objs:
+        if o.type != "MESH" or (o.parent and o.parent.type == "MESH"): continue
+        c = o.copy(); c.hide_render = False; c.hide_viewport = False; coll().objects.link(c)
+        c.location = Vector(loc); c.rotation_euler = (o.rotation_euler.x, 0, rot); c.scale = tuple(v*s for v in o.scale)

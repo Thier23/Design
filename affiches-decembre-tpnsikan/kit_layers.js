@@ -1,7 +1,7 @@
 // Exporte chaque calque (entete, pied) en PNG transparent 2160x2700 dans kit/<affiche>/
 const { chromium } = require('playwright');
 const fs = require('fs');
-const NAMES = ['05_puzzle_3d', '06_cle_3d', '07_brique_3d', '08_plan_3d'];
+const NAMES = process.argv.slice(2).length ? process.argv.slice(2) : ['05_puzzle_3d', '06_cle_3d', '07_brique_3d', '08_plan_3d', '10_terrain_3d', '11_vision_3d'];
 (async () => {
   const b = await chromium.launch();
   for (const n of NAMES) {

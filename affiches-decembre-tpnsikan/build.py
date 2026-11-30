@@ -280,6 +280,12 @@ SERIES3D = {
     "08_plan_3d": dict(render="render_plan_2160x2700.png", shade=(560, .6, "25,14,8"), dark=False, title_px=104,
         title=[[("Le plan est prêt", None), (".", "acc")], [("À vous de conclure.", "dim")]],
         sub_top=360, sub=[[("Décembre : signature et remise des clés.", None)]]),
+    "10_terrain_3d": dict(render="render_terrain_2160x2700.png", shade=(620, .6, "10,20,8"), dark=False, title_px=136,
+        title=[[("Offrez-vous", None)], [("votre terrain", None), (".", "acc")]],
+        sub_top=408, sub=[[("Le plus beau cadeau de décembre. Profitez", None)], [("de nos ", None), ("dernières offres de l’année", "b"), (".", None)]]),
+    "11_vision_3d": dict(render="render_vision_2160x2700.png", shade=(640, .6, "15,25,40"), dark=False, title_px=136,
+        title=[[("Votre villa", None)], [("commence ici", None), (".", "acc")]],
+        sub_top=408, sub=[[("Décembre, le bon moment pour ", None), ("lancer", "b")], [("votre construction", "b"), (".", None)]]),
 }
 EYEBROW = "BON MOIS DE DÉCEMBRE"
 def colors3d(d):
@@ -320,8 +326,34 @@ def puzzle3d(): return poster3d("05_puzzle_3d")
 def calendrier3d(): return poster3d("06_cle_3d")
 def brique3d(): return poster3d("07_brique_3d")
 def plan3d(): return poster3d("08_plan_3d")
+def terrain3d(): return poster3d("10_terrain_3d")
+def vision3d(): return poster3d("11_vision_3d")
+
+
+# =====================================================================
+# 09 — DÉCEMBRE EST LÀ (style chantier, photo réelle du gros œuvre)
+# =====================================================================
+def chantier():
+    lines = f'''<svg class="abs" style="left:0;top:0" width="{W}" height="{H}" fill="none" stroke-linecap="square">
+<polyline points="-20,1040 470,962 1100,1010" stroke="{VE}" stroke-width="5"/>
+<polyline points="160,-20 160,640 1100,560" stroke="#fff" stroke-width="3" opacity=".9"/>
+<polyline points="760,-20 980,380 980,1000" stroke="{VE}" stroke-width="4"/>
+<polyline points="-20,690 610,760" stroke="#fff" stroke-width="2.5" opacity=".85"/>
+<rect x="944" y="1170" width="36" height="36" fill="{VE}" stroke="none"/>
+<line x1="96" y1="1188" x2="944" y2="1188" stroke="{VE}" stroke-width="4"/></svg>'''
+    body = f'''<div class="abs" style="inset:0;background:url(assets/chantier.webp) 46% 50%/auto 1350px"></div>
+<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,8,10,.55) 0%,rgba(20,8,10,.05) 38%,rgba(20,8,10,0) 55%,rgba(60,4,14,.55) 72%,rgba(94,6,20,.96) 86%)"></div>
+{lines}
+<div class="abs" style="left:72px;top:64px;background:#fff;padding:14px 18px;border-radius:4px"><img src="assets/logo.png" style="height:70px;display:block"></div>
+<div class="abs" style="left:66px;top:300px;transform:skewY(-4deg);transform-origin:left">
+  <div style="font:800 168px/0.86 Pop;letter-spacing:-6px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.45)">DÉCEMBRE</div>
+  <div style="font:800 168px/0.86 Pop;letter-spacing:-6px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.45)">EST <span style="color:#7FD45E">LÀ.</span></div></div>
+<div class="abs" style="left:96px;top:1046px;width:820px;font:500 27px/1.45 Pop;color:#fff;letter-spacing:.3px">
+  Et sur nos chantiers, on pose les dernières pierres : <b style="font-weight:700">finitions, signature, remise des clés.</b> Bon mois de décembre&nbsp;!</div>
+<div class="abs" style="left:96px;right:96px;top:1236px;display:flex;justify-content:space-between;align-items:center">{contacts("#fff", "#9BE07F", 22, 36)}</div>'''
+    return page(body)
 
 if __name__ == "__main__":
-    for name, fn in [("01_puzzle", puzzle), ("02_brique", brique), ("03_calendrier", calendrier), ("04_plan", plan), ("05_puzzle_3d", puzzle3d), ("06_cle_3d", calendrier3d), ("07_brique_3d", brique3d), ("08_plan_3d", plan3d)]:
+    for name, fn in [("01_puzzle", puzzle), ("02_brique", brique), ("03_calendrier", calendrier), ("04_plan", plan), ("05_puzzle_3d", puzzle3d), ("06_cle_3d", calendrier3d), ("07_brique_3d", brique3d), ("08_plan_3d", plan3d), ("09_chantier", chantier), ("10_terrain_3d", terrain3d), ("11_vision_3d", vision3d)]:
         open(f"{name}.html", "w", encoding="utf-8").write(fn())
     print("ok")
