@@ -6,12 +6,12 @@ const NAMES = process.argv.slice(2).length ? process.argv.slice(2) : ['05_puzzle
   const b = await chromium.launch();
   for (const n of NAMES) {
     fs.mkdirSync(`${__dirname}/kit/${n}`, { recursive: true });
-    for (const layer of ['entete', 'pied']) {
+    for (const [layer, out] of [['entete', 'titres'], ['pied', 'charte']]) {
       const p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
       await p.goto(`file://${__dirname}/${n}.html`, { waitUntil: 'networkidle' });
       await p.evaluate(() => document.fonts.ready);
       await p.addStyleTag({ content: `html,body{background:transparent!important} #fond,#entete,#pied{visibility:hidden} #${layer},#${layer} *{visibility:visible}` });
-      await (await p.$('#poster')).screenshot({ path: `${__dirname}/kit/${n}/${layer}.png`, omitBackground: true });
+      await (await p.$('#poster')).screenshot({ path: `${__dirname}/kit/${n}/${out}.png`, omitBackground: true });
       await p.close();
     }
   }

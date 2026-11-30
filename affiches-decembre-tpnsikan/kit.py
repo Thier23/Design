@@ -1,6 +1,6 @@
 """Kit modifiable de la série 3D : pour chaque affiche, dans kit/<affiche>/
-  fond.jpg (rendu 3D sans texte) · entete.png / pied.png (calques transparents, via kit_layers.js)
-  <affiche>.svg (Illustrator : groupes Fond 3D / En-tête / Bas de page, textes éditables) · apercu.jpg
+  fond.jpg (rendu 3D sans texte) · titres.png / charte.png (calques transparents, via kit_layers.js)
+  <affiche>.svg (Illustrator : groupes Fond_3D / Titres / Charte_entete_pied, titres éditables) · apercu.jpg
 Usage : node kit_layers.js && python kit.py   (Python avec Pillow)
 """
 import base64, io, os, shutil
@@ -43,11 +43,11 @@ def svg_for(name, d):
     # --- calque FOND
     out.append(f'<g id="Fond_3D"><image width="{W}" height="{H}" xlink:href="{b64(os.path.join(HERE, "3d", d["render"]), "JPEG")}"/></g>')
     # --- calque EN-TÊTE
-    out.append('<g id="En-tete">')
+    out.append('<g id="Titres">')
     if d["shade"]: out.append(f'<rect id="voile" width="{W}" height="{d["shade"][0]}" fill="url(#voile)"/>')
-    a, de = metrics(POPB, 22); line = a + de; base = 86 + a
-    out.append(f'<rect x="80" y="{86 + line/2 - 2:.1f}" width="40" height="4" fill="{k["bar"]}"/>')
-    out.append(f'<text x="134" y="{base:.1f}" font-family="Poppins" font-weight="700" font-size="22" letter-spacing="5" fill="{k["c"]}"{shadow}>{b.EYEBROW}</text>')
+    a, de = metrics(POPB, 22); line = a + de; base = 52 + a
+    out.append(f'<rect x="226" y="{52 + line/2 - 2:.1f}" width="40" height="4" fill="{k["bar"]}"/>')
+    out.append(f'<text x="280" y="{base:.1f}" font-family="Poppins" font-weight="700" font-size="22" letter-spacing="5" fill="{k["c"]}"{shadow}>{b.EYEBROW}</text>')
     px = d["title_px"]; a, de = metrics(BAR, px); lh = 0.9*px
     for i, segs in enumerate(d["title"]):
         y = 144 + i*lh + (lh - (a + de))/2 + a
@@ -64,19 +64,10 @@ def svg_for(name, d):
         spans = "".join(f'<tspan font-weight="700">{esc(t)}</tspan>' if st == "b" else f'<tspan>{esc(t)}</tspan>' for t, st in segs)
         out.append(f'<text x="80" y="{y:.1f}" font-family="Poppins" font-weight="500" font-size="27" fill="{k["c"]}"{shadow} xml:space="preserve">{spans}</text>')
     out.append('</g>')
-    # --- calque BAS DE PAGE
-    lw = 76*1262/644
-    out.append(f'<g id="Bas_de_page"><rect y="{H-118}" width="{W}" height="118" fill="#FFFFFF"/>')
-    out.append(f'<image x="64" y="{H-118+21}" width="{lw:.1f}" height="76" xlink:href="{b64(os.path.join(HERE, "assets", "logo.png"))}"/>')
-    a, de = metrics(POPM, 23); lh = a + de
-    rows = [(b.CONFIG["telephone"], "tel"), (b.CONFIG["email"], "mail")]
-    top = H - 118 + (118 - (2*lh + 6))/2
-    for i, (t, ic) in enumerate(rows):
-        y0 = top + i*(lh + 6); tw = width(POPM, 23, t, 0.3); x = W - 64 - tw
-        out.append(f'<text x="{x:.1f}" y="{y0 + a:.1f}" font-family="Poppins" font-weight="500" font-size="23" letter-spacing="0.3" fill="{b.INK}">{esc(t)}</text>')
-        gx, gy = x - 10 - 22, y0 + (lh - 22)/2
-        inner = f'<path d="{PHONE}"/>' if ic == "tel" else MAIL
-        out.append(f'<g transform="translate({gx:.1f} {gy:.1f}) scale({22/24:.4f})" fill="none" stroke="{b.BX}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{inner}</g>')
+    # --- calque CHARTE (en-tête + pied de page de PAGE_CONCEPTION.pdf)
+    he = 1080*271/2481; hp = 1080*256/2481
+    out.append(f'<g id="Charte_entete_pied"><image width="{W}" height="{he:.2f}" xlink:href="{b64(os.path.join(HERE, "assets", "charte_entete.png"))}"/>')
+    out.append(f'<image y="{H-hp:.2f}" width="{W}" height="{hp:.2f}" xlink:href="{b64(os.path.join(HERE, "assets", "charte_pied.png"))}"/>')
     out.append('</g></svg>')
     return "\n".join(out)
 

@@ -300,10 +300,12 @@ def seg_html(segs, acc):
         else: out += t
     return out
 
-def band3d():
-    return (f'<div id="pied" class="abs" style="left:0;right:0;bottom:0;height:118px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 64px">'
-            f'<img src="assets/logo.png" style="height:76px">'
-            + contacts(INK, BX, 23, 34).replace('gap:34px', 'gap:34px;flex-direction:column;align-items:flex-end;gap:6px') + '</div>')
+def charte():
+    """En-tête (onglet logo) + pied de page (mention légale, contacts, réseaux) issus de assets/PAGE_CONCEPTION.pdf."""
+    return ('<div id="pied" class="abs" style="inset:0;pointer-events:none">'
+            '<img src="assets/charte_entete.png" class="abs" style="left:0;top:0;width:1080px">'
+            '<img src="assets/charte_pied.png" class="abs" style="left:0;bottom:0;width:1080px"></div>')
+band3d = charte
 
 def poster3d(name):
     d = SERIES3D[name]; k = colors3d(d)
@@ -316,7 +318,7 @@ def poster3d(name):
     sub = "<br>".join(seg_html(l, k["acc"]) for l in d["sub"])
     body = f'''<div id="fond" class="abs" style="inset:0;background:url(3d/{d["render"]}) center/cover"></div>
 <div id="entete" class="abs" style="inset:0">{shade}
-<div class="abs" style="left:80px;top:86px;display:flex;align-items:center;gap:14px;font:700 22px Pop;letter-spacing:5px;color:{k["c"]};{sh}"><span style="width:40px;height:4px;background:{k["bar"]}"></span>{EYEBROW}</div>
+<div class="abs" style="left:226px;top:52px;display:flex;align-items:center;gap:14px;font:700 22px Pop;letter-spacing:5px;color:{k["c"]};{sh}"><span style="width:40px;height:4px;background:{k["bar"]}"></span>{EYEBROW}</div>
 <div class="abs disp" style="left:74px;top:144px;font-size:{d["title_px"]}px;color:{k["c"]};{sh}">{title}</div>
 <div class="abs" style="left:80px;top:{d["sub_top"]}px;white-space:nowrap;font:500 27px/1.4 Pop;color:{k["c"]};{sh}">{sub}</div></div>
 {band3d()}'''
@@ -344,13 +346,12 @@ def chantier():
     body = f'''<div class="abs" style="inset:0;background:url(assets/chantier.webp) 46% 50%/auto 1350px"></div>
 <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,8,10,.55) 0%,rgba(20,8,10,.05) 38%,rgba(20,8,10,0) 55%,rgba(60,4,14,.55) 72%,rgba(94,6,20,.96) 86%)"></div>
 {lines}
-<div class="abs" style="left:72px;top:64px;background:#fff;padding:14px 18px;border-radius:4px"><img src="assets/logo.png" style="height:70px;display:block"></div>
 <div class="abs" style="left:66px;top:300px;transform:skewY(-4deg);transform-origin:left">
   <div style="font:800 168px/0.86 Pop;letter-spacing:-6px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.45)">DÉCEMBRE</div>
   <div style="font:800 168px/0.86 Pop;letter-spacing:-6px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.45)">EST <span style="color:#7FD45E">LÀ.</span></div></div>
 <div class="abs" style="left:96px;top:1046px;width:820px;font:500 27px/1.45 Pop;color:#fff;letter-spacing:.3px">
   Et sur nos chantiers, on pose les dernières pierres : <b style="font-weight:700">finitions, signature, remise des clés.</b> Bon mois de décembre&nbsp;!</div>
-<div class="abs" style="left:96px;right:96px;top:1236px;display:flex;justify-content:space-between;align-items:center">{contacts("#fff", "#9BE07F", 22, 36)}</div>'''
+{charte()}'''
     return page(body)
 
 if __name__ == "__main__":
