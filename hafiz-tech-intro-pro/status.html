@@ -490,7 +490,7 @@ function catalogue(T,b){$('CAT').style.visibility='visible';HOOKP.forEach((f,k)=
  const on=idx>=0;['cBrand','cCount','cTag','cName','cWord'].forEach(id=>$(id).style.opacity=on?1:0);
  if(on){const p=CATP[idx];const t=pb*BT;
   $('cBrand').textContent=p[0];$('cCount').textContent=String(idx<8?idx+1:idx-7).padStart(2,'0')+(idx<8?' / 08':' / 05');
-  $('cTag').textContent='NOUVEAUTÉ 2026 · '+p[1];$('cName').textContent=p[3];$('cWord').textContent=p[1];
+  $('cTag').textContent='NOUVEAUTÉ · '+p[1];$('cName').textContent=p[3];$('cWord').textContent=p[1];
   const tk=E.oX(clamp((t-.06)/.3));$('cName').style.transform=`translateY(${lerp(50,0,tk)}px)`;$('cName').style.opacity=tk;$('cTag').style.opacity=tk*.9;
   $('cWord').style.transform=`translateX(${-(t*120)}px) scale(${lerp(1.15,1,E.oX(clamp(t/.4)))})`;
   $('cGlow').style.background=`radial-gradient(closest-side,${p[5]},rgba(0,0,0,0))`;}
@@ -569,19 +569,19 @@ $('eNum').innerHTML='07 07 97 62 94<small>01 01 01 28 95</small>';$('eWaI').inne
 
 const BT=0.487619;
 const CATP=[
- ['APPLE','IPHONE','apple_iphone18pro','iPhone 18 Pro',760,'#2f6bff'],
+ ['APPLE','IPHONE','apple_iphone18pro','iPhone Pro',760,'#2f6bff'],
  ['APPLE','IPHONE','apple_iphone_air','iPhone Air',430,'#3d7dff'],
  ['APPLE','IPHONE','apple_iphone_duo','iPhone Duo',900,'#4c5cff'],
  ['APPLE','MAC','apple_macbook_pro','MacBook Pro',920,'#3a4a8a'],
- ['APPLE','WATCH','apple_watch_ultra4','Apple Watch Ultra 4',520,'#ff7a2f'],
- ['APPLE','WATCH','apple_watch_s12','Apple Watch Series 12',800,'#e0304f'],
- ['APPLE','AIRPODS','airpods5_out','AirPods 5',470,'#2a9bd6'],
- ['APPLE','AIRPODS','apple_airpods_pro3','AirPods Pro 3',520,'#2f6cc9'],
- ['SAMSUNG','GALAXY','samsung_s26_series','Galaxy S26 Series',780,'#7b5cff'],
- ['SAMSUNG','FOLD','samsung_z_fold8_ultra','Galaxy Z Fold8 Ultra',400,'#6a3cff'],
- ['SAMSUNG','FLIP','samsung_z_flip8','Galaxy Z Flip8',560,'#e0458f'],
- ['SAMSUNG','WATCH','samsung_watch_ultra2','Galaxy Watch Ultra2',780,'#e08a2a'],
- ['SAMSUNG','BUDS','samsung_buds4','Galaxy Buds4',480,'#4a58d6']];
+ ['APPLE','WATCH','apple_watch_ultra4','Apple Watch Ultra',520,'#ff7a2f'],
+ ['APPLE','WATCH','apple_watch_s12','Apple Watch',800,'#e0304f'],
+ ['APPLE','AIRPODS','airpods5_out','AirPods',470,'#2a9bd6'],
+ ['APPLE','AIRPODS','apple_airpods_pro3','AirPods Pro',520,'#2f6cc9'],
+ ['SAMSUNG','GALAXY','samsung_s26_series','Samsung Galaxy',780,'#7b5cff'],
+ ['SAMSUNG','FOLD','samsung_z_fold8_ultra','Galaxy Z Fold',400,'#6a3cff'],
+ ['SAMSUNG','FLIP','samsung_z_flip8','Galaxy Z Flip',560,'#e0458f'],
+ ['SAMSUNG','WATCH','samsung_watch_ultra2','Galaxy Watch',780,'#e08a2a'],
+ ['SAMSUNG','BUDS','samsung_buds4','Galaxy Buds',480,'#4a58d6']];
 const HOOKP=['apple_iphone18pro','samsung_z_fold8_ultra','apple_watch_ultra4','apple_airpods_pro3'];
 $('cProd').innerHTML=CATP.map((p,i)=>`<img id="cp${i}" src="assets/produits/${p[2]}.png" style="width:${p[4]}px">`).join('')+HOOKP.map((f,i)=>`<img id="hp${i}" src="assets/produits/${f}.png" style="width:${[700,380,500,520][i]}px">`).join('');
 $('wall').innerHTML=CATP.map((p,i)=>`<div class="wt" id="wt${i}" style="left:${(i%4)*254}px;top:${Math.floor(i/4)*306}px"><img src="assets/produits/${p[2]}.png"><b>${p[3]}</b></div>`).join('')+`<div class="wt" id="wt13" style="left:${254}px;top:${3*306}px;width:490px;background:#fff"><img src="assets/logo_hafiz_tech.png" style="max-width:86%;filter:none"></div>`;
