@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>La dernière pièce — motion</title>
+<style>
+@font-face{font-family:Pop;font-weight:400;src:url(assets/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Pop;font-weight:600;src:url(assets/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:700;src:url(assets/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Bebas;font-weight:400;src:url(assets/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(assets/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1115px;height:1280px;overflow:hidden;background:#000}
+#stage{position:relative;width:1115px;height:1280px;overflow:hidden;background:#1a1612}
+.abs{position:absolute;left:0;top:0}
+#scene{width:1115px;height:1280px;transform-origin:50% 48%}
+#wood{left:-92px;top:-100px;width:1300px;height:1480px;background:url(assets/wood.jpg)}
+#board{width:800px;height:480px;transform-origin:0 0}
+.pc{position:absolute;overflow:visible;will-change:transform}
+.pc text{font-family:Mont;font-weight:900;font-size:27px;letter-spacing:.07em;text-anchor:middle;dominant-baseline:central}
+#blinds{left:-440px;top:-360px;width:2000px;height:2000px;background:url(assets/blinds.png)}
+#warm{width:1115px;height:1280px;background:radial-gradient(60% 45% at 62% 40%,rgba(255,226,180,.16),rgba(255,226,180,0) 70%),radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(10,6,3,.45) 100%)}
+#logo{left:35px;top:0;width:175px;height:113px;transform-origin:50% 0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+#gline{left:233px;top:67px;width:76px;height:6px;background:#47952f;transform-origin:0 50%}
+#head{left:336px;top:44px;height:54px;font:600 40px/54px Pop;color:#fff;white-space:nowrap}
+#head span{display:inline-block}
+#title{left:222px;top:198px;height:118px;overflow:hidden;font:400 99px/118px Bebas;color:#fff;white-space:nowrap;padding-right:30px;-webkit-text-stroke:1.8px #fff;text-shadow:0 3px 14px rgba(0,0,0,.22)}
+#title span{display:inline-block}
+#dot{position:absolute;width:15px;height:15px;background:#47952f;border-radius:1px}
+.sub{left:222px;font:400 31px/47px Pop;color:#fff;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sub b{font-weight:700}
+.sub span{display:inline-block;white-space:pre}
+#band{left:0;top:1163px;width:1115px;height:44px;background:#84152b;transform-origin:50% 100%}
+#bandimg{left:0;top:1163px;width:1115px;height:44px;background:url(assets/footer_band.png)}
+#white{left:0;top:1206px;width:1115px;height:74px;background:#fff}
+#contact{left:0;top:1206px;width:820px;height:60px;background:url(assets/footer_contact.png)}
+.ico{position:absolute;top:1207px;width:64px;height:64px;transform-origin:50% 45%}
+#burst{width:520px;height:520px;border-radius:50%;opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,240,215,.75),rgba(255,214,170,.28) 45%,rgba(255,200,150,0) 100%)}
+#fade{width:1115px;height:1280px;background:#0d0a08;pointer-events:none}
+</style></head>
+<body><div id="stage">
+  <div id="scene" class="abs">
+    <div id="wood" class="abs"></div>
+    <div id="board" class="abs"></div>
+    <div id="blinds" class="abs"></div>
+    <div id="warm" class="abs"></div>
+    <div id="burst" class="abs"></div>
+  </div>
+  <img id="logo" class="abs" src="assets/logo_card.png" alt="">
+  <div id="gline" class="abs"></div>
+  <div id="head" class="abs"></div>
+  <div id="title" class="abs"></div>
+  <div id="sub1" class="abs sub" style="top:307px"></div>
+  <div id="sub2" class="abs sub" style="top:354px"></div>
+  <div id="band" class="abs"></div>
+  <div id="bandimg" class="abs"></div>
+  <div id="white" class="abs"></div>
+  <div id="contact" class="abs"></div>
+  <img class="ico" style="left:835px" src="assets/icon_0.png" alt="">
+  <img class="ico" style="left:893px" src="assets/icon_1.png" alt="">
+  <img class="ico" style="left:950px" src="assets/icon_2.png" alt="">
+  <img class="ico" style="left:1008px" src="assets/icon_3.png" alt="">
+  <div id="fade" class="abs"></div>
+</div>
+<script>
+/* =====================================================================
+   LA DERNIÈRE PIÈCE — TP N'SIKAN Projet Espoir — décembre
+   Animation déterministe : window.seek(t) dessine l'image à l'instant t (s).
+   ===================================================================== */
+const DUR = 12.5;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const E = {
+  outCubic: p => 1 - Math.pow(1 - p, 3),
+  inCubic: p => p * p * p,
+  inOutCubic: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  outExpo: p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p),
+  outQuint: p => 1 - Math.pow(1 - p, 5),
+  outBack: (p, s = 1.70158) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2),
+};
+// oscillation amortie (ressort) : 0 au départ, tend vers 0
+const spring = (t, freq, damp) => t < 0 ? 0 : Math.exp(-damp * t) * Math.sin(2 * Math.PI * freq * t);
+
+/* ---------- Plateau en perspective (homographie rectangle -> quadrilatère) ---------- */
+const BW = 800, BH = 480, CW = 200, CH = 160;
+const QUAD = [[188, 415], [966, 415], [1014, 906], [136, 906]]; // TL TR BR BL, relevé sur l'affiche
+function solve(A, b) { // Gauss
+  const n = b.length; A = A.map((r, i) => [...r, b[i]]);
+  for (let i = 0; i < n; i++) {
+    let m = i; for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[m][i])) m = k;
+    [A[i], A[m]] = [A[m], A[i]];
+    for (let k = i + 1; k < n; k++) { const f = A[k][i] / A[i][i]; for (let j = i; j <= n; j++) A[k][j] -= f * A[i][j]; }
+  }
+  const x = Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) { let s = A[i][n]; for (let j = i + 1; j < n; j++) s -= A[i][j] * x[j]; x[i] = s / A[i][i]; }
+  return x;
+}
+function homography(src, dst) {
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i], [X, Y] = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -x * X, -y * X]); b.push(X);
+    A.push([0, 0, 0, x, y, 1, -x * Y, -y * Y]); b.push(Y);
+  }
+  return solve(A, b); // a b c d e f g h
+}
+const RECT = [[0, 0], [BW, 0], [BW, BH], [0, BH]];
+const Hm = homography(RECT, QUAD), Hinv = homography(QUAD, RECT);
+const apply = (h, x, y) => { const w = h[6] * x + h[7] * y + 1; return [(h[0] * x + h[1] * y + h[2]) / w, (h[3] * x + h[4] * y + h[5]) / w]; };
+$('board').style.transform = `matrix3d(${Hm[0]},${Hm[3]},0,${Hm[6]},${Hm[1]},${Hm[4]},0,${Hm[7]},0,0,1,0,${Hm[2]},${Hm[5]},0,1)`;
+
+/* ---------- Géométrie des pièces de puzzle ---------- */
+const K = 170; // échelle des tenons
+const MONTHS = [['JAN', 'FÉV', 'MARS', 'AVR'], ['MAI', 'JUIN', 'JUIL', 'AOÛT'], ['SEPT', 'OCT', 'NOV', 'DÉC']];
+// Hh[r][c] : jonction (r,c)|(r,c+1)  +1 = tenon de gauche vers la droite
+const Hh = [[-1, -1, 1], [1, 1, -1], [-1, 1, 1]];
+// Vv[r][c] : jonction (r,c)/(r+1,c)  +1 = tenon du haut vers le bas
+const Vv = [[-1, -1, -1, 1], [-1, 1, -1, -1]];
+function edgeSigns(r, c) {
+  return {
+    top: r > 0 ? -Vv[r - 1][c] : 0,
+    right: c < 3 ? Hh[r][c] : 0,
+    bottom: r < 2 ? Vv[r][c] : 0,
+    left: c > 0 ? -Hh[r][c - 1] : 0,
+  };
+}
+function edgePath(P, Q, sgn) {
+  const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
+  const d = [(Q[0] - P[0]) / L, (Q[1] - P[1]) / L], n = [d[1], -d[0]];
+  const pt = (a, b) => { b *= sgn; return `${(P[0] + d[0] * a + n[0] * b).toFixed(2)},${(P[1] + d[1] * a + n[1] * b).toFixed(2)}`; };
+  if (!sgn) return `L${pt(L, 0)}`;
+  const m = L / 2, k = K;
+  return `L${pt(m - .14 * k, 0)}` +
+    `C${pt(m - .07 * k, 0)} ${pt(m - .06 * k, .06 * k)} ${pt(m - .10 * k, .11 * k)}` +
+    `C${pt(m - .15 * k, .18 * k)} ${pt(m - .11 * k, .27 * k)} ${pt(m, .27 * k)}` +
+    `C${pt(m + .11 * k, .27 * k)} ${pt(m + .15 * k, .18 * k)} ${pt(m + .10 * k, .11 * k)}` +
+    `C${pt(m + .06 * k, .06 * k)} ${pt(m + .07 * k, 0)} ${pt(m + .14 * k, 0)}` +
+    `L${pt(L, 0)}`;
+}
+const PAD = 56;
+function piecePath(r, c) {
+  const s = edgeSigns(r, c), x0 = PAD, y0 = PAD, x1 = PAD + CW, y1 = PAD + CH;
+  return `M${x0},${y0}` + edgePath([x0, y0], [x1, y0], s.top) + edgePath([x1, y0], [x1, y1], s.right) +
+    edgePath([x1, y1], [x0, y1], s.bottom) + edgePath([x0, y1], [x0, y0], s.left) + 'Z';
+}
+const NS = 'http://www.w3.org/2000/svg';
+const pieces = [];
+const SVGW = CW + 2 * PAD, SVGH = CH + 2 * PAD;
+for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+  const red = r === 2 && c === 3, d = piecePath(r, c), id = `g${r}${c}`;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'pc'); svg.setAttribute('width', SVGW); svg.setAttribute('height', SVGH);
+  svg.setAttribute('viewBox', `0 0 ${SVGW} ${SVGH}`);
+  svg.style.left = (c * CW - PAD) + 'px'; svg.style.top = (r * CH - PAD) + 'px';
+  const top = red ? ['#cd3b3d', '#a8282c'] : ['#ffffff', '#efebe4'];
+  svg.innerHTML = `
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${top[0]}"/><stop offset="1" stop-color="${top[1]}"/></linearGradient></defs>
+    <path d="${d}" transform="translate(0 6)" fill="${red ? '#6f171b' : '#aaa296'}"/>
+    <path d="${d}" fill="url(#${id})" stroke="${red ? 'rgba(80,10,14,.55)' : 'rgba(70,58,46,.42)'}" stroke-width="1.4"/>
+    <path d="${d}" fill="none" stroke="${red ? 'rgba(255,170,160,.35)' : 'rgba(255,255,255,.9)'}" stroke-width="1.2" transform="translate(.8 .8)" clip-path="none"/>
+    <text x="${PAD + CW / 2}" y="${PAD + CH / 2 + 1}" fill="${red ? '#fff' : '#4b4745'}" ${red ? 'style="font-size:34px"' : ''}>${MONTHS[r][c]}</text>
+`;
+  $('board').appendChild(svg);
+  pieces.push({ r, c, el: svg, red, rot0: [-7, 5, -4, 6, 4, -6, 5, -3, 6, -5, 4][pieces.length] || 0 });
+}
+const dec = pieces.find(p => p.red);
+// éclat lumineux au moment de l'emboîtement (espace écran)
+const SLOT = apply(Hm, 3 * CW + CW / 2, 2 * CH + CH / 2);
+$('burst').style.left = (SLOT[0] - 260) + 'px'; $('burst').style.top = (SLOT[1] - 260) + 'px';
+// position de la pièce rouge sur l'affiche (écran) -> coordonnées plateau
+const DEC_HOVER = apply(Hinv, 880, 988);
+const DEC_CELL = [3 * CW + CW / 2, 2 * CH + CH / 2];
+
+/* ---------- Textes ---------- */
+function fitLetterSpacing(el, text, width) {
+  el.textContent = text; el.style.letterSpacing = '0px';
+  const w0 = el.getBoundingClientRect().width;
+  return (width - w0) / (text.length - 1);
+}
+const HEAD = 'BON MOIS DE DÉCEMBRE';
+let headLS = 0;
+function splitInto(el, html) { el.innerHTML = html; }
+function buildTexts() {
+  headLS = fitLetterSpacing($('head'), HEAD, 680);
+  $('head').innerHTML = [...HEAD].map(ch => `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+  const T = 'LA DERNIÈRE PIÈCE';
+  $('title').innerHTML = [...T].map(ch => `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`).join('') + '<i id="dot"></i>';
+  // ajuste la chasse du titre pour couvrir 222 -> 926 px
+  $('title').style.letterSpacing = '0px';
+  const spans = [...$('title').querySelectorAll('span')];
+  const w = spans[spans.length - 1].getBoundingClientRect().right - spans[0].getBoundingClientRect().left;
+  $('title').style.letterSpacing = ((704 - w) / (spans.length - 1)) + 'px';
+  const last = spans[spans.length - 1].getBoundingClientRect();
+  const dot = $('dot'); dot.style.left = (last.right - 222 + 4) + 'px'; dot.style.top = '86px';
+  const words1 = ['Décembre,', 'le', 'moment', 'idéal', 'pour', '<b>conclure</b>'];
+  const words2 = ['<b>votre</b>', '<b>projet</b>.'];
+  $('sub1').innerHTML = words1.map(w => `<span>${w} </span>`).join('');
+  $('sub2').innerHTML = words2.map(w => `<span>${w} </span>`).join('');
+  const w1 = $('sub1').getBoundingClientRect().width;
+  $('sub1').style.letterSpacing = $('sub2').style.letterSpacing = ((707 + 8 - w1) / 43) + 'px';
+}
+
+/* ---------- Timeline ---------- */
+const T = {
+  logo: .25, line: .55, head: .65, band: .9, bandTxt: 1.15, contact: 1.35, icons: 1.6,
+  pieces: 1.45, pieceGap: .19, pieceDur: .5,
+  title: 3.75, dot: 4.45, sub: 4.5,
+  decIn: 5.3, decInEnd: 6.45, snapStart: 8.35, contact_: 9.25,
+};
+window.TIMELINE = T;
+
+function seek(t) {
+  /* --- caméra & lumière --- */
+  const intro = E.outCubic(seg(t, 0, 4.2));
+  const push = E.outCubic(seg(t, T.contact_, DUR));
+  const shake = spring(t - T.contact_, 18, 11) * 3.2;
+  $('scene').style.transform = `translate(${shake * .4}px,${shake}px) scale(${lerp(1.07, 1, intro) + .022 * push})`;
+  $('wood').style.transform = `translate(${lerp(-18, 0, intro)}px,${lerp(10, 0, intro)}px)`;
+  $('blinds').style.transform = `translate(${lerp(-70, 60, t / DUR)}px,${lerp(-20, 25, t / DUR)}px)`;
+  $('fade').style.opacity = 1 - E.outCubic(seg(t, 0, .9));
+
+  /* --- logo : carton suspendu qui descend puis balance --- */
+  const lp = seg(t, T.logo, T.logo + .55);
+  $('logo').style.transform = `translateY(${lerp(-125, 0, E.outBack(lp, 1.4))}px) rotate(${spring(t - T.logo - .3, .9, 2.2) * 5}deg)`;
+
+  /* --- filet vert + surtitre --- */
+  $('gline').style.transform = `scaleX(${E.outExpo(seg(t, T.line, T.line + .6))})`;
+  const hp = E.outQuint(seg(t, T.head, T.head + 1.1));
+  $('head').style.letterSpacing = (headLS + lerp(14, 0, hp)) + 'px';
+  [...$('head').children].forEach((s, i) => {
+    const p = seg(t, T.head + i * .028, T.head + i * .028 + .45);
+    s.style.opacity = E.outCubic(p);
+    s.style.transform = `translateY(${lerp(10, 0, E.outCubic(p))}px)`;
+  });
+
+  /* --- pied de page --- */
+  const bp = E.outExpo(seg(t, T.band, T.band + .55));
+  $('band').style.transform = `scaleY(${bp})`;
+  $('white').style.transform = `translateY(${lerp(80, 0, bp)}px)`;
+  const btp = E.inOutCubic(seg(t, T.bandTxt, T.bandTxt + .75));
+  $('bandimg').style.clipPath = `inset(0 ${100 - btp * 100}% 0 0)`;
+  $('bandimg').style.opacity = bp;
+  const cp = E.outCubic(seg(t, T.contact, T.contact + .7));
+  $('contact').style.clipPath = `inset(0 ${100 - cp * 100}% 0 0)`;
+  $('contact').style.transform = `translateY(${lerp(80, 0, bp)}px)`;
+  document.querySelectorAll('.ico').forEach((ic, i) => {
+    const p = seg(t, T.icons + i * .09, T.icons + i * .09 + .45);
+    ic.style.transform = `scale(${E.outBack(p, 2.6)})`;
+    ic.style.opacity = clamp(p * 5);
+  });
+
+  /* --- pièces JAN → NOV : posées une à une sur la table --- */
+  pieces.forEach((pc, i) => {
+    if (pc.red) return;
+    const st = T.pieces + i * T.pieceGap, p = seg(t, st, st + T.pieceDur), e = E.outCubic(p), b = E.outBack(p, 1.6);
+    pc.el.style.opacity = clamp(p * 3.5);
+    pc.el.style.transform = `translate(${lerp(-10, 0, e)}px,${lerp(-36, 0, e)}px) rotate(${lerp(pc.rot0, 0, e)}deg) scale(${lerp(1.2, 1, b)})`;
+    const h = 1 - e;
+    pc.el.style.filter = `drop-shadow(0 ${3 + 22 * h}px ${4 + 18 * h}px rgba(20,12,6,${.38 - .14 * h}))`;
+  });
+
+  /* --- titre : lettres qui montent dans un masque --- */
+  [...$('title').querySelectorAll('span')].forEach((s, i) => {
+    const p = E.outExpo(seg(t, T.title + i * .03, T.title + i * .03 + .7));
+    s.style.transform = `translateY(${lerp(150, 0, p)}px)`;
+  });
+  const dp = seg(t, T.dot, T.dot + .4);
+  $('dot').style.transform = `scale(${E.outBack(dp, 3)})`;
+
+  /* --- sous-titre : mot à mot --- */
+  [...$('sub1').children, ...$('sub2').children].forEach((s, i) => {
+    const p = E.outCubic(seg(t, T.sub + i * .07, T.sub + i * .07 + .55));
+    s.style.opacity = p; s.style.transform = `translateY(${lerp(16, 0, p)}px)`;
+    s.style.filter = p < 1 ? `blur(${(1 - p) * 6}px)` : 'none';
+  });
+
+  /* --- DÉC : entrée, flottement, emboîtement --- */
+  const off = [DEC_HOVER[0] - DEC_CELL[0], DEC_HOVER[1] - DEC_CELL[1]];
+  let x, y, rot, sc, lift; // lift 0..1 -> intensité de l'ombre
+  const ip = seg(t, T.decIn, T.decInEnd);
+  if (t < T.snapStart) {
+    const e = E.outCubic(ip);
+    const bob = Math.sin((t - T.decIn) * 2 * Math.PI / 2.4);
+    x = off[0] + lerp(330, 0, e) + bob * 1.5;
+    y = off[1] + lerp(260, 0, e) + bob * 4;
+    rot = lerp(38, -15, E.outBack(ip, 1.2)) + Math.sin((t - T.decIn) * 2 * Math.PI / 3.1) * 1.2;
+    sc = 1.2 + bob * .012;
+    lift = 1 + bob * .1;
+  } else {
+    const a = seg(t, T.snapStart, T.snapStart + .28);              // anticipation
+    const m = seg(t, T.snapStart + .18, T.contact_ - .06);         // trajectoire
+    const ant = Math.sin(a * Math.PI) * .07;
+    const em = E.inOutCubic(m);
+    const k = (1 + ant) * (1 - em);
+    x = off[0] * k; y = off[1] * k - Math.sin(em * Math.PI) * 30;
+    rot = lerp(-15 - ant * 30, 0, E.inOutCubic(seg(t, T.snapStart + .1, T.contact_ - .08)));
+    const dropP = seg(t, T.snapStart + .45, T.contact_);
+    const squash = spring(t - T.contact_, 5.5, 9) * .035;
+    sc = (t < T.contact_ ? lerp(1.2 + ant * .4, 1, E.inCubic(dropP)) : 1) - squash;
+    lift = t < T.contact_ ? 1 - E.inCubic(dropP) : 0;
+  }
+  dec.el.style.opacity = clamp(ip * 4);
+  dec.el.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`;
+  const glow = Math.exp(-Math.max(0, t - T.contact_) * 3) * (t >= T.contact_ ? 1 : 0);
+  dec.el.style.filter = `drop-shadow(${6 + 22 * lift}px ${4 + 26 * lift}px ${4 + 16 * lift}px rgba(20,10,6,${.34 + .12 * lift}))` +
+    (glow > .01 ? ` drop-shadow(0 0 ${10 + 18 * glow}px rgba(255,236,200,${.85 * glow}))` : '');
+  // onde de choc au contact
+  const rp = seg(t, T.contact_, T.contact_ + .7);
+  $('burst').style.opacity = rp > 0 ? Math.pow(1 - rp, 1.6) * .9 : 0;
+  $('burst').style.transform = `scale(${lerp(.35, 1.25, E.outCubic(rp))})`;
+}
+window.seek = seek;
+window.DUR = DUR;
+Promise.all(['600 40px Pop','400 31px Pop','700 31px Pop','400 99px Bebas','900 27px Mont'].map(f => document.fonts.load(f, 'AÉÈÛé')))
+  .then(() => document.fonts.ready).then(() => { buildTexts(); seek(0); window.READY = true; });
+</script>
+</body></html>
