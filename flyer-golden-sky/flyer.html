@@ -34,7 +34,7 @@ html,body{width:1080px;height:1674px;background:#0b0604}
 .tag{display:inline-block;position:relative;font:italic 800 26px Montserrat;color:#fff;padding:8px 22px 7px;margin-bottom:8px;transform:rotate(-4deg)}
 .tag .brush{inset:0;background:var(--r)}
 .tag b{position:relative;font-weight:800}
-h2{font:400 66px/1.0 'Kaushan Script';white-space:nowrap;padding-right:10px;margin:4px 0 8px;background:linear-gradient(180deg,#fff6c8 0%,#ffd84a 45%,#ffb300 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+h2{font:400 66px/1.0 'Kaushan Script';margin-bottom:14px!important;white-space:nowrap;padding-right:10px;margin:4px 0 8px;background:linear-gradient(180deg,#fff6c8 0%,#ffd84a 45%,#ffb300 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
 .d{font:italic 700 22px/1.35 Montserrat;text-shadow:0 2px 10px #000}
 .d .s{font-style:normal;font-weight:600;font-size:19px;color:#eadcc4;display:block;margin-bottom:4px}
 .d b{font:400 40px 'Kaushan Script';color:var(--y);margin:0 4px;font-style:normal}
@@ -62,9 +62,44 @@ footer .row{position:absolute;left:0;right:0;top:34px;display:flex;justify-conte
 .vs{width:3px;height:80px;background:var(--w);opacity:.8;border-radius:2px}
 .slogan{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:400 30px 'Kaushan Script';color:var(--y)}
 .slogan:before,.slogan:after{content:"";display:inline-block;width:70px;height:2px;background:var(--y);vertical-align:middle;margin:0 18px;opacity:.7}
+
+/* V5 */
+.table{position:absolute;inset:0;background:
+ repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 205px,rgba(0,0,0,.75) 205px 209px,rgba(255,200,140,.08) 209px 211px),
+ linear-gradient(180deg,#2a170c,#1d0f07 30%,#2b180c 55%,#1a0d06 80%,#241309)}
+.grain2{position:absolute;inset:0;opacity:.55;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='1674'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0025 .11' numOctaves='5' seed='11'/%3E%3CfeColorMatrix values='0 0 0 1.6 -.45  0 0 0 1.1 -.35  0 0 0 .7 -.25  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
+.spot{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,70,.42),rgba(255,140,40,.12) 55%,transparent);mix-blend-mode:screen}
+.vig{position:absolute;inset:0;background:radial-gradient(1200px 1500px at 50% 42%,transparent 40%,rgba(0,0,0,.9) 100%)}
+.palm{position:absolute;filter:drop-shadow(0 25px 25px rgba(0,0,0,.8))}
+.palm.blur{filter:blur(4px) brightness(.7) drop-shadow(0 25px 25px rgba(0,0,0,.8))}
+.steam{position:absolute;mix-blend-mode:screen;opacity:.33;pointer-events:none}
+.spark{position:absolute;width:26px;height:26px;background:radial-gradient(circle,#fff 0 8%,rgba(255,215,120,.9) 12%,transparent 60%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.sd{position:absolute;border-radius:50%;background:#ffd76a;box-shadow:0 0 10px 3px rgba(255,200,80,.7)}
+h2{position:relative;background:none!important;color:transparent;filter:none!important}
+h2:before{content:attr(data-t);position:absolute;left:0;top:0;color:#9a5300;-webkit-text-stroke:3px #2a1200;text-shadow:1px 1px 0 #b86a00,2px 2px 0 #a55c00,3px 3px 0 #8f4c00,4px 4px 0 #7a3f00,5px 5px 0 #632f00,6px 6px 0 #4a2200,0 14px 22px rgba(0,0,0,.95)}
+h2 span{position:relative;background:linear-gradient(180deg,#fffbe0 0%,#ffe27a 30%,#ffbf1a 55%,#f39a00 75%,#ffd34d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pr{box-shadow:none}
+.pr .brush{box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(150,80,0,.45)}
+.pr span{text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.prw{filter:drop-shadow(0 10px 12px rgba(0,0,0,.75))}
+.mdj{filter:drop-shadow(0 16px 20px rgba(0,0,0,.8))}
+.mdj .t{text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.mdj .t span{color:#b3000f}
+.tag{filter:drop-shadow(0 6px 8px rgba(0,0,0,.7))}
+.logo:before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,70,.35),transparent);z-index:-1}
+.d{font-size:21px}
 </style></head><body><div class="page">
 <svg width="0" height="0" style="position:absolute"><filter id="rough" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .9" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<div class="wood"></div><div class="glow"></div>
+<div class="table"></div><div class="grain2"></div>
+<div class="spot" style="left:-180px;top:230px;width:900px;height:640px"></div>
+<div class="spot" style="left:420px;top:650px;width:900px;height:680px"></div>
+<div class="spot" style="left:-200px;top:1030px;width:900px;height:620px"></div>
+<div class="spot" style="left:560px;top:-120px;width:700px;height:520px;opacity:.8"></div>
+<div class="vig"></div>
+<img class="palm" src="assets/palm.svg" style="width:470px;left:-150px;top:-170px;transform:rotate(95deg)">
+<img class="palm" src="assets/palm.svg" style="width:430px;right:-120px;top:-150px;transform:scaleX(-1) rotate(80deg)">
+<img class="palm" src="assets/palm.svg" style="width:300px;right:-90px;top:1300px;transform:scaleX(-1) rotate(-5deg)">
+
 <div class="bokeh" style="width:90px;height:90px;left:900px;top:300px"></div>
 <div class="bokeh" style="width:60px;height:60px;left:40px;top:660px"></div>
 <div class="bokeh" style="width:120px;height:120px;left:960px;top:1050px;opacity:.6"></div>
@@ -75,31 +110,31 @@ footer .row{position:absolute;left:0;right:0;top:34px;display:flex;justify-conte
 <div class="promise"><span class="a">Bon goût</span><br>et plaisir<br>garanti !</div>
 <div class="mdj"><div class="brush bg-y"></div><div class="t">MENU<span>DU JOUR</span></div></div>
 
-<img class="cut c1" src="assets/cut1.png" alt="">
+<img class="cut c1" src="assets/cut1.png" alt=""><svg class="steam" style="left:90px;top:180px" width="420" height="300"><defs><filter id="st90"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -1.1"/><feGaussianBlur stdDeviation="4"/></filter><radialGradient id="sm90" cx=".5" cy=".75" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="mk90"><rect width="100%" height="100%" fill="url(#sm90)"/></mask></defs><rect width="100%" height="100%" filter="url(#st90)" mask="url(#mk90)"/></svg>
 <div class="blk b1"><div class="brush bg-k pan"></div><div class="in">
  <div class="tag"><div class="brush"></div><b>Menu 1</b></div>
- <h2 class="gold">Sauce graine</h2>
+ <h2 data-t="Sauce graine"><span>Sauce graine</span></h2>
  <p class="d"><span class="s">(Patte de bœuf &amp; poisson fumé)</span>avec <b>Foutou</b> ou <b>Riz</b></p>
- <div class="prices"><div class="pr"><div class="brush bg-y"></div><span>2000<small>F</small></span></div><span class="amp">&amp;</span><div class="pr" style="transform:rotate(2deg)"><div class="brush bg-y"></div><span>3000<small>F</small></span></div></div>
+ <div class="prices prw"><div class="pr"><div class="brush bg-y"></div><span>2000<small>F</small></span></div><span class="amp">&amp;</span><div class="pr" style="transform:rotate(2deg)"><div class="brush bg-y"></div><span>3000<small>F</small></span></div></div>
 </div></div>
 
-<img class="cut c2" src="assets/cut2.png" alt="">
+<img class="cut c2" src="assets/cut2.png" alt=""><svg class="steam" style="left:600px;top:640px" width="400" height="300"><defs><filter id="st600"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -1.1"/><feGaussianBlur stdDeviation="4"/></filter><radialGradient id="sm600" cx=".5" cy=".75" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="mk600"><rect width="100%" height="100%" fill="url(#sm600)"/></mask></defs><rect width="100%" height="100%" filter="url(#st600)" mask="url(#mk600)"/></svg>
 <div class="blk b2"><div class="brush bg-k pan"></div><div class="in">
  <div class="tag"><div class="brush"></div><b>Menu 2</b></div>
- <h2 class="gold">Soupe de poulet</h2>
+ <h2 data-t="Soupe de poulet"><span>Soupe de poulet</span></h2>
  <p class="d">avec <b>Attiéké</b> ou <b>Riz</b></p>
- <div class="prices"><div class="pr"><div class="brush bg-y"></div><span>2000<small>F</small></span></div></div>
+ <div class="prices prw"><div class="pr"><div class="brush bg-y"></div><span>2000<small>F</small></span></div></div>
 </div></div>
 
-<img class="cut c3" src="assets/cut3.png" alt="">
+<img class="cut c3" src="assets/cut3.png" alt=""><svg class="steam" style="left:80px;top:1010px" width="430" height="300"><defs><filter id="st80"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="12"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -1.1"/><feGaussianBlur stdDeviation="4"/></filter><radialGradient id="sm80" cx=".5" cy=".75" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="mk80"><rect width="100%" height="100%" fill="url(#sm80)"/></mask></defs><rect width="100%" height="100%" filter="url(#st80)" mask="url(#mk80)"/></svg>
 <div class="blk b3"><div class="brush bg-k pan"></div><div class="in">
  <div class="tag"><div class="brush"></div><b>Menu 3</b></div>
- <h2 class="gold">Soupe de cabri</h2>
+ <h2 data-t="Soupe de cabri"><span>Soupe de cabri</span></h2>
  <p class="d">avec <b>Attiéké</b> ou <b>Riz</b></p>
- <div class="prices"><div class="pr"><div class="brush bg-y"></div><span>3500<small>F</small></span></div></div>
+ <div class="prices prw"><div class="pr"><div class="brush bg-y"></div><span>3500<small>F</small></span></div></div>
 </div></div>
 
-<footer><div class="band"></div><div class="brush bg-y edge"></div>
+<div class="spark" style="left:300px;top:40px;transform:scale(1.2)"></div><div class="spark" style="left:770px;top:330px;transform:scale(1)"></div><div class="spark" style="left:1010px;top:700px;transform:scale(0.8)"></div><div class="spark" style="left:520px;top:1090px;transform:scale(1.1)"></div><div class="spark" style="left:40px;top:560px;transform:scale(0.9)"></div><div class="spark" style="left:1000px;top:1430px;transform:scale(0.7)"></div><div class="spark" style="left:250px;top:300px;transform:scale(0.6)"></div><div class="sd" style="left:860px;top:300px;width:5px;height:5px;opacity:0.8"></div><div class="sd" style="left:940px;top:520px;width:3px;height:3px;opacity:0.6"></div><div class="sd" style="left:120px;top:700px;width:4px;height:4px;opacity:0.7"></div><div class="sd" style="left:560px;top:760px;width:3px;height:3px;opacity:0.5"></div><div class="sd" style="left:470px;top:1120px;width:4px;height:4px;opacity:0.6"></div><div class="sd" style="left:980px;top:1100px;width:5px;height:5px;opacity:0.7"></div><div class="sd" style="left:700px;top:30px;width:3px;height:3px;opacity:0.6"></div><div class="sd" style="left:180px;top:1000px;width:3px;height:3px;opacity:0.5"></div><footer><div class="band"></div><div class="brush bg-y edge"></div>
  <div class="row">
   <div class="it"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="#120804"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></div><div class="addr">Angré Nouveau CHU<br>Carrefour de la base CIE</div></div>
   <div class="vs"></div>
