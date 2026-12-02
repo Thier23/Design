@@ -1,69 +1,89 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,700;1,800&family=Montserrat:wght@500;600;700;800&display=block" rel="stylesheet">
 <style>
-:root{--cream:#f3e9d6;--muted:#a89a84;--gold:#cfa24e}
-*{margin:0;padding:0;box-sizing:border-box;font-variant-numeric:lining-nums}
-html,body{width:1080px;height:1350px;background:#090705}
-.page{position:relative;width:1080px;height:1350px;overflow:hidden;color:var(--cream);font-family:Jost,sans-serif;background:#090705}
-.stone{position:absolute;inset:0;background:linear-gradient(180deg,#0d0a07,#070504)}
-.light{position:absolute;inset:0;background:radial-gradient(620px 560px at 74% 30%,rgba(214,140,60,.16),transparent 70%),radial-gradient(900px 500px at 50% 105%,rgba(160,100,40,.10),transparent 70%),radial-gradient(1400px 1100px at 50% 45%,transparent 50%,rgba(0,0,0,.75) 100%)}
-.gold{background:linear-gradient(180deg,#fbe9b4 0%,#e2b866 38%,#b07f2e 62%,#e9c67a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dish{position:absolute;border-radius:50%;overflow:hidden;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);mask-image:radial-gradient(circle,#000 52%,transparent 71%)}
-.dish img{width:100%;height:100%;object-fit:cover;display:block}
-.hero{width:760px;height:594px;left:360px;top:150px;border-radius:0;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
-.top{position:absolute;top:64px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font:500 13px Jost;letter-spacing:.42em;color:var(--muted)}
-.logo{font:600 30px 'Cormorant Garamond';letter-spacing:.32em;color:var(--cream)}
-.logo span{display:block;font:500 11px Jost;letter-spacing:.6em;color:var(--gold);margin-top:6px}
-.k{font:500 13px Jost;letter-spacing:.45em;color:var(--gold);text-transform:uppercase}
-.h-txt{position:absolute;left:72px;top:230px;width:460px}
-.h-txt .k{display:flex;align-items:center;gap:16px}
-.h-txt .k:after{content:"";width:60px;height:1px;background:var(--gold)}
-h1{font:600 132px/.86 'Cormorant Garamond';letter-spacing:-.01em;margin:22px 0 26px;text-shadow:0 10px 40px rgba(0,0,0,.6)}
-h1 em{font-style:italic;font-weight:500}
-.d{font:400 18px/1.6 Jost;color:var(--muted);text-shadow:0 2px 12px #000}
-.d b{font-weight:500;color:var(--cream)}
-.p{display:flex;align-items:baseline;gap:18px;margin-top:28px;font:600 56px/1 'Cormorant Garamond'}
-.p small{font:500 16px Jost;letter-spacing:.25em;margin-left:6px}
-.p i{font:italic 500 24px 'Cormorant Garamond';color:var(--muted)}
-.duo{position:absolute;left:72px;right:72px;top:846px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.duo:before{content:"";position:absolute;left:0;right:0;top:-34px;height:1px;background:linear-gradient(90deg,rgba(207,162,78,.7),rgba(207,162,78,.15))}
-.item{position:relative;height:280px}
-.item .dish{width:280px;height:280px;left:-34px;top:6px}
-.item .t{position:absolute;left:236px;top:44px;right:0}
-h2{font:600 46px/.95 'Cormorant Garamond';margin:14px 0 14px}
-h2 em{font-style:italic;font-weight:500}
-.item .d{font-size:15px}
-.item .p{font-size:46px;margin-top:16px}
-footer{position:absolute;left:72px;right:72px;bottom:58px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(207,162,78,.35);padding-top:26px}
-footer .k{font-size:11px;display:block;margin-bottom:8px}
-footer .v{font:400 16px/1.5 Jost;color:var(--cream)}
-footer .tel{font:600 34px/1 'Cormorant Garamond';font-variant-numeric:lining-nums;letter-spacing:.02em}
-footer .tag{font:italic 500 20px/1.3 'Cormorant Garamond';color:var(--muted);text-align:right}
-.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+:root{--y:#f7b500;--y2:#ffd34d;--r:#d0142c;--cream:#fff6e6}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:#0a0605}
+.page{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Montserrat,sans-serif;color:var(--cream);
+ background:radial-gradient(700px 600px at 72% 34%,#5a1a0c 0%,rgba(60,15,8,.6) 40%,transparent 75%),radial-gradient(600px 500px at 20% 80%,#3a120a 0%,transparent 70%),linear-gradient(170deg,#140907,#070403)}
+.beam{position:absolute;left:380px;top:-200px;width:900px;height:1100px;background:conic-gradient(from 200deg at 50% 0%,transparent 0deg,rgba(255,190,80,.16) 12deg,transparent 26deg,rgba(255,190,80,.10) 40deg,transparent 55deg);filter:blur(6px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,200,90,.55) 1.2px,transparent 2px);background-size:73px 61px;opacity:.18;-webkit-mask-image:radial-gradient(500px 400px at 75% 30%,#000,transparent)}
+.gold{background:linear-gradient(180deg,#fff1b8 0%,#ffcf3a 35%,#e09400 60%,#ffd75a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* logo */
+.logo{position:absolute;top:36px;left:0;right:0;display:flex;flex-direction:column;align-items:center}
+.logo .w{font:400 46px/1 Anton;letter-spacing:.14em;margin-top:6px;padding-left:.14em}
+.logo .s{font:700 11px Montserrat;letter-spacing:.7em;color:var(--y);margin-top:8px;padding-left:.7em}
+/* plates */
+.plate{position:absolute;border-radius:50%;padding:20px;background:radial-gradient(circle at 35% 30%,#4a413b,#1c1714 55%,#0c0a09 100%);
+ box-shadow:0 50px 70px -20px rgba(0,0,0,.95),0 0 0 2px rgba(255,255,255,.06),inset 0 3px 6px rgba(255,255,255,.18),inset 0 -8px 16px rgba(0,0,0,.7)}
+.plate img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;box-shadow:inset 0 0 30px #000;filter:saturate(1.05)}
+.plate:after{content:"";position:absolute;inset:20px;border-radius:50%;box-shadow:inset 0 10px 30px rgba(0,0,0,.65)}
+.p1{width:600px;height:600px;left:500px;top:175px}
+.p2{width:340px;height:340px;left:70px;top:790px}
+.p3{width:340px;height:340px;left:630px;top:790px}
+/* headline */
+.head{position:absolute;left:60px;top:190px;width:520px}
+.script{font:italic 800 46px 'Playfair Display';color:var(--y);transform:rotate(-4deg);display:inline-block;margin-left:6px}
+h1{font:400 112px/.9 Anton;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.tag{display:inline-block;background:var(--r);color:#fff;font:800 18px Montserrat;letter-spacing:.18em;padding:9px 18px 8px;transform:skewX(-10deg);box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+.tag span{display:inline-block;transform:skewX(10deg)}
+.m1{position:absolute;left:60px;top:420px;width:470px}
+.m1 h2{font:400 70px/.95 Anton;text-transform:uppercase;margin:16px 0 10px}
+.m1 .d{font:600 18px/1.45 Montserrat;color:#e9d9bf}
+.m1 .d b{color:var(--y);font-weight:800}
+.prices{display:flex;gap:14px;margin-top:22px}
+.chip{background:linear-gradient(180deg,#ffd75a,#f2a900);color:#1a0d05;font:400 44px/1 Anton;padding:12px 22px 10px;border-radius:6px;box-shadow:0 10px 24px -6px rgba(242,169,0,.55),inset 0 2px 0 rgba(255,255,255,.6);transform:rotate(-2deg)}
+.chip small{font:800 18px Montserrat;margin-left:3px}
+.chip+.chip{transform:rotate(2deg)}
+/* badges */
+.badge{position:absolute;width:140px;height:140px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a0d05;
+ background:radial-gradient(circle at 35% 30%,#fff0a8,#ffc928 40%,#e39b00 100%);box-shadow:0 14px 30px -6px rgba(0,0,0,.7),0 0 0 5px #0a0605,0 0 0 7px var(--y);transform:rotate(-10deg)}
+.badge b{font:400 50px/1 Anton}
+.badge small{font:800 13px Montserrat;letter-spacing:.2em;margin-top:2px}
+.b2{left:330px;top:770px}.b3{left:890px;top:770px}
+.label{position:absolute;width:420px;text-align:center}
+.l2{left:30px;top:1090px}.l3{left:590px;top:1090px}
+.label h3{display:inline-block;background:#0a0605;border:2px solid var(--y);font:400 36px/1 Anton;text-transform:uppercase;padding:12px 22px 10px;letter-spacing:.01em;box-shadow:0 12px 24px rgba(0,0,0,.6)}
+.label .tag{position:absolute;left:50%;top:-22px;transform:translateX(-50%) skewX(-10deg);font-size:14px;padding:6px 14px 5px}
+.label p{font:600 16px Montserrat;margin-top:8px;color:#e9d9bf}
+.label p b{color:var(--y);font-weight:800}
+/* footer */
+footer{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,#ffd34d,#f2a900);color:#140a04;display:flex;align-items:center;justify-content:center;gap:40px;clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);padding-top:26px}
+footer .it{display:flex;align-items:center;gap:14px;font:700 19px/1.25 Montserrat}
+footer .ic{width:48px;height:48px;border-radius:50%;background:#140a04;display:grid;place-items:center;flex:none}
+footer .tel{font:400 36px/1 Anton;letter-spacing:.02em}
+footer .sep{width:2px;height:52px;background:rgba(20,10,4,.35)}
+.slogan{position:absolute;left:0;right:0;bottom:128px;text-align:center;font:italic 700 22px 'Playfair Display';color:var(--y)}
 </style></head><body><div class="page">
-<div class="stone"></div><div class="light"></div>
-<div class="dish hero"><img src="assets/hero.jpg" alt=""></div>
-<div class="top"><div class="logo">GOLDEN SKY<span>RESTAURANT · ABIDJAN</span></div><div>LA CARTE DU JOUR</div></div>
+<div class="dots"></div>
 
-<div class="h-txt"><div class="k">Menu 01 · Signature</div>
- <h1>Sauce<br><em class="gold">graine</em></h1>
- <p class="d">Patte de bœuf &amp; poisson fumé,<br>servie avec <b>foutou</b> ou <b>riz</b></p>
- <div class="p"><span class="gold">2 000<small>F</small></span><i>ou</i><span class="gold">3 000<small>F</small></span></div>
+<div class="logo">
+ <svg width="86" height="44" viewBox="0 0 86 44"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#e09400"/></linearGradient></defs>
+ <g fill="url(#g)"><path d="M18 40a25 25 0 0 1 50 0z"/><g stroke="url(#g)" stroke-width="3" stroke-linecap="round"><line x1="43" y1="2" x2="43" y2="10"/><line x1="17" y1="12" x2="22" y2="18"/><line x1="69" y1="12" x2="64" y2="18"/><line x1="4" y1="28" x2="11" y2="30"/><line x1="82" y1="28" x2="75" y2="30"/></g><rect x="0" y="41" width="86" height="3" rx="1.5"/></g></svg>
+ <div class="w gold">GOLDEN SKY</div><div class="s">RESTAURANT</div>
 </div>
 
-<div class="duo">
- <div class="item"><div class="dish"><img src="assets/d2_g.jpg" alt=""></div>
-  <div class="t"><div class="k">Menu 02</div><h2>Soupe<br>de <em>poulet</em></h2>
-  <p class="d">Avec <b>attiéké</b> ou <b>riz</b></p><div class="p"><span class="gold">2 000<small>F</small></span></div></div></div>
- <div class="item"><div class="dish"><img src="assets/d3_g.jpg" alt=""></div>
-  <div class="t"><div class="k">Menu 03</div><h2>Soupe<br>de <em>cabri</em></h2>
-  <p class="d">Avec <b>attiéké</b> ou <b>riz</b></p><div class="p"><span class="gold">3 500<small>F</small></span></div></div></div>
+<div class="head"><span class="script">Le vrai goût</span><h1>d'<span class="gold">Abidjan</span></h1></div>
+
+<div class="plate p1"><img src="assets/d1_p.jpg" alt=""></div>
+<div class="m1"><div class="tag"><span>MENU 1</span></div>
+ <h2>Sauce<br><span class="gold">graine</span></h2>
+ <p class="d">Patte de bœuf &amp; poisson fumé<br>avec <b>Foutou</b> ou <b>Riz</b></p>
+ <div class="prices"><div class="chip">2000<small>F</small></div><div class="chip">3000<small>F</small></div></div>
 </div>
 
+<div class="plate p2"><img src="assets/d2_p.jpg" alt=""></div>
+<div class="badge b2"><b>2000</b><small>FCFA</small></div>
+<div class="label l2"><span class="tag"><span>MENU 2</span></span><h3>Soupe de poulet</h3><p>avec <b>Attiéké</b> ou <b>Riz</b></p></div>
+
+<div class="plate p3"><img src="assets/d3_p.jpg" alt=""></div>
+<div class="badge b3"><b>3500</b><small>FCFA</small></div>
+<div class="label l3"><span class="tag"><span>MENU 3</span></span><h3>Soupe de cabri</h3><p>avec <b>Attiéké</b> ou <b>Riz</b></p></div>
+
+<div class="slogan">Chez Golden Sky, chaque plat est une expérience !</div>
 <footer>
- <div><span class="k">Adresse</span><span class="v">Angré Nouveau CHU<br>Carrefour de la base CIE</span></div>
- <div><span class="k">Réservations &amp; commandes</span><span class="tel gold">+225 01 72 XX XX XX</span></div>
- <div class="tag">Chaque plat,<br>une expérience.</div>
+ <div class="it"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ffc928"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></div><div>Angré Nouveau CHU<br>Carrefour de la base CIE</div></div>
+ <div class="sep"></div>
+ <div class="it"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ffc928"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div><div><span style="font-size:13px;letter-spacing:.2em">INFOLINE</span><br><span class="tel">+225 01 72 XX XX XX</span></div></div>
 </footer>
-<div class="grain"></div>
 </div></body></html>
