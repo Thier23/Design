@@ -1,0 +1,85 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--bg:#0f0c09;--gold:#d4a853;--gold2:#f1d48e;--cream:#f4ead8;--muted:#b9ab94;--line:rgba(212,168,83,.45)}
+*{margin:0;padding:0;box-sizing:border-box;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+html,body{width:1080px;height:1350px;background:var(--bg)}
+.page{position:relative;width:1080px;height:1350px;overflow:hidden;color:var(--cream);font-family:Montserrat,sans-serif;
+ background:radial-gradient(900px 600px at 50% -10%,#2a1f12 0%,transparent 70%),radial-gradient(700px 700px at 110% 70%,#1f160c 0%,transparent 70%),var(--bg)}
+.frame{position:absolute;inset:28px;border:1px solid var(--line)}
+.frame:after{content:"";position:absolute;inset:8px;border:1px solid rgba(212,168,83,.15)}
+header{position:absolute;top:78px;left:0;right:0;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:22px;font:600 20px Montserrat;letter-spacing:.55em;color:var(--gold);padding-left:.55em}
+.brand i{display:block;width:70px;height:1px;background:var(--gold)}
+h1{font:italic 500 66px/1 'Playfair Display';margin-top:26px;color:var(--cream)}
+h1 b{font-style:normal;font-weight:600;color:var(--gold2)}
+.sub{margin-top:16px;font:500 15px Montserrat;letter-spacing:.42em;color:var(--muted)}
+.menu{position:absolute;left:110px;right:110px;top:262px}
+.row{display:flex;align-items:center;gap:64px;height:268px}
+.row.r{flex-direction:row-reverse;text-align:right}
+.plate{position:relative;flex:0 0 232px;height:232px}
+.plate:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--line)}
+.plate img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
+ box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 4px #0f0c09,0 0 0 5px rgba(212,168,83,.6)}
+.txt{flex:1}
+.num{font:600 14px Montserrat;letter-spacing:.4em;color:var(--gold)}
+.num span{font:italic 500 22px 'Playfair Display';letter-spacing:0;margin-right:10px}
+h2{font:600 44px/1.05 'Playfair Display';margin:10px 0 10px;color:var(--cream)}
+.desc{font:400 17px/1.5 Montserrat;color:var(--muted)}
+.desc em{font-style:normal;color:var(--cream);font-weight:500}
+.price{display:flex;align-items:baseline;gap:16px;margin-top:14px}
+.row.r .price{justify-content:flex-end}
+.price b{font:600 40px 'Playfair Display';color:var(--gold2)}
+.price small{font:600 15px Montserrat;letter-spacing:.2em;color:var(--gold);margin-left:4px}
+.price .sep{color:var(--gold);font:italic 400 22px 'Playfair Display'}
+footer{position:absolute;left:80px;right:80px;bottom:70px;text-align:center}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-bottom:28px}
+.info{display:flex;justify-content:center;align-items:center;gap:44px;font:500 18px/1.45 Montserrat}
+.info .k{display:block;font:600 12px Montserrat;letter-spacing:.35em;color:var(--gold);margin-bottom:4px}
+.info .v{color:var(--cream)}
+.info .tel{font:600 26px 'Playfair Display';color:var(--gold2);letter-spacing:.02em}
+.vr{width:1px;height:58px;background:var(--line)}
+.tag{margin-top:24px;font:italic 500 21px 'Playfair Display';color:var(--muted)}
+.tag b{color:var(--gold);font-weight:500}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head><body><div class="page">
+<div class="frame"></div>
+<header>
+ <div class="brand"><i></i>GOLDEN SKY<i></i></div>
+ <h1>Les saveurs <b>de chez nous</b></h1>
+ <div class="sub">CUISINE IVOIRIENNE · MENU DU JOUR</div>
+</header>
+<section class="menu">
+ <div class="row">
+  <div class="plate"><img src="assets/d1.jpg" alt="Sauce graine"></div>
+  <div class="txt"><div class="num"><span>01</span>MENU</div>
+   <h2>Sauce graine</h2>
+   <p class="desc">Patte de bœuf &amp; poisson fumé<br>servie avec <em>foutou</em> ou <em>riz</em></p>
+   <div class="price"><b>2 000<small>F</small></b><span class="sep">ou</span><b>3 000<small>F</small></b></div></div>
+ </div>
+ <div class="row r">
+  <div class="plate"><img src="assets/d2.jpg" alt="Soupe de poulet"></div>
+  <div class="txt"><div class="num"><span>02</span>MENU</div>
+   <h2>Soupe de poulet</h2>
+   <p class="desc">Bouillon parfumé, piment frais<br>servie avec <em>attiéké</em> ou <em>riz</em></p>
+   <div class="price"><b>2 000<small>F</small></b></div></div>
+ </div>
+ <div class="row">
+  <div class="plate"><img src="assets/d3.jpg" alt="Soupe de cabri"></div>
+  <div class="txt"><div class="num"><span>03</span>MENU</div>
+   <h2>Soupe de cabri</h2>
+   <p class="desc">Viande de cabri mijotée<br>servie avec <em>attiéké</em> ou <em>riz</em></p>
+   <div class="price"><b>3 500<small>F</small></b></div></div>
+ </div>
+</section>
+<footer>
+ <div class="rule"></div>
+ <div class="info">
+  <div><span class="k">NOUS TROUVER</span><span class="v">Angré Nouveau CHU<br>Carrefour de la base CIE</span></div>
+  <div class="vr"></div>
+  <div><span class="k">COMMANDES</span><span class="tel">+225 01 72 XX XX XX</span></div>
+ </div>
+ <p class="tag">Chez <b>Golden Sky</b>, chaque plat est une expérience.</p>
+</footer>
+<div class="grain"></div>
+</div></body></html>
