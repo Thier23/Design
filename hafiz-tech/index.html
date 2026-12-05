@@ -69,7 +69,7 @@ const DEF=[
  {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1650000],['512 Go',1800000],['1 To',2400000]],cols:[['Blanc étoile','#ECEBE6'],['Ciel nocturne','#2B3A55']]}
 ];
 let S=JSON.parse(JSON.stringify(DEF)),cur=0;
-try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v5'));if(Array.isArray(s)&&s.length===5)S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v6'));if(Array.isArray(s)&&s.length===5)S=s}catch(e){}
 const photos=[null,null,null,null,null];
 const img={};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
@@ -178,22 +178,29 @@ function poster(d,photo){
  c.drawImage(img.logo,56,4);
  // titre
  const X1=1040,W=470,cx=X1-W/2;let y=44;c.textAlign='right';c.textBaseline='alphabetic';
- let s1=fit(c,d.l1,W,134,800);y+=s1*.8;c.save();c.shadowColor='rgba(0,0,40,.35)';c.shadowBlur=14;c.shadowOffsetY=4;
+ let s1=fit(c,d.l1,W,118,800);y+=s1*.8;c.save();c.shadowColor='rgba(0,0,40,.35)';c.shadowBlur=14;c.shadowOffsetY=4;
  c.fillStyle='#fff';c.fillText(d.l1,X1,y);
- if(d.l2){let s2=fit(c,d.l2,W,150,800);y+=s2*.9;c.fillStyle='#29C2FF';c.fillText(d.l2,X1,y)}
+ if(d.l2){let s2=fit(c,d.l2,W,124,800);y+=s2*.9;c.fillStyle='#29C2FF';c.fillText(d.l2,X1,y)}
  c.restore();
  // pastille
  if(d.pill){c.font='700 22px Jost';const pw=c.measureText(d.pill).width+36;y+=20;c.fillStyle='#fff';rr(c,X1-pw,y,pw,40,20);c.fill();
   c.fillStyle='#184894';c.textAlign='center';c.fillText(d.pill,X1-pw/2,y+28);y+=40}
- // prix : tuiles
- const n=d.prices.length,gap=10,tw=(W-gap*(n-1))/n,th=112;y+=26;
- d.prices.forEach(([cap,p],i)=>{const tx=X1-W+i*(tw+gap);
-  c.save();c.shadowColor='rgba(0,10,50,.4)';c.shadowBlur=20;c.shadowOffsetY=8;c.fillStyle='#fff';rr(c,tx,y,tw,th,14);c.fill();c.restore();
-  c.save();rr(c,tx,y,tw,th,14);c.clip();c.fillStyle='#26AAE2';c.fillRect(tx,y,tw,36);c.restore();
-  c.textAlign='center';c.fillStyle='#fff';c.font='700 20px Jost';c.fillText(cap,tx+tw/2,y+26);
-  const ps=fit(c,fmt(p),tw-18,40,800);c.fillStyle='#0E2A5E';c.fillText(fmt(p),tx+tw/2,y+80);
-  c.font='600 14px Jost';c.fillStyle='#26AAE2';c.fillText('FCFA',tx+tw/2,y+100)});
- y+=th;
+ // prix : bloc « à partir de » + grille des capacités
+ {const P=d.prices,min=P.reduce((m,p)=>Math.min(m,+p[1]),Infinity),px=X1-W,pad=24,rh=40,ph=150+P.length*rh;y+=24;
+  c.save();c.shadowColor='rgba(0,10,40,.45)';c.shadowBlur=28;c.shadowOffsetY=12;c.fillStyle='rgba(6,24,68,.62)';rr(c,px,y,W,ph,20);c.fill();c.restore();
+  c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=1.5;rr(c,px+.75,y+.75,W-1.5,ph-1.5,20);c.stroke();
+  c.fillStyle='#26AAE2';rr(c,px,y+22,5,96,3);c.fill();
+  c.textAlign='left';c.fillStyle='rgba(255,255,255,.75)';c.font='600 20px Jost';c.fillText('À partir de',px+pad,y+44);
+  c.font='800 88px "Roboto Condensed"';c.fillStyle='#fff';const big=fmt(min);c.fillText(big,px+pad-3,y+122);
+  const bw=c.measureText(big).width;c.font='700 26px Jost';c.fillStyle='#29C2FF';c.fillText('FCFA',px+pad+bw+10,y+120);
+  c.fillStyle='rgba(255,255,255,.22)';c.fillRect(px+pad,y+142,W-2*pad,1.5);
+  P.forEach(([cap,p],i)=>{const by=y+142+rh*i+29;
+   c.textAlign='left';c.font='600 22px Jost';c.fillStyle='#9FE0FF';c.fillText(cap,px+pad,by);
+   c.textAlign='right';c.font='600 16px Jost';c.fillStyle='rgba(255,255,255,.7)';c.fillText('FCFA',X1-pad,by);const fw=c.measureText('FCFA').width;
+   c.font='700 30px "Roboto Condensed"';c.fillStyle='#fff';c.fillText(fmt(p),X1-pad-fw-8,by+1);
+   const lw=c.measureText(fmt(p)).width;c.font='600 22px Jost';const cw=c.measureText(cap).width;
+   c.strokeStyle='rgba(255,255,255,.28)';c.setLineDash([2,6]);c.lineWidth=2;c.beginPath();c.moveTo(px+pad+cw+14,by-7);c.lineTo(X1-pad-fw-lw-22,by-7);c.stroke();c.setLineDash([])});
+  y+=ph}
  // coloris : pastilles
  const cs=d.cols.slice(0,5);
  if(cs.length){c.font='600 17px Jost';const lab='Coloris :',lw=c.measureText(lab).width+12;
