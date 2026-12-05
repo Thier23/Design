@@ -59,18 +59,19 @@ button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
 
 <script>
 {
-const ASSET={logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%',qfb:'data:image/png;base64,%%QRFB%%',qwa:'data:image/png;base64,%%QRWA%%',hero:'data:image/png;base64,%%HERO%%',strip:'data:image/png;base64,%%STRIP%%'};
+const ASSET={logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%',qfb:'data:image/png;base64,%%QRFB%%',qwa:'data:image/png;base64,%%QRWA%%',hero_pro:'data:image/png;base64,%%HERO%%',strip_pro:'data:image/png;base64,%%STRIP%%',hero_i11:'data:image/png;base64,%%HERO11%%',strip_i11:'data:image/png;base64,%%STRIP11%%'};
 const PRO=[['Noir','#2B2B2F'],['Argent','#E2E3E1'],['Glacier','#A8C4E0'],['Bordeaux','#7A2638']];
 const DEF=[
- {name:'Affiche 1',l1:'iPhone 18',l2:'Série',pill:'Version SIM',kind:'phone',prices:[['256 Go',950000],['512 Go',1150000],['1 To',1450000]],cols:[...PRO],hero:1},
- {name:'Affiche 2',l1:'iPhone 18',l2:'Série',pill:'Version eSIM',kind:'phone',prices:[['256 Go',970000],['512 Go',1100000],['1 To',1400000]],cols:[...PRO],hero:1},
- {name:'Affiche 3',l1:'iPhone 18',l2:'Pro Max',pill:'Version SIM',kind:'phone',prices:[['256 Go',1150000],['512 Go',1250000],['1 To',1550000]],cols:[...PRO],hero:1},
- {name:'Affiche 4',l1:'iPhone 18',l2:'Pro Max',pill:'Version eSIM',kind:'phone',prices:[['256 Go',1100000],['512 Go',1200000],['1 To',1500000]],cols:[...PRO],hero:1},
+ {name:'Affiche 1',l1:'iPhone 18',l2:'Série',pill:'Version SIM',kind:'phone',prices:[['256 Go',950000],['512 Go',1150000],['1 To',1450000]],cols:[...PRO],hero:'pro'},
+ {name:'Affiche 2',l1:'iPhone 18',l2:'Série',pill:'Version eSIM',kind:'phone',prices:[['256 Go',970000],['512 Go',1100000],['1 To',1400000]],cols:[...PRO],hero:'pro'},
+ {name:'Affiche 3',l1:'iPhone 18',l2:'Pro Max',pill:'Version SIM',kind:'phone',prices:[['256 Go',1150000],['512 Go',1250000],['1 To',1550000]],cols:[...PRO],hero:'pro'},
+ {name:'Affiche 4',l1:'iPhone 18',l2:'Pro Max',pill:'Version eSIM',kind:'phone',prices:[['256 Go',1100000],['512 Go',1200000],['1 To',1500000]],cols:[...PRO],hero:'pro'},
+ {name:'Affiche 6',l1:'iPhone 11',l2:'Série',pill:'',kind:'phone',prices:[],cols:[['Noir','#2A2B2C'],['Blanc','#F4F2EC'],['Rouge','#C41230'],['Jaune','#FFE27A'],['Vert','#B6E3CF'],['Mauve','#CFC6E6']],hero:'i11',glow:'#7FD3FF'},
  {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1650000],['512 Go',1800000],['1 To',2400000]],cols:[['Blanc étoile','#ECEBE6'],['Ciel nocturne','#2B3A55']]}
 ];
 let S=JSON.parse(JSON.stringify(DEF)),cur=0;
-try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v9'));if(Array.isArray(s)&&s.length===5)S=s}catch(e){}
-const photos=[null,null,null,null,null];
+try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v10'));if(Array.isArray(s)&&s.length===DEF.length)S=s}catch(e){}
+const photos=DEF.map(()=>null);
 const img={};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
 
@@ -146,7 +147,7 @@ const TF=(w,s)=>`${w} condensed ${s}px Archivo, "Roboto Condensed", sans-serif`;
 function fit(c,t,max,size,font){c.font=TF(font,size);while(c.measureText(t).width>max&&size>30){size-=2;c.font=TF(font,size)}return size}
 function poster(d,photo,S=2){
  const cv=document.createElement('canvas');cv.width=cv.height=1080*S;const c=cv.getContext('2d');c.scale(S,S);c.imageSmoothingQuality='high';
- const col=d.hero?'#7A2638':(d.cols[0]||['','#888'])[1];
+ const col=d.glow||(d.hero?'#7A2638':0)||(d.cols[0]||['','#888'])[1];
  // fond gauche + filigrane
  let g=c.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#E9E9E9');g.addColorStop(1,'#D9D9D9');c.fillStyle=g;c.fillRect(0,0,522,1080);
  c.save();c.globalAlpha=.04;c.filter='grayscale(1)';
@@ -165,8 +166,8 @@ function poster(d,photo,S=2){
  g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(0,10,30,.45)');g.addColorStop(1,'rgba(0,10,30,0)');
  c.save();c.translate(345,852);c.scale(240,24);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore();
  // produit
- if(!photo&&d.hero)photo=img.hero;
- if(photo){const s=Math.min(560/photo.width,730/photo.height);const w=photo.width*s,h=photo.height*s;c.save();c.translate(345,858);c.rotate(-.05);c.shadowColor='rgba(0,20,60,.45)';c.shadowBlur=50;c.shadowOffsetY=24;c.drawImage(photo,-w/2,-h,w,h);c.restore()}
+ if(!photo&&d.hero)photo=img['hero_'+d.hero];
+ if(photo){const s=Math.min(470/photo.width,730/photo.height);const w=photo.width*s,h=photo.height*s;c.save();c.translate(photo.width/photo.height>.7?300:345,858);c.rotate(-.05);c.shadowColor='rgba(0,20,60,.45)';c.shadowBlur=50;c.shadowOffsetY=24;c.drawImage(photo,-w/2,-h,w,h);c.restore()}
  else if(d.kind==='fold'){
   place(c,48,270,-.06,()=>front(c,400,450,col,true));
   place(c,345,215,.08,()=>back(c,235,520,col));
@@ -192,20 +193,20 @@ function poster(d,photo,S=2){
   c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=1.5;rr(c,px+.75,y+.75,W-1.5,ph-1.5,20);c.stroke();
   c.fillStyle='#26AAE2';rr(c,px,y+22,6,94,3);c.fill();
   c.textAlign='left';c.fillStyle='rgba(255,255,255,.75)';c.font='600 24px Jost';c.fillText('À partir de',px+pad,y+46);
-  const big=fmt(min);fit(c,big,W-2*pad-110,92,800);c.fillStyle='#fff';c.fillText(big,px+pad-3,y+120);
-  const bw=c.measureText(big).width;c.font='700 30px Jost';c.fillStyle='#29C2FF';c.fillText('FCFA',px+pad+bw+12,y+118);
+  const big=isFinite(min)&&min>0?fmt(min):'Prix sur demande';fit(c,big,W-2*pad-110,92,800);c.fillStyle='#fff';c.fillText(big,px+pad-3,y+120);
+  const bw=c.measureText(big).width;if(isFinite(min)&&min>0){c.font='700 30px Jost';c.fillStyle='#29C2FF';c.fillText('FCFA',px+pad+bw+12,y+118)}
   y+=ph}
  // coloris (liste verticale) + QR à droite
- const cs=d.cols.slice(0,5),rt=y+24;
+ const cs=d.cols.slice(0,6),rt=y+24;
  {c.textAlign='left';c.save();c.shadowColor='rgba(0,0,40,.5)';c.shadowBlur=6;c.fillStyle='#fff';c.font='700 22px Jost';c.fillText('Coloris',X1-W,rt+22);c.restore();c.fillStyle='#29C2FF';c.fillRect(X1-W,rt+32,40,3);
-  const step=Math.min(42,150/Math.max(cs.length,1));
-  cs.forEach(([nm,hx],i)=>{const ty=rt+66+i*step;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=6;c.fillStyle=hx;c.beginPath();c.arc(X1-W+14,ty-9,14,0,7);c.fill();c.restore();
-   c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();c.arc(X1-W+14,ty-9,14,0,7);c.stroke();
-   c.fillStyle='#fff';c.font='700 25px Jost';c.fillText(nm,X1-W+38,ty)})}
+  const many=cs.length>4,step=many?27:42,R=many?11:14,fs=many?21:25;
+  cs.forEach(([nm,hx],i)=>{const ty=rt+(many?60:66)+i*step;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=6;c.fillStyle=hx;c.beginPath();c.arc(X1-W+14,ty-(many?7:9),R,0,7);c.fill();c.restore();
+   c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();c.arc(X1-W+14,ty-(many?7:9),R,0,7);c.stroke();
+   c.fillStyle='#fff';c.font=`700 ${fs}px Jost`;c.fillText(nm,X1-W+(many?32:38),ty)})}
  const qy=rt;[[img.fb,img.qfb,X1-272,'Facebook'],[img.wa,img.qwa,X1-128,'WhatsApp']].forEach(([q,qq,qx,lb])=>{c.save();c.shadowColor='rgba(0,10,50,.35)';c.shadowBlur=14;c.shadowOffsetY=5;c.fillStyle='#fff';rr(c,qx+1,qy+33,124,124,10);c.fill();c.restore();c.drawImage(q,0,0,126,34,qx,qy,126,34);c.imageSmoothingEnabled=false;c.drawImage(qq,qx+7,qy+39,112,112);c.imageSmoothingEnabled=true;c.textAlign='center';c.fillStyle='#fff';c.font='700 19px Jost';c.fillText(lb,qx+63,qy+182)});
- const SW=500,SH=SW*img.strip.height/img.strip.width,top=Math.max(qy+196,1080-SH*.92);
+ const SW=500,SH=SW*img.strip_pro.height/img.strip_pro.width,top=Math.max(qy+196,1080-SH*.92);
  // gamme en bas, à fond perdu
- if(d.hero){const sw=SW,sh=SH;c.save();c.shadowColor='rgba(0,10,50,.5)';c.shadowBlur=30;c.shadowOffsetY=-6;c.drawImage(img.strip,X1+20-sw,top,sw,sh);c.restore()}
+ if(d.hero){const st=img['strip_'+d.hero],sw=SW,sh=sw*st.height/st.width;c.save();c.shadowColor='rgba(0,10,50,.5)';c.shadowBlur=30;c.shadowOffsetY=-6;c.drawImage(st,X1+20-sw,top,sw,sh);c.restore()}
  else{const ph=1080-top+40,pw=ph*.485,slot=W/cs.length;cs.forEach(([nm,hx],i)=>place(c,X1-W+slot*i+slot/2-pw/2,top,0,()=>back(c,pw,ph,hx,true)))}
  // contact
  c.fillStyle='#26AAE2';c.fillRect(0,1046,522,34);
@@ -238,7 +239,7 @@ $('photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=URL
 $('nophoto').onclick=()=>{photos[cur]=null;$('photo').value='';render(cur)};
 window.renderAll=()=>S.map((d,i)=>poster(d,photos[i]));
 (async()=>{
- [img.logo,img.fb,img.wa,img.hero,img.strip,img.qfb,img.qwa]=await Promise.all([ASSET.logo,ASSET.fb,ASSET.wa,ASSET.hero,ASSET.strip,ASSET.qfb,ASSET.qwa].map(load));
+ await Promise.all(Object.entries(ASSET).map(async([k,v])=>{img[k]=await load(v)}));
  try{await Promise.all(['800 condensed 100px Archivo','900 condensed 100px Archivo','800 100px "Roboto Condensed"','700 100px "Roboto Condensed"','700 20px Jost','600 20px Jost'].map(f=>document.fonts.load(f)))}catch(e){}
  gallery();S.forEach((_,i)=>render(i));pick(0);window.ready=true;
 })();
