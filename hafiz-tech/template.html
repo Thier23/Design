@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hafiz-Tech · Affiches</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Roboto+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Jost:wght@500;600;700&family=Roboto+Condensed:wght@700;800&display=swap">
 <style>
 /* VOICE: atelier de vitrine, direct, commerçant
    IDEA: la planche d'affiches prêtes à poster, comme un tirage de série
@@ -59,7 +59,7 @@ button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
 
 <script>
 {
-const ASSET={logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%',hero:'data:image/png;base64,%%HERO%%',strip:'data:image/png;base64,%%STRIP%%'};
+const ASSET={logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%',qfb:'data:image/png;base64,%%QRFB%%',qwa:'data:image/png;base64,%%QRWA%%',hero:'data:image/png;base64,%%HERO%%',strip:'data:image/png;base64,%%STRIP%%'};
 const PRO=[['Noir','#2B2B2F'],['Argent','#E2E3E1'],['Glacier','#A8C4E0'],['Bordeaux','#7A2638']];
 const DEF=[
  {name:'Affiche 1',l1:'iPhone 18',l2:'Série',pill:'Version SIM',kind:'phone',prices:[['256 Go',950000],['512 Go',1150000],['1 To',1450000]],cols:[...PRO],hero:1},
@@ -142,9 +142,10 @@ function place(c,x,y,a,fn){c.save();c.translate(x,y);c.rotate(a);fn();c.restore(
 
 /* ---------- affiche ---------- */
 const fmt=n=>String(n).replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-function fit(c,t,max,size,font){c.font=`${font} ${size}px "Roboto Condensed"`;while(c.measureText(t).width>max&&size>30){size-=2;c.font=`${font} ${size}px "Roboto Condensed"`}return size}
-function poster(d,photo){
- const cv=document.createElement('canvas');cv.width=cv.height=1080;const c=cv.getContext('2d');
+const TF=(w,s)=>`${w} condensed ${s}px Archivo, "Roboto Condensed", sans-serif`;
+function fit(c,t,max,size,font){c.font=TF(font,size);while(c.measureText(t).width>max&&size>30){size-=2;c.font=TF(font,size)}return size}
+function poster(d,photo,S=2){
+ const cv=document.createElement('canvas');cv.width=cv.height=1080*S;const c=cv.getContext('2d');c.scale(S,S);c.imageSmoothingQuality='high';
  const col=d.hero?'#7A2638':(d.cols[0]||['','#888'])[1];
  // fond gauche + filigrane
  let g=c.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#E9E9E9');g.addColorStop(1,'#D9D9D9');c.fillStyle=g;c.fillRect(0,0,522,1080);
@@ -201,7 +202,7 @@ function poster(d,photo){
   cs.forEach(([nm,hx],i)=>{const ty=rt+66+i*step;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=6;c.fillStyle=hx;c.beginPath();c.arc(X1-W+14,ty-9,14,0,7);c.fill();c.restore();
    c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();c.arc(X1-W+14,ty-9,14,0,7);c.stroke();
    c.fillStyle='#fff';c.font='700 25px Jost';c.fillText(nm,X1-W+38,ty)})}
- const qy=rt;[[img.fb,X1-272,'Facebook'],[img.wa,X1-128,'WhatsApp']].forEach(([q,qx,lb])=>{c.save();c.shadowColor='rgba(0,10,50,.35)';c.shadowBlur=14;c.shadowOffsetY=5;c.fillStyle='#fff';rr(c,qx+1,qy+33,124,124,10);c.fill();c.restore();c.drawImage(q,qx,qy);c.textAlign='center';c.fillStyle='#fff';c.font='700 19px Jost';c.fillText(lb,qx+63,qy+182)});
+ const qy=rt;[[img.fb,img.qfb,X1-272,'Facebook'],[img.wa,img.qwa,X1-128,'WhatsApp']].forEach(([q,qq,qx,lb])=>{c.save();c.shadowColor='rgba(0,10,50,.35)';c.shadowBlur=14;c.shadowOffsetY=5;c.fillStyle='#fff';rr(c,qx+1,qy+33,124,124,10);c.fill();c.restore();c.drawImage(q,0,0,126,34,qx,qy,126,34);c.imageSmoothingEnabled=false;c.drawImage(qq,qx+7,qy+39,112,112);c.imageSmoothingEnabled=true;c.textAlign='center';c.fillStyle='#fff';c.font='700 19px Jost';c.fillText(lb,qx+63,qy+182)});
  const SW=500,SH=SW*img.strip.height/img.strip.width,top=Math.max(qy+196,1080-SH*.92);
  // gamme en bas, à fond perdu
  if(d.hero){const sw=SW,sh=SH;c.save();c.shadowColor='rgba(0,10,50,.5)';c.shadowBlur=30;c.shadowOffsetY=-6;c.drawImage(img.strip,X1+20-sw,top,sw,sh);c.restore()}
@@ -237,8 +238,8 @@ $('photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=URL
 $('nophoto').onclick=()=>{photos[cur]=null;$('photo').value='';render(cur)};
 window.renderAll=()=>S.map((d,i)=>poster(d,photos[i]));
 (async()=>{
- [img.logo,img.fb,img.wa,img.hero,img.strip]=await Promise.all([ASSET.logo,ASSET.fb,ASSET.wa,ASSET.hero,ASSET.strip].map(load));
- try{await Promise.all(['800 100px "Roboto Condensed"','700 100px "Roboto Condensed"','700 20px Jost','600 20px Jost'].map(f=>document.fonts.load(f)))}catch(e){}
+ [img.logo,img.fb,img.wa,img.hero,img.strip,img.qfb,img.qwa]=await Promise.all([ASSET.logo,ASSET.fb,ASSET.wa,ASSET.hero,ASSET.strip,ASSET.qfb,ASSET.qwa].map(load));
+ try{await Promise.all(['800 condensed 100px Archivo','900 condensed 100px Archivo','800 100px "Roboto Condensed"','700 100px "Roboto Condensed"','700 20px Jost','600 20px Jost'].map(f=>document.fonts.load(f)))}catch(e){}
  gallery();S.forEach((_,i)=>render(i));pick(0);window.ready=true;
 })();
 }
