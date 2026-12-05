@@ -66,12 +66,12 @@ const DEF=[
  {name:'Affiche 2',l1:'iPhone 18',l2:'Série',pill:'Version eSIM',kind:'phone',prices:[['256 Go',970000],['512 Go',1100000],['1 To',1400000]],cols:[...PRO],hero:'pro'},
  {name:'Affiche 3',l1:'iPhone 18',l2:'Pro Max',pill:'Version SIM',kind:'phone',prices:[['256 Go',1150000],['512 Go',1250000],['1 To',1550000]],cols:[...PRO],hero:'pro'},
  {name:'Affiche 4',l1:'iPhone 18',l2:'Pro Max',pill:'Version eSIM',kind:'phone',prices:[['256 Go',1100000],['512 Go',1200000],['1 To',1500000]],cols:[...PRO],hero:'pro'},
- {name:'Affiche 6',l1:'iPhone 11',l2:'Série',pill:'',kind:'phone',prices:[['64 Go',120000]],cols:[['Noir','#2A2B2C'],['Blanc','#F4F2EC'],['Rouge','#C41230'],['Jaune','#FFE27A'],['Vert','#B6E3CF'],['Mauve','#CFC6E6']],hero:'i11',glow:'#7FD3FF'},
+ {name:'Affiche 6',l1:'iPhone 11',l2:'Série',pill:'',kind:'phone',prices:[['64 Go',120000]],cols:[['Noir','#2A2B2C'],['Blanc','#F4F2EC'],['Rouge','#C41230'],['Jaune','#FFE27A'],['Vert','#B6E3CF'],['Mauve','#CFC6E6']],hero:'i11',glow:'#7FD3FF',stripW:460},
  {name:'Affiche 7',l1:'iPhone 12',l2:'Série',pill:'',kind:'phone',prices:[['64 Go',140000]],cols:[['Noir','#1F2023'],['Blanc','#F4F2EC'],['Rouge','#D8232A'],['Vert','#C9EBD6'],['Bleu','#1F4E79'],['Mauve','#B7A8E6']],hero:'i12',glow:'#A98BFF',tilt:-.12,stripW:410},
  {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1650000],['512 Go',1800000],['1 To',2400000]],cols:[['Blanc étoile','#ECEBE6'],['Ciel nocturne','#2B3A55']]}
 ];
 let S=JSON.parse(JSON.stringify(DEF)),cur=0;
-try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v13'));if(Array.isArray(s)&&s.length===DEF.length)S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v14'));if(Array.isArray(s)&&s.length===DEF.length)S=s}catch(e){}
 const photos=DEF.map(()=>null);
 const img={};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
