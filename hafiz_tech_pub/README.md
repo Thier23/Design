@@ -96,7 +96,7 @@ python3 scripts/logo.py                                # calques du logo
 python3 scripts/case_logo.py clean3.mkv clean4.mkv   # logo imprimé sur les coques
 python3 scripts/rebrand.py clean4.mkv clean5.mkv     # emballages : effacement + impression HAFIZ-TECH
 python3 scripts/comp.py out.mp4 [--textless] [--scale 0.5]
-python3 scripts/music.py 49.1 0   # pop-rock && python3 scripts/sfx.py
+python3 scripts/music.py 49.1 0 && python3 scripts/sfx.py   # musique pop-rock + sound design
 ffmpeg -i mix_raw.wav -af loudnorm=I=-14:TP=-1:LRA=9 mix.wav
 ```
 Les chemins de travail sont en tête de chaque script (`WK`) et sont à adapter.
