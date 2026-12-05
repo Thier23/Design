@@ -59,17 +59,17 @@ button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
 
 <script>
 {
-const ASSET={logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%'};
-const PRO=[['Bordeaux','#7A2638'],['Glacier','#A8C4E0'],['Argent','#E2E3E1'],['Noir','#2B2B2F']];
+const ASSET={logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%',hero:'data:image/png;base64,%%HERO%%',strip:'data:image/png;base64,%%STRIP%%'};
+const PRO=[['Noir','#2B2B2F'],['Argent','#E2E3E1'],['Glacier','#A8C4E0'],['Bordeaux','#7A2638']];
 const DEF=[
- {name:'Affiche 1',l1:'iPhone 18',l2:'Pro',pill:'Version SIM',kind:'phone',prices:[['256 Go',950000],['512 Go',1150000],['1 To',1450000]],cols:[...PRO]},
- {name:'Affiche 2',l1:'iPhone 18',l2:'Pro',pill:'Version eSIM',kind:'phone',prices:[['256 Go',900000],['512 Go',1100000],['1 To',1400000]],cols:[PRO[1],PRO[0],PRO[2],PRO[3]]},
- {name:'Affiche 3',l1:'iPhone 18',l2:'Pro Max',pill:'Version SIM',kind:'phone',prices:[['256 Go',1150000],['512 Go',1250000],['1 To',1550000]],cols:[PRO[3],PRO[0],PRO[1],PRO[2]]},
- {name:'Affiche 4',l1:'iPhone 18',l2:'Pro Max',pill:'Version eSIM',kind:'phone',prices:[['256 Go',1100000],['512 Go',1200000],['1 To',1500000]],cols:[PRO[2],PRO[0],PRO[1],PRO[3]]},
+ {name:'Affiche 1',l1:'iPhone 18',l2:'Pro',pill:'Version SIM',kind:'phone',prices:[['256 Go',950000],['512 Go',1150000],['1 To',1450000]],cols:[...PRO],hero:1},
+ {name:'Affiche 2',l1:'iPhone 18',l2:'Pro',pill:'Version eSIM',kind:'phone',prices:[['256 Go',900000],['512 Go',1100000],['1 To',1400000]],cols:[...PRO],hero:1},
+ {name:'Affiche 3',l1:'iPhone 18',l2:'Pro Max',pill:'Version SIM',kind:'phone',prices:[['256 Go',1150000],['512 Go',1250000],['1 To',1550000]],cols:[...PRO],hero:1},
+ {name:'Affiche 4',l1:'iPhone 18',l2:'Pro Max',pill:'Version eSIM',kind:'phone',prices:[['256 Go',1100000],['512 Go',1200000],['1 To',1500000]],cols:[...PRO],hero:1},
  {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1650000],['512 Go',1800000],['1 To',2400000]],cols:[['Blanc étoile','#ECEBE6'],['Ciel nocturne','#2B3A55']]}
 ];
 let S=JSON.parse(JSON.stringify(DEF)),cur=0;
-try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v2'));if(Array.isArray(s)&&s.length===5)S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v4'));if(Array.isArray(s)&&s.length===5)S=s}catch(e){}
 const photos=[null,null,null,null,null];
 const img={};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
@@ -145,7 +145,7 @@ const fmt=n=>String(n).replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 function fit(c,t,max,size,font){c.font=`${font} ${size}px "Roboto Condensed"`;while(c.measureText(t).width>max&&size>30){size-=2;c.font=`${font} ${size}px "Roboto Condensed"`}return size}
 function poster(d,photo){
  const cv=document.createElement('canvas');cv.width=cv.height=1080;const c=cv.getContext('2d');
- const col=(d.cols[0]||['','#888'])[1];
+ const col=d.hero?'#7A2638':(d.cols[0]||['','#888'])[1];
  // fond gauche + filigrane
  let g=c.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#E9E9E9');g.addColorStop(1,'#D9D9D9');c.fillStyle=g;c.fillRect(0,0,522,1080);
  c.save();c.globalAlpha=.04;c.filter='grayscale(1)';
@@ -165,7 +165,8 @@ function poster(d,photo){
  g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(0,10,30,.45)');g.addColorStop(1,'rgba(0,10,30,0)');
  c.save();c.translate(330,842);c.scale(250,24);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore();
  // produit
- if(photo){const s=Math.min(540/photo.width,690/photo.height);const w=photo.width*s,h=photo.height*s;c.save();c.shadowColor='rgba(0,20,60,.4)';c.shadowBlur=50;c.shadowOffsetY=24;c.drawImage(photo,325-w/2,845-h,w,h);c.restore()}
+ if(!photo&&d.hero)photo=img.hero;
+ if(photo){const s=Math.min(520/photo.width,700/photo.height);const w=photo.width*s,h=photo.height*s;c.save();c.shadowColor='rgba(0,20,60,.4)';c.shadowBlur=50;c.shadowOffsetY=24;c.drawImage(photo,352-w/2,848-h,w,h);c.restore()}
  else if(d.kind==='fold'){
   place(c,48,270,-.06,()=>front(c,400,450,col,true));
   place(c,345,215,.08,()=>back(c,235,520,col));
@@ -195,7 +196,12 @@ function poster(d,photo){
   c.font='800 40px "Roboto Condensed"';c.fillStyle='#0E2A5E';c.fillText(fmt(p),X1-28-fw,ry+rh/2+14)});
  y+=ch;
  // coloris
- const cs=d.cols.slice(0,5);if(cs.length&&y<690){
+ const cs=d.cols.slice(0,5);
+ if(d.hero&&cs.length){const sh=Math.min(230,820-y-40),sw=sh*img.strip.width/img.strip.height,cx=X1-W/2;
+  c.save();c.shadowColor='rgba(0,10,50,.45)';c.shadowBlur=22;c.shadowOffsetY=10;c.drawImage(img.strip,cx-sw/2,y+18,sw,sh);c.restore();
+  c.font='600 16px Jost';const items=cs.map(([nm,hx])=>[nm,hx,c.measureText(nm).width+30]),tot=items.reduce((a,b)=>a+b[2],0)+(items.length-1)*14;let x=cx-tot/2;const ty=y+18+sh+30;
+  items.forEach(([nm,hx,w])=>{c.fillStyle=hx;c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(x+9,ty-6,9,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.textAlign='left';c.fillText(nm,x+24,ty);x+=w+14})}
+ else if(cs.length&&y<690){
   c.textAlign='left';c.fillStyle='#fff';c.font='600 20px Jost';c.fillText(cs.length>1?'Coloris disponibles':'Coloris',X1-W,y+40);
   const top=y+56,ph=Math.min(140,850-top-30),pw=ph*(d.kind==='fold'?.45:.485),slot=W/cs.length;
   cs.forEach(([nm,hx],i)=>{const cx=X1-W+slot*i+slot/2;place(c,cx-pw/2,top,0,()=>back(c,pw,ph,hx,true));
@@ -233,7 +239,7 @@ $('photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=URL
 $('nophoto').onclick=()=>{photos[cur]=null;$('photo').value='';render(cur)};
 window.renderAll=()=>S.map((d,i)=>poster(d,photos[i]));
 (async()=>{
- [img.logo,img.fb,img.wa]=await Promise.all([load(ASSET.logo),load(ASSET.fb),load(ASSET.wa)]);
+ [img.logo,img.fb,img.wa,img.hero,img.strip]=await Promise.all([ASSET.logo,ASSET.fb,ASSET.wa,ASSET.hero,ASSET.strip].map(load));
  try{await Promise.all(['800 100px "Roboto Condensed"','700 100px "Roboto Condensed"','700 20px Jost','600 20px Jost'].map(f=>document.fonts.load(f)))}catch(e){}
  gallery();S.forEach((_,i)=>render(i));pick(0);window.ready=true;
 })();
