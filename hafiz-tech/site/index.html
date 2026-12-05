@@ -21,10 +21,10 @@ figcaption{display:flex;justify-content:space-between;gap:8px;padding:8px 4px 2p
 </style>
 </head>
 <body>
-<header><h1>Hafiz-Tech · iPhone par série</h1><p>13 affiches 4961 × 4961 px (format de l'export original), montées sur le fichier source « AFFICHE IPHONE ».</p></header>
+<header><h1>Hafiz-Tech · iPhone par série</h1><p>15 affiches 4961 × 4961 px (format de l'export original), montées sur le fichier source « AFFICHE IPHONE ».</p></header>
 <main class="grid" id="g"></main>
 <script>
-const PLATE=Object.fromEntries(['01_iphone_xr','02_iphone_11','03_iphone_12','04_iphone_13','05_iphone_14','06_iphone_15','07_iphone_16','08_iphone_17','09_iphone_17_pro','10_iphone_17_pro_max','11_iphone_17_air','12_iphone_18','13_iphone_duo'].map(k=>[k,'plates/'+k+'.jpg']));
+const PLATE=Object.fromEntries(['01_iphone_xr','02_iphone_11','03_iphone_12','04_iphone_13','05_iphone_14','06_iphone_15','07_iphone_16','08_iphone_17','09_iphone_17_pro','10_iphone_17_pro_max','11_iphone_17_air','12_iphone_18','13_iphone_duo','14_dji_pocket','15_tablettes'].map(k=>[k,'plates/'+k+'.jpg']));
 const DEF=[
  {f:'01_iphone_xr',t:'XR',models:['iPhone XR'],gb:['64 Go','256 Go'],price:100000},
  {f:'02_iphone_11',t:'11 Série',models:['11','11 Pro','11 Pro Max'],gb:['64 Go','256 Go'],price:110000},
@@ -38,6 +38,8 @@ const DEF=[
  {f:'10_iphone_17_pro_max',t:'17 Pro Max',models:['iPhone 17 Pro Max'],gb:['256 Go','512 Go','1 To'],price:600000},
  {f:'11_iphone_17_air',t:'17 Air',models:['iPhone 17 Air'],gb:['256 Go','512 Go'],price:450000},
  {f:'12_iphone_18',t:'18 Série',models:['iPhone 18'],gb:['256 Go','512 Go','1 To'],price:950000},
+ {f:'14_dji_pocket',big:'DJI',t:'Osmo Pocket 3',models:[],gb:[],sub:'Caméra à stabilisateur',noprice:1},
+ {f:'15_tablettes',big:'iPad',t:'toutes',t2:'les séries',models:[],gb:[],noprice:1},
  {f:'13_iphone_duo',t:'Duo',models:['iPhone Duo'],gb:[],sub:'Deux écrans',price:1550000},
 ];
 const img={};
@@ -59,8 +61,10 @@ function poster(d,PX=1080,type='image/png'){
  const X=815;c.textAlign='center';c.textBaseline='alphabetic';
  /* même corps et mêmes lignes de base que « toutes / les séries » (304 / 386) */
  const S0=98.6;
+ if(d.big){c.font=TF(900,fitSize(c,d.big,440,190,900));c.save();c.shadowColor='rgba(0,22,62,.85)';c.shadowBlur=8;c.shadowOffsetX=3;c.shadowOffsetY=5;c.fillStyle='#fff';c.fillText(d.big,X,200);c.restore();c.fillStyle='#fff';c.fillText(d.big,X,200)}
  cyanLine(c,d.t,X,304,fitSize(c,d.t,440,S0,800));
  let y=304;
+ if(d.t2){cyanLine(c,d.t2,X,386,fitSize(c,d.t2,440,S0,800));y=386}
  if(d.models.length>1){const mt=d.models.join(' · ');const s=fitSize(c,mt,440,34,700,'condensed');c.font=TF(700,s,'condensed');c.fillStyle='#fff';c.fillText(mt,X,y+44);y+=44}
  // capacités : pastilles blanches pleines, texte bleu
  if(d.sub){c.font='600 30px Jost';c.fillStyle='#fff';c.fillText(d.sub,X,y+44);y+=44}
@@ -74,7 +78,7 @@ function poster(d,PX=1080,type='image/png'){
   const base=Math.min(y+36+80,526);let x0=X-(wn+wu)/2;c.textAlign='left';
   c.save();c.shadowColor='rgba(0,22,62,.7)';c.shadowBlur=8;c.shadowOffsetX=2;c.shadowOffsetY=4;c.font=TF(900,86,'condensed');c.fillStyle='#fff';c.fillText(n,x0,base);c.restore();x0+=wn;
   c.save();c.shadowColor='rgba(0,22,62,.6)';c.shadowBlur=5;c.shadowOffsetY=2;c.font=TF(800,40,'condensed');c.fillStyle=CY;c.fillText(u,x0,base);c.restore();c.textAlign='center';
- } else {c.font='700 26px Jost';c.fillStyle='#ff6b6b';c.fillText('PRIX À CONFIRMER',X,y+60)}
+ } else if(!d.noprice){c.font='700 26px Jost';c.fillStyle='#ff6b6b';c.fillText('PRIX À CONFIRMER',X,y+60)}
  return cv.toDataURL(type,.92);
 }
 window.renderOne=i=>[DEF[i].f,poster(DEF[i],4961)];window.N=DEF.length;
