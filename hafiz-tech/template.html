@@ -71,10 +71,10 @@ const DEF=[
  {name:'Affiche 8',l1:'iPhone 13',l2:'Série',pill:'',kind:'phone',prices:[['128 Go',170000]],cols:[['Minuit','#1C2128'],['Lumière stellaire','#F2EEE6'],['Bleu','#276787'],['Rose','#F6D3D1'],['Rouge','#BF0013'],['Vert','#394C38']],hero:'i13',glow:'#4FB3FF',tilt:-.12,stripW:420},
  {name:'Affiche 9',l1:'iPhone 14',l2:'Série',pill:'',kind:'phone',prices:[['128 Go',200000]],cols:[['Minuit','#1E2126'],['Lumière stellaire','#F2EEE6'],['Bleu','#A7C1D9'],['Mauve','#C9B8D8'],['Jaune','#F9E479'],['Rouge','#BF0013']],hero:'i14',glow:'#8EC5FF',tilt:-.12,stripW:470},
  {name:'Affiche 10',l1:'iPhone 15',l2:'Pro',pill:'',kind:'phone',prices:[],cols:[['Titane noir','#3B3B3D'],['Titane blanc','#E8E6E1'],['Titane bleu','#3E4A5E'],['Titane naturel','#B8B1A5']],hero:'i15',glow:'#7FA6D6',tilt:-.12,stripW:440},
- {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1650000],['512 Go',1800000],['1 To',2400000]],cols:[['Blanc étoile','#ECEBE6'],['Ciel nocturne','#2B3A55']]}
+ {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1550000],['512 Go',1800000],['1 To',2400000]],cols:[['Blanc étoile','#ECEBE6'],['Ciel nocturne','#2B3A55']]}
 ];
 let S=JSON.parse(JSON.stringify(DEF)),cur=0;
-try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v17'));if(Array.isArray(s)&&s.length===DEF.length)S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v18'));if(Array.isArray(s)&&s.length===DEF.length)S=s}catch(e){}
 const photos=DEF.map(()=>null);
 const img={};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
