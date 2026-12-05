@@ -25,11 +25,11 @@ def logo_small(w, mono):
 
 # shots: (first, last, keyframe, logo centre x, centre y, logo width, case region x0,x1,y0,y1 at keyframe, mono)
 SHOTS = [
-    (1071, 1115, 1100, 316, 806, 150, 140, 470, 300, 850, True),    # blue
-    (1126, 1189, 1170, 304, 792, 146, 140, 465, 300, 830, True),    # plum
-    (1199, 1231, 1210, 300, 792, 150, 140, 480, 300, 830, False),   # frost grey: official colours
-    (1245, 1281, 1265, 300, 800, 150, 140, 480, 300, 846, False),   # frost grey, 2nd angle
-    (1301, 1364, 1340, 306, 774, 146, 150, 470, 300, 820, True),    # black
+    (1071, 1115, 1100, 316, 806, 124, 140, 470, 300, 850, True),    # blue
+    (1126, 1189, 1170, 304, 792, 120, 140, 465, 300, 830, True),    # plum
+    (1199, 1231, 1210, 300, 792, 124, 140, 480, 300, 830, False),   # frost grey: official colours
+    (1245, 1281, 1265, 300, 800, 124, 140, 480, 300, 846, False),   # frost grey, 2nd angle
+    (1301, 1364, 1340, 306, 774, 120, 150, 470, 300, 820, True),    # black
 ]
 lk = dict(winSize=(21, 21), maxLevel=3, criteria=(cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 30, 0.01))
 def feats(g, poly):

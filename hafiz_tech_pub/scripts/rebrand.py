@@ -18,13 +18,13 @@ def text_art(txt, h_px, col=(90,90,90)):
 INST=[
  # frames, key, tracking region, [(erase quad, print quad or None, art)]
  dict(a=982,b=1008,k=1000,reg=(90,520,130,900),
-      R=[(box(398,158,522,197), box(404,164,520,192), ('logo',False,'right')),
+      R=[(box(398,158,522,197), box(418,168,514,189), ('logo',False,'right')),
          (box(160,726,304,780), None, None)]),
  dict(a=361,b=376,k=365,reg=(40,560,300,820),
-      R=[(rq(230,564,284,62,31.3), rq(230,566,262,67,31.3), ('logo',False,'center')),
-         (rq(215,606,256,40,31.3), rq(222,610,230,20,31.3), ('text','LA TECHNOLOGIE À VOTRE PORTÉE','center'))]),
+      R=[(rq(230,564,304,74,31.3), rq(230,566,212,54,31.3), ('logo',False,'center')),
+         (rq(217,607,272,46,31.3), rq(226,607,190,16,31.3), ('text','LA TECHNOLOGIE À VOTRE PORTÉE','center'))]),
  dict(a=791,b=818,k=805,reg=(150,520,300,780),
-      R=[(rq(313,525,156,50,-12), rq(313,525,140,36,-12), ('logo',True,'center'))]),
+      R=[(rq(313,525,156,50,-12), rq(313,525,118,30,-12), ('logo',True,'center'))]),
 ]
 def fit(art_rgba, quad, align):
     """homography mapping art into quad, keeping aspect (fit inside), aligned"""
@@ -52,7 +52,7 @@ for I in INST:
             f=F[n]; sk=skin(f)
             # --- erase original print (FSR texture fill) ---
             m=np.zeros((H,W),np.uint8); cv2.fillConvexPoly(m,CE[i].astype(np.int32),255)
-            skx=sk*0 if (art and art[2]=='right') or (CP is None and a==982) else sk  # red FLOLAB reads as skin in YCrCb
+            skx=sk*cv2.GaussianBlur((cv2.cvtColor(f,cv2.COLOR_BGR2HSV)[...,1]<150).astype(np.float32),(0,0),1.0)  # saturated red print/film != skin
             x,y,w_,h_=cv2.boundingRect(CE[i].astype(np.int32)); P=24
             x0,y0,x1,y1=max(0,x-P),max(0,y-P),min(W,x+w_+P),min(H,y+h_+P)
             crop=f[y0:y1,x0:x1].copy(); mm=m[y0:y1,x0:x1]
