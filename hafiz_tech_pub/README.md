@@ -53,8 +53,8 @@ Ordre de la chaîne : `hqdn3d 1.2:1.2:3.5:3.5` (débruitage temporel) → Lanczo
 Source d'origine : 576×1024. Aucun détail n'est inventé : il n'y a pas d'upscale génératif.
 
 ## Son
-Musique originale composée et synthétisée pour ce spot (112 BPM, Ré maj9 – Si m9 – Sol maj7♯11 – La sus4). Elle ne dépend d'aucun catalogue tiers, donc l'usage commercial est libre.
-Structure : la musique se coupe à l'allumage (16,5 s), puis le rythme reprend sur l'écran de verrouillage (19,7 s). Une réduction de la musique accompagne l'écran final.
+Musique originale pop-rock composée et synthétisée pour ce spot : 120 BPM, Ré majeur, grille I–V–vi–IV (Ré–La–Si m–Sol). Batterie, guitares saturées doublées gauche/droite, basse au médiator, mélodie lead. Elle ne dépend d'aucun catalogue tiers, donc l'usage commercial est libre.
+Structure : intro en guitare claire, puis couplet saturé à 4,7 s. Break sur l'allumage (15,9 s) avec un roulement de caisse claire. Le refrain plein démarre avec la mélodie sur l'écran de verrouillage (19,1 s). Outro en demi-tempo sous l'écran final, puis accord final.
 Sound design synthétisé : glissement d'emballage, whooshes des titres, faisceau, pose du « H » (sub + carillon), impulsion USB, light sweep, montée et impact de l'écran final, ticks typographiques.
 
 ## Voix off : texte et calage
@@ -96,7 +96,7 @@ python3 scripts/logo.py                                # calques du logo
 python3 scripts/case_logo.py clean3.mkv clean4.mkv   # logo imprimé sur les coques
 python3 scripts/rebrand.py clean4.mkv clean5.mkv     # emballages : effacement + impression HAFIZ-TECH
 python3 scripts/comp.py out.mp4 [--textless] [--scale 0.5]
-python3 scripts/music.py 49.1 0 && python3 scripts/sfx.py
+python3 scripts/music.py 49.1 0   # pop-rock && python3 scripts/sfx.py
 ffmpeg -i mix_raw.wav -af loudnorm=I=-14:TP=-1:LRA=9 mix.wav
 ```
 Les chemins de travail sont en tête de chaque script (`WK`) et sont à adapter.
