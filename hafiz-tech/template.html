@@ -60,16 +60,16 @@ button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
 <script>
 {
 const ASSET={logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%'};
-const PRO=[['Orange cosmique','#F0661E'],['Bleu intense','#2B3E63'],['Argent','#D9DBDF']];
+const PRO=[['Bordeaux','#7A2638'],['Glacier','#A8C4E0'],['Argent','#E2E3E1'],['Noir','#2B2B2F']];
 const DEF=[
- {name:'Affiche 1',l1:'iPhone 18',l2:'Pro',pill:'Version SIM',kind:'phone',prices:[['256 Go',950000],['512 Go',1150000],['1 To',1450000]],cols:PRO},
- {name:'Affiche 2',l1:'iPhone 18',l2:'Pro',pill:'Version eSIM',kind:'phone',prices:[['256 Go',900000],['512 Go',1100000],['1 To',1400000]],cols:[PRO[1],PRO[0],PRO[2]]},
- {name:'Affiche 3',l1:'iPhone 18',l2:'Pro Max',pill:'Version SIM',kind:'phone',prices:[['256 Go',1150000],['512 Go',1250000],['1 To',1550000]],cols:[PRO[2],PRO[0],PRO[1]]},
- {name:'Affiche 4',l1:'iPhone 18',l2:'Pro Max',pill:'Version eSIM',kind:'phone',prices:[['256 Go',1100000],['512 Go',1200000],['1 To',1500000]],cols:[PRO[0],PRO[1],PRO[2]]},
- {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1650000],['512 Go',1800000],['1 To',2400000]],cols:[['Noir','#1E1F24'],['Blanc','#ECEAE4']]}
+ {name:'Affiche 1',l1:'iPhone 18',l2:'Pro',pill:'Version SIM',kind:'phone',prices:[['256 Go',950000],['512 Go',1150000],['1 To',1450000]],cols:[...PRO]},
+ {name:'Affiche 2',l1:'iPhone 18',l2:'Pro',pill:'Version eSIM',kind:'phone',prices:[['256 Go',900000],['512 Go',1100000],['1 To',1400000]],cols:[PRO[1],PRO[0],PRO[2],PRO[3]]},
+ {name:'Affiche 3',l1:'iPhone 18',l2:'Pro Max',pill:'Version SIM',kind:'phone',prices:[['256 Go',1150000],['512 Go',1250000],['1 To',1550000]],cols:[PRO[3],PRO[0],PRO[1],PRO[2]]},
+ {name:'Affiche 4',l1:'iPhone 18',l2:'Pro Max',pill:'Version eSIM',kind:'phone',prices:[['256 Go',1100000],['512 Go',1200000],['1 To',1500000]],cols:[PRO[2],PRO[0],PRO[1],PRO[3]]},
+ {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1650000],['512 Go',1800000],['1 To',2400000]],cols:[['Blanc étoile','#ECEBE6'],['Ciel nocturne','#2B3A55']]}
 ];
 let S=JSON.parse(JSON.stringify(DEF)),cur=0;
-try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v1'));if(Array.isArray(s)&&s.length===5)S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v2'));if(Array.isArray(s)&&s.length===5)S=s}catch(e){}
 const photos=[null,null,null,null,null];
 const img={};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
@@ -213,7 +213,7 @@ function poster(d,photo){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 const urls=[];
-function save(){try{localStorage.setItem('hafiz-aff-v1',JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem('hafiz-aff-v2',JSON.stringify(S))}catch(e){}}
 function render(i){urls[i]=poster(S[i],photos[i]);const t=document.querySelector(`[data-i="${i}"] img`);if(t)t.src=urls[i];if(i===cur)$('big').src=urls[i]}
 function gallery(){$('gal').innerHTML=S.map((d,i)=>`<button class="tile${i===cur?' on':''}" data-i="${i}"><img alt="${esc(d.name)}" src="${urls[i]||''}"><b>${esc(d.name)} · ${esc(d.l1)} ${esc(d.l2)}</b><span class="hint">${esc(d.pill)}</span></button>`).join('')}
 function form(){const d=S[cur];$('l1').value=d.l1;$('l2').value=d.l2;$('pill').value=d.pill;$('kind').value=d.kind;
