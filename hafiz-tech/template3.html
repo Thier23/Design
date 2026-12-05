@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafiz-Tech · iPhone reconditionnés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Jost:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0d1220);--card:light-dark(#fff,#161d30);--ink:light-dark(#0e1a33,#e8edf7);--mut:light-dark(#5a6680,#93a0bb);--blue:#184894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:18px max(4vw,16px)}
+header h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 Jost,sans-serif}
+header p{margin:4px 0 0;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;padding:24px max(4vw,16px)}
+figure{margin:0;background:var(--card);border-radius:14px;padding:8px}
+figure img{width:100%;display:block;border-radius:8px;aspect-ratio:1;background:#ccc}
+figcaption{display:flex;justify-content:space-between;gap:8px;padding:8px 4px 2px}
+.warn{color:#c0392b;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Hafiz-Tech · iPhone reconditionnés</h1><p>11 affiches 2160 × 2160 px, montées sur le fichier source « AFFICHE IPHONE ».</p></header>
+<main class="grid" id="g"></main>
+<script>
+const PLATE={%%PLATES%%};
+const DEF=[
+ {f:'01_iphone_xr',t:'XR',models:['iPhone XR'],gb:['64 Go','256 Go'],price:100000},
+ {f:'02_iphone_11',t:'11 Série',models:['11','11 Pro','11 Pro Max'],gb:['64 Go','256 Go'],price:110000},
+ {f:'03_iphone_12',t:'12 Série',models:['12 mini','12','12 Pro','12 Pro Max'],gb:['64 Go','128 Go','256 Go'],price:120000},
+ {f:'04_iphone_13',t:'13 Série',models:['13 mini','13','13 Pro','13 Pro Max'],gb:['128 Go','256 Go'],price:170000},
+ {f:'05_iphone_14',t:'14 Série',models:['14','14 Plus','14 Pro','14 Pro Max'],gb:['128 Go','256 Go'],price:200000},
+ {f:'06_iphone_15',t:'15 Série',models:['15','15 Plus','15 Pro','15 Pro Max'],gb:['128 Go','256 Go'],price:270000},
+ {f:'07_iphone_16',t:'16 Série',models:['16e','16','16 Plus','16 Pro','16 Pro Max'],gb:['128 Go','256 Go','512 Go'],price:350000},
+ {f:'08_iphone_17',t:'17',models:['iPhone 17'],gb:['256 Go','512 Go'],price:600000},
+ {f:'09_iphone_17_pro',t:'17 Pro',models:['iPhone 17 Pro'],gb:['256 Go','512 Go','1 To'],price:0},
+ {f:'10_iphone_17_pro_max',t:'17 Pro Max',models:['iPhone 17 Pro Max'],gb:['256 Go','512 Go','1 To'],price:0},
+ {f:'11_iphone_17_air',t:'17 Air',models:['iPhone 17 Air'],gb:['256 Go','512 Go'],price:0},
+];
+const img={};
+const load=s=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=s});
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+/* titrage source vectorisé (Helvetica condensé) -> Archivo extra-condensed 900, chasse calée à 1 % */
+const TF=(w,s,st='extra-condensed')=>`${w} ${st} ${s}px Archivo, sans-serif`;
+const CY='#21A9E2';   /* cyan du fichier source : 0.129 0.663 0.886 */
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function fitSize(c,t,max,size,w,st){c.font=TF(w,size,st);while(c.measureText(t).width>max&&size>16){size-=1;c.font=TF(w,size,st)}return size}
+function cyanLine(c,t,x,base,size){
+ c.font=TF(800,size);
+ c.save();c.shadowColor='rgba(0,22,62,.85)';c.shadowBlur=7;c.shadowOffsetX=3;c.shadowOffsetY=4;c.fillStyle=CY;c.fillText(t,x,base);c.restore();
+ c.fillStyle=CY;c.fillText(t,x,base);
+}
+function poster(d,S=2){
+ const cv=document.createElement('canvas');cv.width=cv.height=1080*S;const c=cv.getContext('2d');c.scale(S,S);c.imageSmoothingQuality='high';
+ c.drawImage(img[d.f],0,0,1080,1080);
+ const X=815;c.textAlign='center';c.textBaseline='alphabetic';
+ /* même corps et mêmes lignes de base que « toutes / les séries » (304 / 386) */
+ const S0=98.6;
+ cyanLine(c,d.t,X,304,fitSize(c,d.t,440,S0,800));
+ const l2=d.models.length>1?'reconditionnés':'reconditionné';
+ cyanLine(c,l2,X,386,fitSize(c,l2,440,S0,800));
+ let y=386;
+ if(d.models.length>1){const mt=d.models.join(' · ');const s=fitSize(c,mt,430,26,700,'condensed');c.font=TF(700,s,'condensed');c.fillStyle='#fff';c.fillText(mt,X,y+32);y+=32}
+ // capacités
+ y+=10;c.font='600 17px Jost';const gw=d.gb.map(g=>c.measureText(g).width+24),gt=gw.reduce((a,b)=>a+b,0)+(gw.length-1)*10;
+ let gx=X-gt/2;d.gb.forEach((g,i)=>{c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=1.6;rr(c,gx,y,gw[i],26,13);c.stroke();c.fillStyle='#fff';c.fillText(g,gx+gw[i]/2,y+19);gx+=gw[i]+10});
+ // prix : une ligne « À partir de  110 000 FCFA »
+ const base=Math.min(y+26+56,512);
+ if(d.price){
+  const a='À partir de ',n=fmt(d.price),u=' FCFA';
+  c.font='600 19px Jost';const wa=c.measureText(a).width;c.font=TF(900,56,'condensed');const wn=c.measureText(n).width;c.font=TF(800,28,'condensed');const wu=c.measureText(u).width;
+  let x0=X-(wa+wn+wu)/2;c.textAlign='left';
+  c.font='600 19px Jost';c.fillStyle='#fff';c.fillText(a,x0,base);x0+=wa;
+  c.save();c.shadowColor='rgba(0,22,62,.6)';c.shadowBlur=6;c.shadowOffsetY=3;c.font=TF(900,56,'condensed');c.fillText(n,x0,base);c.restore();x0+=wn;
+  c.font=TF(800,28,'condensed');c.fillStyle=CY;c.fillText(u,x0,base);c.textAlign='center';
+ } else {c.font='700 24px Jost';c.fillStyle='#ff6b6b';c.fillText('PRIX À CONFIRMER',X,base)}
+ return cv.toDataURL('image/png');
+}
+window.renderAll=()=>DEF.map(d=>[d.f,poster(d)]);
+(async()=>{
+ await Promise.all(Object.entries(PLATE).map(async([k,v])=>{img[k]=await load(v)}));
+ for(const f of [TF(900,100),TF(800,100),TF(900,56,'condensed'),TF(800,28,'condensed'),TF(700,30,'condensed'),'600 19px Jost','700 24px Jost'])await document.fonts.load(f);
+ const g=document.getElementById('g');
+ DEF.forEach(d=>{const u=poster(d);const f=document.createElement('figure');
+  f.innerHTML=`<img alt="Affiche iPhone ${d.t} reconditionné" src="${u}"><figcaption><b>iPhone ${d.t}</b>${!d.price?'<span class="warn">prix à confirmer</span>':''}</figcaption>`;g.append(f)});
+ window.ready=true;
+})();
+</script>
+</body>
+</html>
