@@ -67,11 +67,11 @@ const DEF=[
  {name:'Affiche 3',l1:'iPhone 18',l2:'Pro Max',pill:'Version SIM',kind:'phone',prices:[['256 Go',1150000],['512 Go',1250000],['1 To',1550000]],cols:[...PRO],hero:'pro'},
  {name:'Affiche 4',l1:'iPhone 18',l2:'Pro Max',pill:'Version eSIM',kind:'phone',prices:[['256 Go',1100000],['512 Go',1200000],['1 To',1500000]],cols:[...PRO],hero:'pro'},
  {name:'Affiche 6',l1:'iPhone 11',l2:'Série',pill:'',kind:'phone',prices:[['64 Go',120000]],cols:[['Noir','#2A2B2C'],['Blanc','#F4F2EC'],['Rouge','#C41230'],['Jaune','#FFE27A'],['Vert','#B6E3CF'],['Mauve','#CFC6E6']],hero:'i11',glow:'#7FD3FF'},
- {name:'Affiche 7',l1:'iPhone 12',l2:'Série',pill:'',kind:'phone',prices:[['64 Go',140000]],cols:[['Noir','#1F2023'],['Blanc','#F4F2EC'],['Rouge','#D8232A'],['Vert','#C9EBD6'],['Bleu','#1F4E79'],['Mauve','#B7A8E6']],hero:'i12',glow:'#A98BFF'},
+ {name:'Affiche 7',l1:'iPhone 12',l2:'Série',pill:'',kind:'phone',prices:[['64 Go',140000]],cols:[['Noir','#1F2023'],['Blanc','#F4F2EC'],['Rouge','#D8232A'],['Vert','#C9EBD6'],['Bleu','#1F4E79'],['Mauve','#B7A8E6']],hero:'i12',glow:'#A98BFF',tilt:-.12,stripW:410},
  {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1650000],['512 Go',1800000],['1 To',2400000]],cols:[['Blanc étoile','#ECEBE6'],['Ciel nocturne','#2B3A55']]}
 ];
 let S=JSON.parse(JSON.stringify(DEF)),cur=0;
-try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v12'));if(Array.isArray(s)&&s.length===DEF.length)S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v13'));if(Array.isArray(s)&&s.length===DEF.length)S=s}catch(e){}
 const photos=DEF.map(()=>null);
 const img={};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
@@ -168,7 +168,7 @@ function poster(d,photo,S=2){
  c.save();c.translate(345,852);c.scale(240,24);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore();
  // produit
  if(!photo&&d.hero)photo=img['hero_'+d.hero];
- if(photo){const s=Math.min(470/photo.width,730/photo.height);const w=photo.width*s,h=photo.height*s;c.save();c.translate(photo.width/photo.height>.7?300:345,858);c.rotate(-.05);c.shadowColor='rgba(0,20,60,.45)';c.shadowBlur=50;c.shadowOffsetY=24;c.drawImage(photo,-w/2,-h,w,h);c.restore()}
+ if(photo){const s=Math.min(470/photo.width,730/photo.height);const w=photo.width*s,h=photo.height*s;c.save();c.translate(photo.width/photo.height>.7?300:345,858);c.rotate(d.tilt??-.05);c.shadowColor='rgba(0,20,60,.45)';c.shadowBlur=50;c.shadowOffsetY=24;c.drawImage(photo,-w/2,-h,w,h);c.restore()}
  else if(d.kind==='fold'){
   place(c,48,270,-.06,()=>front(c,400,450,col,true));
   place(c,345,215,.08,()=>back(c,235,520,col));
@@ -207,7 +207,7 @@ function poster(d,photo,S=2){
  const qy=rt;[[img.fb,img.qfb,X1-272,'Facebook'],[img.wa,img.qwa,X1-128,'WhatsApp']].forEach(([q,qq,qx,lb])=>{c.save();c.shadowColor='rgba(0,10,50,.35)';c.shadowBlur=14;c.shadowOffsetY=5;c.fillStyle='#fff';rr(c,qx+1,qy+33,124,124,10);c.fill();c.restore();c.drawImage(q,0,0,126,34,qx,qy,126,34);c.imageSmoothingEnabled=false;c.drawImage(qq,qx+7,qy+39,112,112);c.imageSmoothingEnabled=true;c.textAlign='center';c.fillStyle='#fff';c.font='700 19px Jost';c.fillText(lb,qx+63,qy+182)});
  const SW=500,SH=SW*img.strip_pro.height/img.strip_pro.width,top=Math.max(qy+196,1080-SH*.92);
  // gamme en bas, à fond perdu
- if(d.hero){const st=img['strip_'+d.hero],sw=SW,sh=sw*st.height/st.width;c.save();c.shadowColor='rgba(0,10,50,.5)';c.shadowBlur=30;c.shadowOffsetY=-6;c.drawImage(st,X1+20-sw,top,sw,sh);c.restore()}
+ if(d.hero){const st=img['strip_'+d.hero],sw=d.stripW||SW,sh=sw*st.height/st.width;c.save();c.shadowColor='rgba(0,10,50,.5)';c.shadowBlur=30;c.shadowOffsetY=-6;c.drawImage(st,X1+20-sw,top,sw,sh);c.restore()}
  else{const ph=1080-top+40,pw=ph*.485,slot=W/cs.length;cs.forEach(([nm,hx],i)=>place(c,X1-W+slot*i+slot/2-pw/2,top,0,()=>back(c,pw,ph,hx,true)))}
  // contact
  c.fillStyle='#26AAE2';c.fillRect(0,1046,522,34);
