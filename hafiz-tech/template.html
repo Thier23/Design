@@ -59,7 +59,7 @@ button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
 
 <script>
 {
-const ASSET={logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%',qfb:'data:image/png;base64,%%QRFB%%',qwa:'data:image/png;base64,%%QRWA%%',hero_pro:'data:image/png;base64,%%HERO%%',strip_pro:'data:image/png;base64,%%STRIP%%',hero_i11:'data:image/png;base64,%%HERO11%%',strip_i11:'data:image/png;base64,%%STRIP11%%',hero_i12:'data:image/png;base64,%%HERO12%%',strip_i12:'data:image/png;base64,%%STRIP12%%'};
+const ASSET={logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%',qfb:'data:image/png;base64,%%QRFB%%',qwa:'data:image/png;base64,%%QRWA%%',hero_pro:'data:image/png;base64,%%HERO%%',strip_pro:'data:image/png;base64,%%STRIP%%',hero_i11:'data:image/png;base64,%%HERO11%%',strip_i11:'data:image/png;base64,%%STRIP11%%',hero_i12:'data:image/png;base64,%%HERO12%%',strip_i12:'data:image/png;base64,%%STRIP12%%',hero_i13:'data:image/png;base64,%%HERO13%%',strip_i13:'data:image/png;base64,%%STRIP13%%'};
 const PRO=[['Noir','#2B2B2F'],['Argent','#E2E3E1'],['Glacier','#A8C4E0'],['Bordeaux','#7A2638']];
 const DEF=[
  {name:'Affiche 1',l1:'iPhone 18',l2:'Série',pill:'Version SIM',kind:'phone',prices:[['256 Go',950000],['512 Go',1150000],['1 To',1450000]],cols:[...PRO],hero:'pro'},
@@ -68,10 +68,11 @@ const DEF=[
  {name:'Affiche 4',l1:'iPhone 18',l2:'Pro Max',pill:'Version eSIM',kind:'phone',prices:[['256 Go',1100000],['512 Go',1200000],['1 To',1500000]],cols:[...PRO],hero:'pro'},
  {name:'Affiche 6',l1:'iPhone 11',l2:'Série',pill:'',kind:'phone',prices:[['64 Go',120000]],cols:[['Noir','#2A2B2C'],['Blanc','#F4F2EC'],['Rouge','#C41230'],['Jaune','#FFE27A'],['Vert','#B6E3CF'],['Mauve','#CFC6E6']],hero:'i11',glow:'#7FD3FF',stripW:460},
  {name:'Affiche 7',l1:'iPhone 12',l2:'Série',pill:'',kind:'phone',prices:[['64 Go',140000]],cols:[['Noir','#1F2023'],['Blanc','#F4F2EC'],['Rouge','#D8232A'],['Vert','#C9EBD6'],['Bleu','#1F4E79'],['Mauve','#B7A8E6']],hero:'i12',glow:'#A98BFF',tilt:-.12,stripW:410},
+ {name:'Affiche 8',l1:'iPhone 13',l2:'Série',pill:'',kind:'phone',prices:[['128 Go',170000]],cols:[['Minuit','#1C2128'],['Lumière stellaire','#F2EEE6'],['Bleu','#276787'],['Rose','#F6D3D1'],['Rouge','#BF0013'],['Vert','#394C38']],hero:'i13',glow:'#4FB3FF',tilt:-.12,stripW:420},
  {name:'Affiche 5',l1:'iPhone',l2:'Duo',pill:'Deux écrans',kind:'fold',prices:[['256 Go',1650000],['512 Go',1800000],['1 To',2400000]],cols:[['Blanc étoile','#ECEBE6'],['Ciel nocturne','#2B3A55']]}
 ];
 let S=JSON.parse(JSON.stringify(DEF)),cur=0;
-try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v14'));if(Array.isArray(s)&&s.length===DEF.length)S=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('hafiz-aff-v15'));if(Array.isArray(s)&&s.length===DEF.length)S=s}catch(e){}
 const photos=DEF.map(()=>null);
 const img={};
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
@@ -203,7 +204,7 @@ function poster(d,photo,S=2){
   const many=cs.length>4,step=many?27:42,R=many?11:14,fs=many?21:25;
   cs.forEach(([nm,hx],i)=>{const ty=rt+(many?60:66)+i*step;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=6;c.fillStyle=hx;c.beginPath();c.arc(X1-W+14,ty-(many?7:9),R,0,7);c.fill();c.restore();
    c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();c.arc(X1-W+14,ty-(many?7:9),R,0,7);c.stroke();
-   c.fillStyle='#fff';c.font=`700 ${fs}px Jost`;c.fillText(nm,X1-W+(many?32:38),ty)})}
+   c.fillStyle='#fff';let f2=fs;c.font=`700 ${f2}px Jost`;const mw=W-272-(many?32:38)-12;while(c.measureText(nm).width>mw&&f2>13){f2--;c.font=`700 ${f2}px Jost`}c.fillText(nm,X1-W+(many?32:38),ty)})}
  const qy=rt;[[img.fb,img.qfb,X1-272,'Facebook'],[img.wa,img.qwa,X1-128,'WhatsApp']].forEach(([q,qq,qx,lb])=>{c.save();c.shadowColor='rgba(0,10,50,.35)';c.shadowBlur=14;c.shadowOffsetY=5;c.fillStyle='#fff';rr(c,qx+1,qy+33,124,124,10);c.fill();c.restore();c.drawImage(q,0,0,126,34,qx,qy,126,34);c.imageSmoothingEnabled=false;c.drawImage(qq,qx+7,qy+39,112,112);c.imageSmoothingEnabled=true;c.textAlign='center';c.fillStyle='#fff';c.font='700 19px Jost';c.fillText(lb,qx+63,qy+182)});
  const SW=500,SH=SW*img.strip_pro.height/img.strip_pro.width,top=Math.max(qy+196,1080-SH*.92);
  // gamme en bas, à fond perdu
