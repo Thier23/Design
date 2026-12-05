@@ -25,9 +25,9 @@ figcaption a{color:var(--ink);font-weight:600;min-height:44px;display:inline-fle
 <header><h1>Hafiz-Tech · iPhone reconditionnés</h1><p>11 affiches 2160 × 2160 px, gabarit d'origine. Cliquer « PNG » pour télécharger.</p></header>
 <main class="grid" id="g"></main>
 <script>
-const ASSET={gab:'%%GAB%%',logo:'%%LOGO%%',fb:'%%FB%%',wa:'%%WA%%',qfb:'%%QRFB%%',qwa:'%%QRWA%%',
- h11:'%%HERO11%%',s11:'%%STRIP11%%',h12:'%%HERO12%%',s12:'%%STRIP12%%',h13:'%%HERO13%%',s13:'%%STRIP13%%',
- h14:'%%HERO14%%',s14:'%%STRIP14%%',h15:'%%HERO15%%',s15:'%%STRIP15%%'};
+const ASSET={gab:'data:image/png;base64,%%GAB%%',logo:'data:image/png;base64,%%LOGO%%',fb:'data:image/png;base64,%%FB%%',wa:'data:image/png;base64,%%WA%%',qfb:'data:image/png;base64,%%QRFB%%',qwa:'data:image/png;base64,%%QRWA%%',
+ h11:'data:image/png;base64,%%HERO11%%',s11:'data:image/png;base64,%%STRIP11%%',h12:'data:image/png;base64,%%HERO12%%',s12:'data:image/png;base64,%%STRIP12%%',h13:'data:image/png;base64,%%HERO13%%',s13:'data:image/png;base64,%%STRIP13%%',
+ h14:'data:image/png;base64,%%HERO14%%',s14:'data:image/png;base64,%%STRIP14%%',h15:'data:image/png;base64,%%HERO15%%',s15:'data:image/png;base64,%%STRIP15%%',h16:'data:image/png;base64,%%HERO16%%',s16:'data:image/png;base64,%%STRIP16%%'};
 const DEF=[
  {f:'01_iphone_xr',t:'XR',models:['iPhone XR'],gb:['64 Go','256 Go'],price:100000},
  {f:'02_iphone_11',t:'11 Série',models:['11','11 Pro','11 Pro Max'],gb:['64 Go','256 Go'],price:110000,h:'h11',s:'s11'},
@@ -35,7 +35,7 @@ const DEF=[
  {f:'04_iphone_13',t:'13 Série',models:['13 mini','13','13 Pro','13 Pro Max'],gb:['128 Go','256 Go'],price:170000,h:'h13',s:'s13'},
  {f:'05_iphone_14',t:'14 Série',models:['14','14 Plus','14 Pro','14 Pro Max'],gb:['128 Go','256 Go'],price:200000,h:'h14',s:'s14'},
  {f:'06_iphone_15',t:'15 Série',models:['15','15 Plus','15 Pro','15 Pro Max'],gb:['128 Go','256 Go'],price:270000,h:'h15',s:'s15'},
- {f:'07_iphone_16',t:'16 Série',models:['16e','16','16 Plus','16 Pro','16 Pro Max'],gb:['128 Go','256 Go','512 Go'],price:350000},
+ {f:'07_iphone_16',t:'16 Série',models:['16e','16','16 Plus','16 Pro','16 Pro Max'],gb:['128 Go','256 Go','512 Go'],price:350000,h:'h16',s:'s16'},
  {f:'08_iphone_17',t:'17',models:['iPhone 17'],gb:['256 Go','512 Go'],price:400000},
  {f:'09_iphone_17_pro',t:'17 Pro',models:['iPhone 17 Pro'],gb:['256 Go','512 Go','1 To'],price:0},
  {f:'10_iphone_17_pro_max',t:'17 Pro Max',models:['iPhone 17 Pro Max'],gb:['256 Go','512 Go','1 To'],price:0},
@@ -72,16 +72,16 @@ function poster(d,S=2){
  /* 2. téléphone principal, incliné comme l'original (~17°, sommet vers la droite) */
  if(d.h){
   const p=img[d.h],a=.30,co=Math.cos(a),si=Math.sin(a);
-  const W=p.width*co+p.height*si,H=p.width*si+p.height*co,k=Math.min(560/W,650/H);
-  const cx=405,cy=505,bot=cy+H*k/2;
+  const W=p.width*co+p.height*si,H=p.width*si+p.height*co,k=Math.min(540/W,660/H);
+  const cx=345,cy=515,bot=cy+H*k/2;
   c.save();c.filter='blur(14px)';c.fillStyle='rgba(20,30,50,.30)';c.beginPath();c.ellipse(cx-10,Math.min(bot+6,872),W*k*.36,16,0,0,7);c.fill();c.restore();
   c.save();c.translate(cx,cy);c.rotate(a);c.shadowColor='rgba(10,20,45,.28)';c.shadowBlur=30;c.shadowOffsetX=12;c.shadowOffsetY=18;
   c.drawImage(p,-p.width*k/2,-p.height*k/2,p.width*k,p.height*k);c.restore();
  } else ph(c,150,190,470,640,'PHOTO '+d.models[0].replace('iPhone ','iPhone ')+' À FOURNIR');
  /* 3. gamme en bas à droite, débordante */
  if(d.s){
-  const p=img[d.s],k=Math.min(445/p.width,480/p.height);const w=p.width*k,h=p.height*k;
-  c.drawImage(p,1028-w,Math.max(770,1080-h*.78),w,h);
+  const p=img[d.s],k=Math.min(455/p.width,520/p.height);const w=p.width*k,h=p.height*k;
+  c.drawImage(p,1030-w,Math.max(772,1080-h*.86),w,h);
  } else ph(c,585,780,440,300,'GAMME À FOURNIR');
  /* 4. support logo + bande blanche */
  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=12;c.shadowOffsetX=4;c.shadowOffsetY=6;support(c);c.fillStyle='#fff';c.fill();c.restore();
@@ -100,7 +100,7 @@ function poster(d,S=2){
  const yb=single?318:300;
  c.fillStyle='#00183F';c.fillText(d.t,X+3,yb+4);c.fillStyle=CY;c.fillText(d.t,X,yb);
  let y=yb;
- if(!single){y+=52;const mt=d.models.join('  ·  ');fit(c,mt,470,40,700);c.fillStyle='#fff';c.fillText(mt,X,y)}
+ if(!single){y+=52;const mt=d.models.join('  ·  ');fit(c,mt,420,38,700);c.fillStyle='#fff';c.fillText(mt,X,y)}
  // capacités
  y+=22;c.font='700 21px Jost';const gw=d.gb.map(g=>c.measureText(g).width+30),gt=gw.reduce((a,b)=>a+b,0)+(gw.length-1)*12;
  let gx=X-gt/2;d.gb.forEach((g,i)=>{c.strokeStyle='#29C2FF';c.lineWidth=2;rr(c,gx,y,gw[i],34,17);c.stroke();c.fillStyle='#fff';c.fillText(g,gx+gw[i]/2,y+24);gx+=gw[i]+12});
