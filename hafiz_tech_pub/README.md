@@ -22,23 +22,23 @@ Durée : **49,1 s**. La version avec voix off n'est pas livrée : voir « Limite
 |---|---|---|---|
 | 00:00.0–04.7 | 1. Déballage iPhone | 0.0–4.7 | « L'excellence technologique » |
 | 04.7–08.9 | 2. Découverte (objectifs, finitions) | 4.7–8.9 | « Chaque détail compte » |
-| 08.9–09.4 | 2b. Fourreau du kit HAFIZ-TECH | 12.0–12.5 | Logo et signature imprimés sur le fourreau |
+| 08.9–09.4 | 2b. Fourreau du kit HAFIZ-TECH | 12.0–12.5 | Logo et signature gravés (débossés) dans le fourreau |
 | 09.4–13.2 | 3. Nettoyage et protection des objectifs, plateau d'installation | 13.3–14.4 / 15.4–16.1 / 19.2–20.3 (0,8×) / 22.1–22.7 | « Protégez ce qui compte » |
 | 13.2–15.0 | 3b. Préparation de l'écran | 24.5–26.3 | – |
-| 15.0–15.9 | 3c. Film de pose HAFIZ-TECH | 26.4–27.3 | Logo blanc imprimé sur le film rouge |
+| 15.0–15.9 | 3c. Film de pose HAFIZ-TECH | 26.4–27.3 | Logo gravé dans le film rouge |
 | 15.9–19.1 | 4. Allumage + logo HAFIZ-TECH dans l'écran | plaque 29.53 s, tenue 3,2 s + push-in 7,5 % | Corner pin, reflets du verre gardés, débord lumineux sur la table |
 | 19.1–22.0 | 4b. Écran de verrouillage d'origine | 29.57–32.5 | Reprise du beat · « Technologie. Protection. Élégance. » |
-| 22.0–22.9 | 5a. Boîte de coque HAFIZ-TECH | 32.7–33.6 | Logo imprimé sur la boîte |
-| 22.9–41.1 | 5. Coques HAFIZ-TECH et accessoires | 34.3–52.6 | Logo imprimé sur chaque coque |
+| 22.0–22.9 | 5a. Boîte de coque HAFIZ-TECH | 32.7–33.6 | Logo gravé dans la boîte |
+| 22.9–41.1 | 5. Coques HAFIZ-TECH et accessoires | 34.3–52.6 | Logo gravé dans chaque coque |
 | 41.1–49.1 | 6. Écran final | – | Révélation circulaire, coordonnées affichées 6,2 s |
 
 ## Nettoyage et marques
 - **TikTok** : le logo (à gauche puis à droite) et le pseudo « @flolabofficial » sont retirés sur toutes les images, et l'outro TikTok (52,6 s → fin) est supprimée. Méthode : détection image par image, puis masque sur les glyphes et l'ombre. La zone est reconstruite par patchs (FSR), avec une stabilisation temporelle. **Contrôle automatique final : aucune occurrence détectée.**
-- **Présentation de la gamme HAFIZ-TECH (en commande)** : sur les emballages et accessoires montrés, les marques d'origine sont effacées et le logo HAFIZ-TECH est imprimé à leur place.
+- **Présentation de la gamme HAFIZ-TECH (en commande)** : sur les emballages et accessoires montrés, les marques d'origine sont effacées et le logo HAFIZ-TECH est **gravé (débossé) dans la matière**, comme un marquage de fabrication.
   - Supports : boîte de coque, fourreau du kit (avec la signature « LA TECHNOLOGIE À VOTRE PORTÉE »), film de pose, coques.
   - Tracking : KLT avec homographie, coins lissés dans le temps.
   - Effacement : reconstruction FSR de la matière (carton, film, coque).
-  - Impression : la lumière du support se retrouve sur l'encre, le grain du matériau passe par-dessus, avec le flou du plan et un flou de mouvement à 180°. Les doigts passent devant le logo (matte peau).
+  - Gravure : le relief du logo est éclairé par la lumière de la scène (arête claire en haut à gauche, ombre portée en bas à droite) avec un fond de gravure légèrement assombri et une encre ton sur ton (`scripts/engrave.py`). La lumière du support passe sur le marquage, le grain du matériau passe par-dessus, avec le flou du plan et un flou de mouvement à 180°. Les doigts passent devant le logo (matte peau).
   - Les plans dont le support est trop complexe à traiter proprement (carte NanoArmour, plateau OneTime, pile de boîtes en mouvement, sachets) sont retirés au montage. Aucune marque tierce n'est visible.
   - La mention **« Visuels non contractuels »** apparaît sur les plans produits (à retirer quand la gamme est livrée : `--textless` ou `MENTION_SEGS` dans `comp.py`).
 - Apple et son logo sont intacts. Le téléphone n'est pas modifié.

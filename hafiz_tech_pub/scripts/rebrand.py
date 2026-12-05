@@ -2,6 +2,7 @@
 # tracked removal of the original wordmarks (FSR texture fill) + HAFIZ-TECH printed in place.
 import sys; sys.argv=[sys.argv[0]]+sys.argv[1:]
 exec(open('/tmp/claude-0/s/414186223719/scratchpad/work/rebrand_lib.py').read())
+exec(open('/tmp/claude-0/s/414186223719/scratchpad/work/engrave.py').read())
 from PIL import Image, ImageDraw, ImageFont
 def rq(cx,cy,L,h,ang):
     a=np.deg2rad(ang); u=np.array([np.cos(a),np.sin(a)]); v=np.array([-np.sin(a),np.cos(a)]); c=np.array([cx,cy])
@@ -51,11 +52,12 @@ for I in INST:
             f=F[n]; sk=skin(f)
             # --- erase original print (FSR texture fill) ---
             m=np.zeros((H,W),np.uint8); cv2.fillConvexPoly(m,CE[i].astype(np.int32),255)
+            skx=sk*0 if (art and art[2]=='right') or (CP is None and a==982) else sk  # red FLOLAB reads as skin in YCrCb
             x,y,w_,h_=cv2.boundingRect(CE[i].astype(np.int32)); P=24
             x0,y0,x1,y1=max(0,x-P),max(0,y-P),min(W,x+w_+P),min(H,y+h_+P)
             crop=f[y0:y1,x0:x1].copy(); mm=m[y0:y1,x0:x1]
             bg=cv2.medianBlur(crop,21).astype(int); d=np.abs(crop.astype(int)-bg).max(-1)
-            tm=((d>14)&(mm>0)&(sk[y0:y1,x0:x1]<0.5)).astype(np.uint8)*255
+            tm=((d>14)&(mm>0)&(skx[y0:y1,x0:x1]<0.5)).astype(np.uint8)*255
             tm=cv2.dilate(tm,np.ones((3,3),np.uint8),iterations=2)&mm
             if tm.any():
                 dst=crop.copy(); cv2.xphoto.inpaint(crop,255-tm,dst,cv2.xphoto.INPAINT_FSR_FAST)
@@ -74,8 +76,8 @@ for I in INST:
             shade=np.clip(cv2.GaussianBlur(Y,(0,0),2)/cv2.GaussianBlur(Y,(0,0),18),0.8,1.2)[...,None]
             hf=ff-cv2.GaussianBlur(ff,(0,0),1.2)
             edge=min(1.0,(i+1)/3,(len(frames)-i)/3) if (i==0 or i==len(frames)-1) else 1.0
-            Aa=(al*(1-sk)*0.96*edge)[...,None]
-            F[n]=np.clip(ff*(1-Aa)+(Lw[...,:3]*shade+hf*0.8)*Aa,0,255).astype(np.uint8)
+            tone=(0.6 if art[2]=='right' else 0.5) if art[0]=='logo' else 0.4
+            F[n]=np.clip(engrave(ff, al*edge, Lw[...,:3]*shade+hf*0.8, 1-skx, tone),0,255).astype(np.uint8)
     print('inst',a,b,'q',round(float(np.mean([T[n][1] for n in frames])),2),flush=True)
 enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','ffv1','-pix_fmt','yuv444p',OUT],stdin=subprocess.PIPE)
 enc.stdin.write(F.tobytes()); enc.stdin.close(); enc.wait(); print('ok')

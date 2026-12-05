@@ -2,6 +2,7 @@
 # material, finger occlusion (YCrCb skin matte), footage-matched softness + motion blur. Works on the cleaned
 # source plate (576x1024) so the print goes through the same restoration/upscale/grade as the footage.
 import cv2, numpy as np, subprocess, sys, json
+exec(open('/tmp/claude-0/s/414186223719/scratchpad/work/engrave.py').read())
 WK = '/tmp/claude-0/s/414186223719/scratchpad/work/'
 IN, OUT = sys.argv[1], sys.argv[2]; QC = len(sys.argv) > 3
 W, H = 576, 1024
@@ -120,8 +121,7 @@ for (a, b, k, cx, cy, lw, x0, x1, y0, y1, mono) in SHOTS:
             bgtab = (hsv[..., 2] > 200) & (hsv[..., 1] < 25)
             bad = (bgtab | (occl < 0.5))[cover].mean()
             if bad > 0.45: log[n] = 0.0; continue
-        A = (al*alpha_g*occl*(0.93 if mono else 0.97))[..., None]
-        out = f*(1-A)+(ink+hf*0.8)*A
+        out = engrave(f, al*alpha_g, ink+hf*0.8, occl, 0.30 if mono else 0.45)
         F[n] = np.clip(out, 0, 255).astype(np.uint8)
         log[n] = float(alpha_g)
     print('shot', a, b, 'min q', round(float(Q.min()), 2), 'mean q', round(float(Q.mean()), 2), flush=True)
