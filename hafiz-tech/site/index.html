@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafiz-Tech · iPhone par série</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Jost:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0d1220);--card:light-dark(#fff,#161d30);--ink:light-dark(#0e1a33,#e8edf7);--mut:light-dark(#5a6680,#93a0bb);--blue:#184894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:18px max(4vw,16px)}
+header h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 Jost,sans-serif}
+header p{margin:4px 0 0;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;padding:24px max(4vw,16px)}
+figure{margin:0;background:var(--card);border-radius:14px;padding:8px}
+figure img{width:100%;display:block;border-radius:8px;aspect-ratio:1;background:#ccc}
+figcaption{display:flex;justify-content:space-between;gap:8px;padding:8px 4px 2px}
+.warn{color:#c0392b;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Hafiz-Tech · iPhone par série</h1><p>12 affiches 4961 × 4961 px (format de l'export original), montées sur le fichier source « AFFICHE IPHONE ».</p></header>
+<main class="grid" id="g"></main>
+<script>
+const PLATE=Object.fromEntries(['01_iphone_xr','02_iphone_11','03_iphone_12','04_iphone_13','05_iphone_14','06_iphone_15','07_iphone_16','08_iphone_17','09_iphone_17_pro','10_iphone_17_pro_max','11_iphone_17_air','12_iphone_18'].map(k=>[k,'plates/'+k+'.jpg']));
+const DEF=[
+ {f:'01_iphone_xr',t:'XR',models:['iPhone XR'],gb:['64 Go','256 Go'],price:100000},
+ {f:'02_iphone_11',t:'11 Série',models:['11','11 Pro','11 Pro Max'],gb:['64 Go','256 Go'],price:110000},
+ {f:'03_iphone_12',t:'12 Série',models:['12 mini','12','12 Pro','12 Pro Max'],gb:['64 Go','128 Go','256 Go'],price:120000},
+ {f:'04_iphone_13',t:'13 Série',models:['13 mini','13','13 Pro','13 Pro Max'],gb:['128 Go','256 Go'],price:170000},
+ {f:'05_iphone_14',t:'14 Série',models:['14','14 Plus','14 Pro','14 Pro Max'],gb:['128 Go','256 Go'],price:200000},
+ {f:'06_iphone_15',t:'15 Série',models:['15','15 Plus','15 Pro','15 Pro Max'],gb:['128 Go','256 Go'],price:270000},
+ {f:'07_iphone_16',t:'16 Série',models:['16e','16','16 Plus','16 Pro','16 Pro Max'],gb:['128 Go','256 Go','512 Go'],price:350000},
+ {f:'08_iphone_17',t:'17 Série',models:['iPhone 17'],gb:['256 Go','512 Go'],price:600000},
+ {f:'09_iphone_17_pro',t:'17 Pro',models:['iPhone 17 Pro'],gb:['256 Go','512 Go','1 To'],price:0},
+ {f:'10_iphone_17_pro_max',t:'17 Pro Max',models:['iPhone 17 Pro Max'],gb:['256 Go','512 Go','1 To'],price:0},
+ {f:'11_iphone_17_air',t:'17 Air',models:['iPhone 17 Air'],gb:['256 Go','512 Go'],price:450000},
+ {f:'12_iphone_18',t:'18 Série',models:['iPhone 18'],gb:['256 Go','512 Go','1 To'],price:950000},
+];
+const img={};
+const load=s=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=s});
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+/* titrage source vectorisé (Helvetica condensé) -> Archivo extra-condensed 900, chasse calée à 1 % */
+const TF=(w,s,st='extra-condensed')=>`${w} ${st} ${s}px Archivo, sans-serif`;
+const CY='#21A9E2';   /* cyan du fichier source : 0.129 0.663 0.886 */
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function fitSize(c,t,max,size,w,st){c.font=TF(w,size,st);while(c.measureText(t).width>max&&size>16){size-=1;c.font=TF(w,size,st)}return size}
+function cyanLine(c,t,x,base,size){
+ c.font=TF(800,size);
+ c.save();c.shadowColor='rgba(0,22,62,.85)';c.shadowBlur=7;c.shadowOffsetX=3;c.shadowOffsetY=4;c.fillStyle=CY;c.fillText(t,x,base);c.restore();
+ c.fillStyle=CY;c.fillText(t,x,base);
+}
+function poster(d,PX=1080,type='image/png'){
+ const S=PX/1080;const cv=document.createElement('canvas');cv.width=cv.height=PX;const c=cv.getContext('2d');c.scale(S,S);c.imageSmoothingQuality='high';
+ c.drawImage(img[d.f],0,0,1080,1080);
+ const X=815;c.textAlign='center';c.textBaseline='alphabetic';
+ /* même corps et mêmes lignes de base que « toutes / les séries » (304 / 386) */
+ const S0=98.6;
+ cyanLine(c,d.t,X,304,fitSize(c,d.t,440,S0,800));
+ let y=304;
+ if(d.models.length>1){const mt=d.models.join(' · ');const s=fitSize(c,mt,440,34,700,'condensed');c.font=TF(700,s,'condensed');c.fillStyle='#fff';c.fillText(mt,X,y+44);y+=44}
+ // capacités : pastilles blanches pleines, texte bleu
+ y+=18;c.font='700 24px Jost';const gw=d.gb.map(g=>c.measureText(g).width+34),gt=gw.reduce((a,b)=>a+b,0)+(gw.length-1)*12;
+ let gx=X-gt/2;d.gb.forEach((g,i)=>{c.save();c.shadowColor='rgba(0,22,62,.35)';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle='#fff';rr(c,gx,y,gw[i],40,20);c.fill();c.restore();c.fillStyle='#174a9b';c.fillText(g,gx+gw[i]/2,y+28);gx+=gw[i]+12});
+ y+=40;
+ // prix
+ if(d.price){
+  c.font='600 26px Jost';c.fillStyle='#fff';c.fillText('À partir de',X,y+36);
+  const n=fmt(d.price),u=' FCFA';c.font=TF(900,86,'condensed');const wn=c.measureText(n).width;c.font=TF(800,40,'condensed');const wu=c.measureText(u).width;
+  const base=Math.min(y+36+80,526);let x0=X-(wn+wu)/2;c.textAlign='left';
+  c.save();c.shadowColor='rgba(0,22,62,.7)';c.shadowBlur=8;c.shadowOffsetX=2;c.shadowOffsetY=4;c.font=TF(900,86,'condensed');c.fillStyle='#fff';c.fillText(n,x0,base);c.restore();x0+=wn;
+  c.save();c.shadowColor='rgba(0,22,62,.6)';c.shadowBlur=5;c.shadowOffsetY=2;c.font=TF(800,40,'condensed');c.fillStyle=CY;c.fillText(u,x0,base);c.restore();c.textAlign='center';
+ } else {c.font='700 26px Jost';c.fillStyle='#ff6b6b';c.fillText('PRIX À CONFIRMER',X,y+60)}
+ return cv.toDataURL(type,.92);
+}
+window.renderOne=i=>[DEF[i].f,poster(DEF[i],4961)];window.N=DEF.length;
+(async()=>{
+ await Promise.all(Object.entries(PLATE).map(async([k,v])=>{img[k]=await load(v)}));
+ for(const f of [TF(900,100),TF(800,100),TF(900,86,'condensed'),TF(800,40,'condensed'),TF(700,34,'condensed'),'600 26px Jost','700 24px Jost','700 26px Jost'])await document.fonts.load(f);
+ const g=document.getElementById('g');
+ DEF.forEach(d=>{const u=poster(d,1080,'image/jpeg');const f=document.createElement('figure');
+  f.innerHTML=`<img alt="Affiche iPhone ${d.t}" src="${u}"><figcaption><b>iPhone ${d.t}</b>${!d.price?'<span class="warn">prix à confirmer</span>':''}</figcaption>`;g.append(f)});
+ window.ready=true;
+})();
+</script>
+</body>
+</html>
