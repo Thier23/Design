@@ -103,7 +103,11 @@ window.renderOne=i=>[DEF[i].f,poster(DEF[i],4961)];window.N=DEF.length;
   f.innerHTML=`<img alt="Affiche ${nm}" src="${u}"><figcaption><b>${nm}</b></figcaption><div class="ctl"><label>Prix (FCFA) <input type="number" step="1000" min="0" value="${d.price||''}"></label><button>Télécharger 4961 px</button></div>`;
   const inp=f.querySelector('input'),im=f.querySelector('img');
   inp.addEventListener('input',()=>{d.price=+inp.value||0;SAVE[d.f]=d.price;localStorage.setItem(KEY,JSON.stringify(SAVE));im.src=poster(d,1080,'image/jpeg')});
-  f.querySelector('button').addEventListener('click',()=>{const a=document.createElement('a');a.href=poster(d,4961,'image/png');a.download=d.f+'.png';a.click()});
+  f.querySelector('button').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Préparation…';
+   try{const u=poster(d,4961,'image/png');const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){const blob=await (await fetch(u)).blob();await dl.save({filename:d.f+'.png',data:blob})}
+    else{const a=document.createElement('a');a.href=u;a.download=d.f+'.png';a.click()}
+    b.textContent='Télécharger 4961 px'}catch(err){b.textContent='Réessayer'}b.disabled=false});
   g.append(f)});
  window.ready=true;
 })();
