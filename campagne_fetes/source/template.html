@@ -21,9 +21,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 #sb{left:0;right:0;top:0;height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 54px;font-weight:600;font-size:34px;color:#fff;z-index:30}
 #sb .ic{display:flex;gap:14px;align-items:center}
 /* header */
-#logo{left:46px;top:110px;width:250px;height:150px;border-radius:24px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+#logo{left:46px;top:170px;width:250px;height:150px;border-radius:24px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 #logo img{width:212px}
-#fete{right:54px;top:150px;text-align:right;color:var(--gold);font-weight:800;font-size:36px;line-height:1.25}
+#fete{right:54px;top:205px;text-align:right;color:var(--gold);font-weight:800;font-size:36px;line-height:1.25}
 #fete small{display:block;font-size:22px;font-weight:600;color:#fff;opacity:.75;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
 /* incoming call */
 #inc{left:0;right:0;top:300px;text-align:center}
@@ -91,8 +91,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 #o-mail{left:0;right:0;top:880px;text-align:center;font-weight:700;font-size:44px}
 #o-soc{left:0;right:0;top:980px;display:flex;justify-content:center;gap:28px}
 #o-soc div{width:100px;height:100px;border-radius:50%;display:grid;place-items:center}
-#o-logo{left:50%;top:1160px;width:520px;margin-left:-260px;height:300px;border-radius:34px;background:#fff;display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-#o-logo img{width:440px}
+#o-logo{left:50%;top:1160px;width:460px;margin-left:-230px;height:250px;border-radius:34px;background:#fff;display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#o-logo img{width:390px}
 #o-info{left:0;right:0;top:1510px;text-align:center;font-weight:600;font-size:34px;color:#DDE2EA;line-height:1.5}
 #conf i{position:absolute;width:16px;height:26px;border-radius:3px}
 
@@ -105,7 +105,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 #famcard{left:60px;width:960px;top:1000px;border-radius:34px;overflow:hidden;background:#fff;padding:10px;box-shadow:0 26px 60px rgba(0,0,0,.5)}
 #famcard .in{position:relative;width:940px;height:529px;border-radius:26px;overflow:hidden}
 #famcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-</style></head><body>
+#avahat{position:absolute;left:150px;top:-92px;width:200px;transform:rotate(14deg);z-index:5}
+#ologohat{position:absolute;left:-40px;top:-70px;width:150px;transform:rotate(-18deg)}
+#o-joy{left:50%;top:1440px;width:640px;margin-left:-320px;text-align:center;padding:16px 20px;border-radius:24px;background:linear-gradient(160deg,#D0142C,#8E0A20);color:#FFD36B;font-weight:900;font-size:46px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+</style><script src="festive.js"></script></head><body>
 <div id="st">
  <div id="bokeh"></div><div id="spark"></div>
  <div class="abs" id="sb"><span>19:24</span><span class="ic">{{SIGNAL}}{{WIFI}}{{BATT}}</span></div>
@@ -113,7 +116,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
   <div class="abs" id="logo"><img src="assets/logo.png"></div>
   <div class="abs" id="fete">Spécial fêtes<br>Noël &amp; Nouvel An</div>
   <div class="abs" id="inc"><div class="lab" id="lab">Appel entrant…</div></div>
-  <div class="abs" id="ava"><div class="ring" id="ring"></div><div class="rip" id="r1"></div><div class="rip" id="r2"></div><div class="rip" id="r3"></div><div class="core">{{HOUSE}}</div></div>
+  <div class="abs" id="ava"><div class="ring" id="ring"></div><div class="rip" id="r1"></div><div class="rip" id="r2"></div><div class="rip" id="r3"></div><div class="core">{{HOUSE}}</div><div id="avahat"></div></div>
   <div class="abs" id="name">Votre future villa<br>vous appelle !</div>
   <div class="abs" id="sub">Bingerville · Villas basses &amp; duplex<br>4 et 5 pièces · Livraison au gros œuvre</div>
   <div class="abs" id="btns">
@@ -173,8 +176,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
    <div class="abs" id="o-call"><div class="c">{{PHONE_G}}</div><div><b>Appelez maintenant</b><strong>{{TEL}}</strong></div></div>
    <div class="abs" id="o-mail">{{EMAIL}}</div>
    <div class="abs" id="o-soc"><div id="so1" style="background:#1877F2">{{FB}}</div><div id="so2" style="background:#FF0000">{{YT}}</div><div id="so3" style="background:linear-gradient(45deg,#F9A825,#E91E63,#8E24AA)">{{IG}}</div><div id="so4" style="background:#000;border:2px solid #333">{{TT}}</div></div>
-   <div class="abs" id="o-logo"><img src="assets/logo.png"></div>
-   <div class="abs" id="o-info">Bingerville · Villas Familiale, Douceur &amp; Bonheur<br>Villas basses &amp; duplex · 4 et 5 pièces</div>
+   <div class="abs" id="o-logo" style="overflow:visible"><img src="assets/logo.png"><div id="ologohat"></div></div>
+   <div class="abs" id="o-joy">Joyeuses fêtes !</div>
    <div class="legal" id="s7legal">{{LEGAL}}</div>
  </div>
 </div>
@@ -197,7 +200,20 @@ function mouthOpen(t){const v=Math.sin(t*23)+Math.sin(t*14.3+1)+.6*Math.sin(t*7.
 const BEAT=60/118, T_ACC=7.1;
 const SC=[[7.7,12.1],[12.1,15.7],[15.7,19.3],[19.3,22.9],[22.9,26.9],[26.9,31.5],[31.5,99]];
 const TALK=[[7.95,9.9],[10.6,11.9],[12.2,13.6],[15.8,17.6],[19.4,21.1],[23.0,24.9],[27.0,28.3]];
+$('avahat').innerHTML=FX.hatSVG(200);$('ologohat').innerHTML=FX.hatSVG(150);
+const fxSnow=FX.snow($('st'),55,1080,1920,{gold:true,back:true});
+const LW=document.createElement('div');LW.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:45';$('st').appendChild(LW);
+const fxLights=FX.lights(LW,96,1080,15,60,{z:45});
+const OW=document.createElement('div');OW.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:44';$('st').appendChild(OW);
+const fxOrn=FX.ornaments(OW,[[90,220,'#C8102E',30],[220,170,'#E8B84A',24],[860,190,'#2DB34A',28],[990,240,'#C8102E',32]],{z:44});
+const fxB=FX.bursts($('st'),[[7.15,540,760,60,1.3],[7.4,220,560,40,.9],[7.6,860,600,40,.9],[29.15,200,620,44,.9],[29.4,880,560,44,.9],[32.2,190,330,48,1.0],[32.5,890,300,48,1.0],[34.2,540,220,56,1.1],[35.6,200,420,40,.9],[35.9,880,440,40,.9]],{z:46});
 window.seek=function(t){
+  fxSnow(t);fxB(t);
+  {const inc=t<7.4, out=t>=31.5; LW.style.opacity=inc?1-Math.min(1,Math.max(0,(t-7.1)/.3)):(out?Math.min(1,(t-31.5)/.5):0); fxLights(t);
+   OW.style.opacity=out?1:0; fxOrn(t,out?1-Math.pow(1-Math.min(1,(t-31.5)/1.0),3):0);}
+  {const p=Math.min(1,Math.max(0,(t-1.3)/.5));$('avahat').style.opacity=p>0?1:0;$('avahat').style.transform=`translateY(${-500*(1-(1-Math.pow(1-p,3)))}px) rotate(${14+Math.sin(t*2.2)*4}deg)`;}
+  {const a=31.5+2.3;const p=Math.min(1,Math.max(0,(t-a)/.5));$('ologohat').style.opacity=p>0?1:0;$('ologohat').style.transform=`translateY(${-400*(Math.pow(1-p,3))}px) rotate(${-18+Math.sin(t*2)*3}deg)`;}
+  {const a=31.5+2.6;const p=Math.min(1,Math.max(0,(t-a)/.5));$('o-joy').style.opacity=p;$('o-joy').style.transform=`scale(${.7+.3*(1-Math.pow(1-p,3))})`;}
   BK.forEach(b=>{st(b.e,{left:((b.x+b.vx*t)%1300-110)+'px',top:(((b.y+b.vy*t)%2100+2100)%2100-150)+'px'});});
   SP.forEach(s=>{const y=((s.y+s.v*t)%1960);st(s.e,{left:(s.x+Math.sin(t*.8+s.ph)*24)+'px',top:(y-20)+'px',opacity:(.35+.65*Math.abs(Math.sin(t*2+s.ph)))*cl(t/0.5),transform:`scale(${s.sz})`});});
   st('st',{filter:`brightness(${.25+.75*oC(P(t,0,.5))})`});
@@ -221,7 +237,7 @@ window.seek=function(t){
   rise('logo',t,.2,.5,-20);rise('fete',t,.35,.5,-20);
   {const hide=oC(P(t,T_ACC+.1,T_ACC+.5));st('logo',{opacity:(+$('logo').style.opacity)*(1-hide)});st('fete',{opacity:(+$('fete').style.opacity)*(1-hide)});}
   // ---- in-call bar
-  {const a=oB(P(t,T_ACC+.3,T_ACC+.8));st('bar',{opacity:cl(P(t,T_ACC+.3,T_ACC+.5)),transform:`translateY(${(1-a)*-80}px)`});
+  {const a=oB(P(t,T_ACC+.3,T_ACC+.8));st('bar',{opacity:cl(P(t,T_ACC+.3,T_ACC+.5))*(1-P(t,31.5,31.9)),transform:`translateY(${(1-a)*-80}px)`});
    const sec=Math.max(0,Math.floor(t-T_ACC));$('tm').textContent='En communication · 00:'+String(sec).padStart(2,'0');
    [...$('wave').children].forEach((w,k)=>{w.style.height=(14+40*Math.abs(Math.sin(t*6+k*1.3))*(t>T_ACC?1:0))+'px';});}
   // ---- scenes visibility
@@ -253,7 +269,7 @@ window.seek=function(t){
   // outro
   {const a=SC[6][0];{const p=oE(P(t,a+.1,a+.9));st('o-h',{opacity:p,transform:`translateY(${(1-p)*60}px)`});}
    popc('o-call',t,a+.7,.6);{const k=t>a+1.4?1+.035*Math.sin((t-a)*6):1;$('o-call').style.transform+=` scale(${k})`;}
-   rise('o-mail',t,a+1.2);[1,2,3,4].forEach((k,i)=>popc('so'+k,t,a+1.4+i*.1,.45));popc('o-logo',t,a+1.9,.6);rise('o-info',t,a+2.3);rise('s7legal',t,a+2.5,.5,60);}
+   rise('o-mail',t,a+1.2);[1,2,3,4].forEach((k,i)=>popc('so'+k,t,a+1.4+i*.1,.45));popc('o-logo',t,a+1.9,.6);rise('s7legal',t,a+2.5,.5,60);}
 };
 seek(0);
 </script></body></html>

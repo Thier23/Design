@@ -99,6 +99,20 @@ add(kick(),45.2,1.0); add(brass([mf(m) for m in (60,64,67,72,76)],.9),45.2,.5); 
 def whoosh(d=.45):
     n=rng.standard_normal(int(d*SR)); t=tt(d); return lp(n,.25)*np.sin(np.pi*t/d)**1.5
 for tw in (21.6,25.2,28.8,32.4,36.4,41.0): add(whoosh(),tw-.22,.18)
+
+# ---- festive SFX: fireworks (thump + crackle) and sparkle on hat drops
+def firework():
+    t=tt(1.4); thump=np.sin(2*np.pi*np.cumsum(70+60*np.exp(-t/.05))/SR)*np.exp(-t/.12)*.8
+    cr=np.zeros(len(t))
+    for k in range(45):
+        i=int((0.12+rng.random()*1.0)*SR); n=int(.012*SR)
+        if i+n<len(t): cr[i:i+n]+=np.diff(rng.standard_normal(n),prepend=0)*np.exp(-np.arange(n)/SR/.003)*(1-i/len(t))
+    return thump+cr*.9
+for tf in (4.35,4.75,5.05,5.9,6.1,16.65,16.9,17.1,38.65,38.9,41.7,42.0,43.7,45.1,45.4):
+    add(firework(),tf-.05,.30,(rng.random()-.5)*.8)
+for th in (5.4,10.8,43.3):
+    for j,m in enumerate((88,91,95,100)): add(glock(mf(m),.8),th+j*.06,.16,(-.3 if j%2 else .3))
+
 # soft clip + normalize
 mx=max(np.abs(L).max(),np.abs(R).max()); L/=mx; R/=mx
 L=np.tanh(L*1.6)/np.tanh(1.6); R=np.tanh(R*1.6)/np.tanh(1.6)

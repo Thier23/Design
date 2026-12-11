@@ -11,8 +11,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
 #tag{position:absolute;left:0;right:0;top:1200px;text-align:center;font-family:Man,sans-serif;font-size:50px;padding:0 40px;letter-spacing:.005em}
 #tag span{display:inline-block;margin:0 .13em}
 #tag .g{color:#5f6264;font-weight:500}#tag .r{color:#87171C;font-weight:800}
+#wipe{position:absolute;inset:0;z-index:60}
 #wipe div{position:absolute;top:-10%;bottom:-10%;width:150%;left:-25%}
-</style></head><body><div id="stage">
+#hat{position:absolute;left:228px;top:468px;width:170px;z-index:30;transform-origin:30% 90%}
+#joy{position:absolute;left:50%;top:1320px;transform-origin:50% 50%;margin-left:-360px;width:720px;text-align:center;font-family:Man,sans-serif;font-weight:800;font-size:68px;z-index:30;color:#FFD36B;
+ background:linear-gradient(160deg,#D0142C,#8E0A20);border-radius:28px;padding:22px 20px 20px;box-shadow:0 18px 40px rgba(140,10,30,.35);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+#joy small{display:block;font-size:30px;font-weight:600;color:#fff;margin-top:6px;text-shadow:none}
+</style><script src="festive.js"></script></head><body><div id="stage">
 <div id="logo"><svg viewBox="0 0 184.252 99.2126" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>
 <g>
 <g id="glyph-0-0">
@@ -117,6 +122,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
 </svg></div>
 <div id="line"></div>
 <div id="tag"><span class="g">Nous</span><span class="g">bâtissons</span><span class="r">la</span><span class="r">maison</span><span class="r">de</span><span class="r">vos</span><span class="r">rêves</span></div>
+<div id="hat"></div><div id="joy">Joyeuses fêtes !<small>Noël &amp; Nouvel An avec TP N’SIKAN</small></div>
 <div id="wipe"><div id="w1" style="background:#3E9A2C"></div><div id="w2" style="background:#A20B25"></div><div id="w3" style="background:#fff"></div></div>
 </div><script>
 const $=i=>document.getElementById(i);
@@ -125,7 +131,18 @@ const oC=x=>1-Math.pow(1-x,3),ioC=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,oE=x=>x
 const oB=x=>{const c1=1.3,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
 function fall(id,t,a,d,rot){const p=P(t,a,a+d);const e=oB(p);const e2=oC(p);
   $(id).style.opacity=p>0?1:0;$(id).style.transform=`translateY(${-115*(1-e)}px) rotate(${rot*(1-e2)}deg)`;}
+const ST=$('stage');
+$('hat').innerHTML=FX.hatSVG(170);
+const fxSnow=FX.snow(ST,70,1080,1920,{gold:true,z:20});
+const fxLights=FX.lights(ST,70,1080,16,70,{z:25});
+const fxOrn=FX.ornaments(ST,[[110,150,'#C8102E',34],[250,90,'#E8B84A',26],[830,110,'#2DB34A',30],[970,170,'#C8102E',36]],{z:24});
+const fxB=FX.bursts(ST,[[4.35,540,760,60,1.3],[4.75,200,500,44,.9],[5.05,880,540,44,.9],[5.9,170,1380,40,.8],[6.1,910,1400,40,.8]],{z:35});
 window.seek=function(t){
+  fxSnow(t);fxLights(t);fxOrn(t,1-Math.pow(1-Math.min(1,Math.max(0,(t-0.2)/1.0)),3));fxB(t);
+  {const p=Math.min(1,Math.max(0,(t-4.85)/0.55));const e=p<1?1-Math.pow(1-p,3):1;const bounce=p>=1?Math.sin(Math.min((t-5.4)*8,Math.PI))*-8:0;
+   $('hat').style.opacity=t<4.85?0:1;$('hat').style.transform=`translateY(${-700*(1-e)+bounce}px) rotate(${-14+Math.sin(t*2)*3}deg)`;}
+  {const p=Math.min(1,Math.max(0,(t-5.5)/0.6));$('joy').style.opacity=p;$('joy').style.transform=`scale(${.7+.3*(1-Math.pow(1-p,3))})`;}
+
   // global slow zoom-in
   const z=.86+.14*ioC(P(t,2.0,4.6));$('logo').style.transform=`scale(${z})`;
   // diamond: draw, fill, then morph into the bottom-middle red block
