@@ -95,15 +95,23 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 #o-logo img{width:440px}
 #o-info{left:0;right:0;top:1510px;text-align:center;font-weight:600;font-size:34px;color:#DDE2EA;line-height:1.5}
 #conf i{position:absolute;width:16px;height:26px;border-radius:3px}
-</style><script src="chars.js"></script></head><body>
+
+.full{position:absolute;left:0;right:0;top:-260px;height:1920px;overflow:hidden}
+.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fr{opacity:0}
+#pip .f{position:absolute;width:560px;left:-180px;top:-40px}
+.vtag{position:absolute;padding:16px 32px;border-radius:100px;font-weight:900;font-size:36px;letter-spacing:.05em;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.vtag span{font-weight:600;opacity:.9}
+#famcard{left:60px;width:960px;top:1000px;border-radius:34px;overflow:hidden;background:#fff;padding:10px;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+#famcard .in{position:relative;width:940px;height:529px;border-radius:26px;overflow:hidden}
+#famcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style></head><body>
 <div id="st">
  <div id="bokeh"></div><div id="spark"></div>
  <div class="abs" id="sb"><span>19:24</span><span class="ic">{{SIGNAL}}{{WIFI}}{{BATT}}</span></div>
  <div id="shake">
   <div class="abs" id="logo"><img src="assets/logo.png"></div>
   <div class="abs" id="fete">Spécial fêtes<br>Noël &amp; Nouvel An</div>
-
-  <!-- incoming -->
   <div class="abs" id="inc"><div class="lab" id="lab">Appel entrant…</div></div>
   <div class="abs" id="ava"><div class="ring" id="ring"></div><div class="rip" id="r1"></div><div class="rip" id="r2"></div><div class="rip" id="r3"></div><div class="core">{{HOUSE}}</div></div>
   <div class="abs" id="name">Votre future villa<br>vous appelle !</div>
@@ -115,68 +123,59 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
   <div class="abs" id="hint">Ne la laissez pas sonner…</div>
  </div>
  <div class="abs" id="tap"></div>
-
- <!-- in-call bar -->
- <div class="abs" id="bar"><div class="av" style="overflow:hidden;position:relative;background:#2A3346"><div id="advBar" style="position:absolute;left:-22px;top:-12px;width:128px;height:256px"></div></div><div class="t"><b>Votre conseiller TP N'SIKAN</b><span><i></i><em id="tm" style="font-style:normal">00:00</em></span></div>
+ <div class="abs" id="bar"><div class="av" style="overflow:hidden;position:relative"><img src="assets/c_talk_closed.jpg" style="position:absolute;width:330px;left:-110px;top:-40px"></div><div class="t"><b>Votre conseiller TP N'SIKAN</b><span><i></i><em id="tm" style="font-style:normal">00:00</em></span></div>
    <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i></div><div class="end">{{HANGUP_S}}</div></div>
+ <div class="abs" id="pip"><img class="f fr" id="pipO" src="assets/c_talk_open.jpg"><img class="f" id="pipC" src="assets/c_talk_closed.jpg"><span>Votre conseiller</span></div>
 
- <div class="abs" id="pip" style="background:linear-gradient(160deg,#2A3346,#151A25)"><div id="advPip" style="position:absolute;left:-80px;top:-50px;width:360px;height:720px"></div><span>Votre conseiller</span></div>
- <!-- S1 hello -->
  <div class="scene" id="s1">
-   <div class="vid"><img id="s1img" src="assets/bonheur.webp" style="filter:blur(10px) brightness(.55)"></div><div class="shade"></div>
-   <div class="abs" id="advBig" style="left:100px;top:150px;width:880px;height:1760px"></div>
+   <div class="full" id="s1full">
+     <img id="wA" src="assets/c_wave_a.jpg"><img id="wB" class="fr" src="assets/c_wave_b.jpg">
+     <img id="tO" class="fr" src="assets/c_talk_open.jpg"><img id="tC" class="fr" src="assets/c_talk_closed.jpg">
+   </div>
+   <div class="shade"></div>
    <div class="live"><i></i>Appel vidéo</div>
    <div class="self">Vous</div>
-   <div class="bub" id="s1b1" style="top:1060px;max-width:960px"><small>Votre conseiller TP N'SIKAN</small>Allô ! Votre <em>future villa</em><br>vous attend…</div>
-   <div class="bub" id="s1b2" style="top:1330px;max-width:960px">… à <em>Bingerville</em>. Je vous la présente ?</div>
-   <div class="tag" id="s1t" style="left:60px;top:1520px;background:var(--red)">{{PIN}} BINGERVILLE</div>
+   <div class="bub" id="s1b1" style="top:1080px;max-width:960px"><small>Votre conseiller TP N'SIKAN</small>Bonsoir ! Votre <em>future villa</em> vous attend à <em>Bingerville</em>.</div>
+   <div class="bub" id="s1b2" style="top:1340px;max-width:960px">Je vous présente nos <em>3 villas</em> ?</div>
  </div>
- <!-- S2 types -->
  <div class="scene" id="s2">
-   <div class="bub" id="s2b" style="top:60px"><small>Votre conseiller</small>Villa basse ou <em>duplex</em> ?<br>À vous de choisir.</div>
-   <div class="card" id="s2c1" style="top:330px;left:110px;width:860px"><img src="assets/bonheur.webp"><div class="nc">Image non contractuelle</div></div>
-   <div class="tag" id="s2t1" style="left:140px;top:300px;background:var(--green)">VILLA BASSE</div>
-   <div class="card" id="s2c2" style="top:820px;left:110px;width:860px"><img src="assets/douceur.webp"><div class="nc">Image non contractuelle</div></div>
-   <div class="tag" id="s2t2" style="left:140px;top:790px;background:var(--red)">DUPLEX</div>
+   <div class="bub" id="s2b" style="top:60px"><small>Votre conseiller</small>Voici la <em>Villa Familiale</em>.</div>
+   <div class="card" id="s2c" style="top:330px"><img src="assets/familiale.jpg"><div class="nc">Image non contractuelle</div></div>
+   <div class="vtag" id="s2t" style="left:90px;top:1060px;background:var(--red)">VILLA FAMILIALE <span>· DUPLEX</span></div>
  </div>
- <!-- S3 rooms -->
  <div class="scene" id="s3">
-   <div class="bub" id="s3b" style="top:60px"><small>Votre conseiller</small>De la place pour <em>toute la famille</em>.</div>
-   <div class="abs" id="s3n4" style="left:60px;top:330px;width:455px;height:420px;border-radius:40px;background:linear-gradient(160deg,#E0233F,#9E0A20);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 26px 60px rgba(0,0,0,.45)"><div style="font-weight:900;font-size:220px;line-height:1">4</div><div style="font-weight:800;font-size:52px;letter-spacing:.08em">PIÈCES</div></div>
-   <div class="abs" id="s3n5" style="left:565px;top:330px;width:455px;height:420px;border-radius:40px;background:linear-gradient(160deg,#3BC45A,#1E8A36);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 26px 60px rgba(0,0,0,.45)"><div style="font-weight:900;font-size:220px;line-height:1">5</div><div style="font-weight:800;font-size:52px;letter-spacing:.08em">PIÈCES</div></div>
-   <div class="card" id="s3c" style="top:800px"><img src="assets/douceur.webp"><div class="nc">Image non contractuelle</div></div>
+   <div class="bub" id="s3b" style="top:60px"><small>Votre conseiller</small>La <em>Villa Douceur</em>, moderne et élégante.</div>
+   <div class="card" id="s3c" style="top:330px"><img src="assets/douceur.webp"><div class="nc">Image non contractuelle</div></div>
+   <div class="vtag" id="s3t" style="left:90px;top:1000px;background:var(--red)">VILLA DOUCEUR <span>· DUPLEX</span></div>
  </div>
- <!-- S4 gros oeuvre -->
  <div class="scene" id="s4">
-   <div class="bub" id="s4b" style="top:60px"><small>Votre conseiller</small>Livrée au <em>gros œuvre</em>,<br>finitions à votre goût.</div>
-   <div class="card" id="s4c" style="top:360px;left:110px;width:860px"><img src="assets/douceur_go.webp"></div>
-   <div class="abs" id="s4l" style="left:60px;right:60px;top:1060px;display:flex;flex-direction:column;gap:22px;align-items:center">
-     <div class="chip" id="s4k1">{{CHECK}} Un suivi sérieux, étape par étape</div>
-     <div class="chip" id="s4k2">{{CHECK}} Promoteur immobilier agréé</div>
-   </div>
+   <div class="bub" id="s4b" style="top:60px"><small>Votre conseiller</small>Et la <em>Villa Bonheur</em>, de plain-pied.</div>
+   <div class="card" id="s4c" style="top:330px"><img src="assets/bonheur.webp"><div class="nc">Image non contractuelle</div></div>
+   <div class="vtag" id="s4t" style="left:90px;top:840px;background:var(--green)">VILLA BONHEUR <span>· VILLA BASSE</span></div>
  </div>
- <!-- S5 price -->
  <div class="scene" id="s5">
-   <div class="bub" id="s5b" style="top:60px"><small>Votre conseiller</small>Et le plus beau ? <em>Mon prix.</em></div>
-   <div class="abs" id="pcard"><div class="from" id="s5f">À PARTIR DE</div><div class="dg" id="s5d"></div><div class="cur">F CFA</div><div class="ap">d'apport initial</div><div class="fete">Spécial fêtes · Noël &amp; Nouvel An</div></div>
-   <div class="abs" id="fam" style="left:0;right:0;top:960px;height:640px">
-     <div class="abs" id="famDad" style="left:170px;top:20px;width:300px;height:600px"></div>
-     <div class="abs" id="famMom" style="left:400px;top:40px;width:285px;height:570px"></div>
-     <div class="abs" id="famKid" style="left:640px;top:250px;width:185px;height:370px"></div>
-     <div class="abs" id="keys" style="left:800px;top:120px;font-size:0"></div>
-   </div>
-   <div class="abs" id="conf" style="left:0;right:0;top:0;bottom:0;pointer-events:none"></div>
-   <div class="legal" id="s5legal">{{LEGAL}}</div>
+   <div class="bub" id="s5b" style="top:60px"><small>Votre conseiller</small><em>4 et 5 pièces</em>, livrées au gros œuvre.</div>
+   <div class="abs" id="s5n4" style="left:60px;top:330px;width:455px;height:360px;border-radius:40px;background:linear-gradient(160deg,#E0233F,#9E0A20);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 26px 60px rgba(0,0,0,.45)"><div style="font-weight:900;font-size:200px;line-height:1">4</div><div style="font-weight:800;font-size:48px;letter-spacing:.08em">PIÈCES</div></div>
+   <div class="abs" id="s5n5" style="left:565px;top:330px;width:455px;height:360px;border-radius:40px;background:linear-gradient(160deg,#3BC45A,#1E8A36);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 26px 60px rgba(0,0,0,.45)"><div style="font-weight:900;font-size:200px;line-height:1">5</div><div style="font-weight:800;font-size:48px;letter-spacing:.08em">PIÈCES</div></div>
+   <div class="card" id="s5c" style="top:740px;left:160px;width:760px"><img src="assets/douceur_go.webp"></div>
+   <div class="vtag" id="s5t" style="left:190px;top:715px;background:#3A4252">LIVRAISON AU GROS ŒUVRE</div>
+   <div class="abs" id="s5k" style="left:0;right:0;top:1360px;display:flex;justify-content:center"><div class="chip">{{CHECK}} Un suivi sérieux, étape par étape</div></div>
  </div>
- <!-- S6 outro -->
  <div class="scene" id="s6">
+   <div class="abs" id="conf" style="left:0;right:0;top:-260px;bottom:0;pointer-events:none"></div>
+   <div class="bub" id="s6b" style="top:60px"><small>Votre conseiller</small>Et le plus beau…<br><em>le prix !</em></div>
+   <div class="abs" id="pcard" style="top:330px;padding:44px 40px 40px"><div class="from" id="s6f">À PARTIR DE</div><div class="dg" id="s6d" style="font-size:130px;margin-top:20px"></div><div class="cur" style="font-size:64px">F CFA</div><div class="ap" style="font-size:36px;margin-top:12px">d'apport initial</div><div class="fete" style="margin-top:22px">Spécial fêtes · Noël &amp; Nouvel An</div></div>
+   <div class="abs" id="famcard" style="top:960px"><div class="in"><img id="fJ" src="assets/fam_jump.jpg"><img id="fL" class="fr" src="assets/fam_land.jpg"></div></div>
+   <div class="legal" id="s6legal">{{LEGAL}}</div>
+ </div>
+ <div class="scene" id="s7">
    <div class="abs" id="o-h">Ne laissez pas votre villa <em>sonner dans le vide.</em></div>
    <div class="abs" id="o-call"><div class="c">{{PHONE_G}}</div><div><b>Appelez maintenant</b><strong>{{TEL}}</strong></div></div>
    <div class="abs" id="o-mail">{{EMAIL}}</div>
    <div class="abs" id="o-soc"><div id="so1" style="background:#1877F2">{{FB}}</div><div id="so2" style="background:#FF0000">{{YT}}</div><div id="so3" style="background:linear-gradient(45deg,#F9A825,#E91E63,#8E24AA)">{{IG}}</div><div id="so4" style="background:#000;border:2px solid #333">{{TT}}</div></div>
    <div class="abs" id="o-logo"><img src="assets/logo.png"></div>
-   <div class="abs" id="o-info">Bingerville · Villas basses &amp; duplex · 4 et 5 pièces</div>
-   <div class="legal" id="s6legal">{{LEGAL}}</div>
+   <div class="abs" id="o-info">Bingerville · Villas Familiale, Douceur &amp; Bonheur<br>Villas basses &amp; duplex · 4 et 5 pièces</div>
+   <div class="legal" id="s7legal">{{LEGAL}}</div>
  </div>
 </div>
 <script>
@@ -186,79 +185,75 @@ const oC=x=>1-Math.pow(1-x,3),ioC=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,oE=x=>x
 const oB=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
 function st(id,o){const e=typeof id==='string'?$(id):id;for(const k in o)e.style[k]=o[k];}
 function rise(id,t,a,d=.5,dy=40){const p=oC(P(t,a,a+d));st(id,{opacity:p,transform:`translateY(${(1-p)*dy}px)`});}
-function pop(id,t,a,d=.45,base=''){const p=P(t,a,a+d);st(id,{opacity:cl(p*3),transform:`${base} scale(${.6+.4*oB(p)})`,transformOrigin:'0% 100%'});}
+function pop(id,t,a,d=.45){const p=P(t,a,a+d);st(id,{opacity:cl(p*3),transform:`scale(${.6+.4*oB(p)})`,transformOrigin:'0% 100%'});}
 function popc(id,t,a,d=.5){const p=P(t,a,a+d);st(id,{opacity:cl(p*3),transform:`scale(${.7+.3*oB(p)})`});}
-function out(id,t,a,d=.3){const p=P(t,a,a+d);return 1-p;}
-// deterministic particles
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const BK=[];for(let i=0;i<14;i++){const e=document.createElement('i');const s=120+rnd()*260;const col=['rgba(232,184,74,.22)','rgba(200,16,46,.22)','rgba(45,179,74,.16)','rgba(255,255,255,.08)'][i%4];
-  e.style.width=e.style.height=s+'px';e.style.background=col;$('bokeh').appendChild(e);BK.push({e,x:rnd()*1080,y:rnd()*1920,s,vx:(rnd()-.5)*14,vy:-6-rnd()*12});}
+const BK=[];for(let i=0;i<14;i++){const e=document.createElement('i');const s=120+rnd()*260;const col=['rgba(232,184,74,.22)','rgba(200,16,46,.22)','rgba(45,179,74,.16)','rgba(255,255,255,.08)'][i%4];e.style.width=e.style.height=s+'px';e.style.background=col;$('bokeh').appendChild(e);BK.push({e,x:rnd()*1080,y:rnd()*1920,vx:(rnd()-.5)*14,vy:-6-rnd()*12});}
 const SP=[];for(let i=0;i<46;i++){const e=document.createElement('i');$('spark').appendChild(e);SP.push({e,x:rnd()*1080,y:rnd()*1920,v:20+rnd()*40,ph:rnd()*6.28,sz:.5+rnd()*1.1});}
-function digits(v){const s=Math.round(v).toLocaleString('fr-FR').replace(/\s| | /g,' ');return s.split('').map(c=>c===' '?'<span class="sp"></span>':`<span>${c}</span>`).join('');}
-const T_ACC=7.6, SC=[[8.3,12.6],[12.6,16.8],[16.8,21.0],[21.0,25.2],[25.2,29.6],[29.6,99]];
-const ADV={skin:'#6B3E26',jacket:'#1F2A44',pants:'#1A2234',shirt:'#FFFFFF',hair:'#141414',tie:'#C8102E',beard:1,lapel:'#18213A'};
-$('advBig').innerHTML=personSVG('ab',ADV);$('advPip').innerHTML=personSVG('ap',ADV);$('advBar').innerHTML=personSVG('ar',ADV);
-$('famDad').innerHTML=personSVG('fd',{skin:'#7B4A2A',jacket:'#2DB34A',pants:'#2B3448',shirt:'#2DB34A',hair:'#141414',beard:1});
-$('famMom').innerHTML=personSVG('fm',{skin:'#8A5530',dress:'#C8102E',hair:'#1E120C',bun:1});
-$('famKid').innerHTML=personSVG('fk',{skin:'#8A5530',jacket:'#E8B84A',pants:'#2B3448',shirt:'#E8B84A',hair:'#141414'});
-$('keys').innerHTML='<svg width="90" height="90" viewBox="0 0 24 24"><circle cx="8" cy="9" r="5" fill="none" stroke="#E8B84A" stroke-width="2.4"/><path d="M12 11l9 9M17 16l2-2M19.5 18.5l1.5-1.5" stroke="#E8B84A" stroke-width="2.4" stroke-linecap="round"/></svg>';
-const CF=[];for(let i=0;i<60;i++){const e=document.createElement('i');e.style.background=['#E8B84A','#C8102E','#2DB34A','#FFFFFF'][i%4];$('conf').appendChild(e);CF.push({e,x:rnd()*1080,vx:(rnd()-.5)*700,vy:-520-rnd()*300,r:rnd()*720});}
+const CF=[];for(let i=0;i<70;i++){const e=document.createElement('i');e.style.cssText='position:absolute;width:16px;height:26px;border-radius:3px;opacity:0';e.style.background=['#E8B84A','#C8102E','#2DB34A','#FFFFFF'][i%4];$('conf').appendChild(e);CF.push({e,x:rnd()*1080,vx:(rnd()-.5)*120,vy:260+rnd()*260,r:rnd()*720,d:rnd()*1.2});}
+function digits(v){const s=Math.round(v).toLocaleString('fr-FR').replace(/\s|\u202f|\u00a0/g,' ');return s.split('').map(c=>c===' '?'<span class="sp"></span>':`<span>${c}</span>`).join('');}
+// mouth flap: deterministic syllable rhythm
+function mouthOpen(t){const v=Math.sin(t*23)+Math.sin(t*14.3+1)+.6*Math.sin(t*7.1);return v>0.25;}
+const BEAT=60/118, T_ACC=7.1;
+const SC=[[7.7,12.1],[12.1,15.7],[15.7,19.3],[19.3,22.9],[22.9,26.9],[26.9,31.5],[31.5,99]];
+const TALK=[[7.95,9.9],[10.6,11.9],[12.2,13.6],[15.8,17.6],[19.4,21.1],[23.0,24.9],[27.0,28.3]];
 window.seek=function(t){
-  // ambience
   BK.forEach(b=>{st(b.e,{left:((b.x+b.vx*t)%1300-110)+'px',top:(((b.y+b.vy*t)%2100+2100)%2100-150)+'px'});});
-  SP.forEach(s=>{const y=((s.y+s.v*t)%1960);st(s.e,{left:(s.x+Math.sin(t*.8+s.ph)*24)+'px',top:(y-20)+'px',opacity:(.35+.65*Math.abs(Math.sin(t*2+s.ph)))*cl(t/0.8),transform:`scale(${s.sz})`});});
-  // global fade-in
-  st('st',{filter:`brightness(${.2+.8*oC(P(t,0,.7))})`});
-  // ---- INCOMING (0 - 7.6)
-  const ring=t>=0.9&&t<T_ACC;
-  let sx=0,sr=0; if(ring){const ph=(t-0.9)%2.0; if(ph<1.1){sx=Math.sin(t*95)*7*Math.sin(Math.PI*ph/1.1); sr=Math.sin(t*80)*0.5*Math.sin(Math.PI*ph/1.1);} }
-  const leave=oC(P(t,T_ACC,T_ACC+.55));
+  SP.forEach(s=>{const y=((s.y+s.v*t)%1960);st(s.e,{left:(s.x+Math.sin(t*.8+s.ph)*24)+'px',top:(y-20)+'px',opacity:(.35+.65*Math.abs(Math.sin(t*2+s.ph)))*cl(t/0.5),transform:`scale(${s.sz})`});});
+  st('st',{filter:`brightness(${.25+.75*oC(P(t,0,.5))})`});
+  // ---- incoming call
+  const ring=t>=0.9&&t<T_ACC; let sx=0,sr=0; if(ring){const ph=(t-0.9)%2.0; if(ph<1.1){sx=Math.sin(t*95)*7*Math.sin(Math.PI*ph/1.1); sr=Math.sin(t*80)*0.5*Math.sin(Math.PI*ph/1.1);} }
+  const leave=oC(P(t,T_ACC,T_ACC+.5));
   st('shake',{transform:`translateX(${sx}px) rotate(${sr}deg)`});
-  rise('inc',t,.5,.6,20); $('inc').style.opacity=(+$('inc').style.opacity)*(1-leave);
+  rise('inc',t,.4,.5,20); $('inc').style.opacity=(+$('inc').style.opacity)*(1-leave);
   $('lab').style.opacity=t<T_ACC?(.55+.45*Math.abs(Math.cos(t*2.2))):1;
-  {const p=oB(P(t,.6,1.3));st('ava',{opacity:cl(P(t,.6,.9))*(1-leave),transform:`scale(${(.4+.6*p)*(1-.5*leave)}) translateY(${-leave*300}px)`});}
+  {const p=oB(P(t,.4,1.1));st('ava',{opacity:cl(P(t,.4,.7))*(1-leave),transform:`scale(${(.4+.6*p)*(1-.5*leave)}) translateY(${-leave*300}px)`});}
   st('ring',{transform:`rotate(${t*30}deg)`});
   ['r1','r2','r3'].forEach((r,k)=>{const q=ring?(((t-0.9)/1.4+k/3)%1):0;st(r,{opacity:ring?(1-q)*.9:0,transform:`scale(${1+q*.9})`});});
-  {const a=oE(P(t,1.2,2.0));st('name',{opacity:a*(1-leave),transform:`translateY(${(1-a)*60}px)`});}
-  rise('sub',t,1.8,.6,30); $('sub').style.opacity=(+$('sub').style.opacity)*(1-leave);
-  {const a=oB(P(t,2.3,2.9));st('btns',{opacity:cl(P(t,2.3,2.5))*(1-leave),transform:`translateY(${(1-a)*120+leave*240}px)`});}
-  st('halo',{opacity:ring&&t>3?(1-((t*1.2)%1))*.9:0,transform:`scale(${1+((t*1.2)%1)*.7})`});
-  {const k=t>3.2&&t<T_ACC?1+.06*Math.sin(t*7):1;st('acc',{transform:`scale(${k})`});}
-  rise('hint',t,3.4,.6,20); $('hint').style.opacity=(+$('hint').style.opacity)*(1-leave)*(.6+.4*Math.abs(Math.sin(t*2)));
-  // finger tap on "Décrocher" (accept center ~ (778,1535))
-  {const a=P(t,6.6,7.3),b=P(t,7.3,7.75);const x=1000-222*oC(a)-60,y=1900-365*oC(a)-60;
-   st('tap',{left:x+'px',top:y+'px',opacity:t<6.6?0:(t<7.3?a*1:1-b),transform:`scale(${t<7.35?1:1-.25*Math.sin(Math.PI*P(t,7.35,7.6))})`});}
-  // header stays; badge "Spécial fêtes" pulses gold
-  rise('logo',t,.3,.6,-20);rise('fete',t,.5,.6,-20);
+  {const a=oE(P(t,1.0,1.8));st('name',{opacity:a*(1-leave),transform:`translateY(${(1-a)*60}px)`});}
+  rise('sub',t,1.6,.6,30); $('sub').style.opacity=(+$('sub').style.opacity)*(1-leave);
+  {const a=oB(P(t,2.1,2.7));st('btns',{opacity:cl(P(t,2.1,2.3))*(1-leave),transform:`translateY(${(1-a)*120+leave*240}px)`});}
+  st('halo',{opacity:ring&&t>2.8?(1-((t*1.2)%1))*.9:0,transform:`scale(${1+((t*1.2)%1)*.7})`});
+  {const k=t>3.0&&t<T_ACC?1+.06*Math.sin(t*7):1;st('acc',{transform:`scale(${k})`});}
+  rise('hint',t,3.2,.6,20); $('hint').style.opacity=(+$('hint').style.opacity)*(1-leave)*(.6+.4*Math.abs(Math.sin(t*2)));
+  {const a=P(t,6.1,6.8),b=P(t,6.8,7.25);const x=1000-222*oC(a)-60,y=1900-365*oC(a)-60;
+   st('tap',{left:x+'px',top:y+'px',opacity:t<6.1?0:(t<6.8?a:1-b),transform:`scale(${t<6.85?1:1-.25*Math.sin(Math.PI*P(t,6.85,7.1))})`});}
+  rise('logo',t,.2,.5,-20);rise('fete',t,.35,.5,-20);
   {const hide=oC(P(t,T_ACC+.1,T_ACC+.5));st('logo',{opacity:(+$('logo').style.opacity)*(1-hide)});st('fete',{opacity:(+$('fete').style.opacity)*(1-hide)});}
-  // ---- IN-CALL bar
-  {const a=oB(P(t,T_ACC+.35,T_ACC+.9));st('bar',{opacity:cl(P(t,T_ACC+.35,T_ACC+.55)),transform:`translateY(${(1-a)*-80}px)`});
+  // ---- in-call bar
+  {const a=oB(P(t,T_ACC+.3,T_ACC+.8));st('bar',{opacity:cl(P(t,T_ACC+.3,T_ACC+.5)),transform:`translateY(${(1-a)*-80}px)`});
    const sec=Math.max(0,Math.floor(t-T_ACC));$('tm').textContent='En communication · 00:'+String(sec).padStart(2,'0');
    [...$('wave').children].forEach((w,k)=>{w.style.height=(14+40*Math.abs(Math.sin(t*6+k*1.3))*(t>T_ACC?1:0))+'px';});}
-  // ---- scenes
+  // ---- scenes visibility
   SC.forEach((r,i)=>{const on=t>=r[0]-.01&&t<r[1]+.35;$('s'+(i+1)).style.visibility=on?'visible':'hidden';
-     const outp=P(t,r[1],r[1]+.35);$('s'+(i+1)).style.opacity=1-outp;$('s'+(i+1)).style.transform=`translateY(${-outp*80}px)`;});
-  {const a=SC[0][0];const sp=(t>a+.4&&t<a+1.6)||(t>a+1.8&&t<a+3.4);
-   animPerson('ab',t,{talk:sp,armR:t<a+1.6?-150+Math.sin(t*9)*18:(t<a+3.4?-40+Math.sin(t*3)*10:-8),armL:t>a+1.8&&t<a+3.4?40+Math.sin(t*2.4)*8:6});
-   {const p=oB(P(t,a,a+.6));st('advBig',{transform:`translateY(${(1-p)*300}px)`});}}
-  {const talking=[[12.7,14.2],[16.9,18.4],[21.1,22.6],[25.3,26.6]].some(r=>t>=r[0]&&t<r[1]);animPerson('ap',t,{talk:talking});animPerson('ar',t,{talk:talking||(t>8.6&&t<11.7)});}
-  {const a=SC[4][0];const wi=P(t,a+1.0,a+2.4),arrived=t>=a+2.4,jt=t-(a+2.65);const jump=arrived&&jt>0&&jt<1.6?Math.abs(Math.sin(jt*Math.PI*2.4))*60*(1-jt/1.6):0;
-   ['fd','fm','fk'].forEach((k,i)=>{animPerson(k,t+i*.3,{walk:arrived?0:9,jump:jump*(i==2?1.2:1),ph:i,armL:arrived&&jt>0?150-Math.sin(t*8+i)*12:8,armR:arrived&&jt>0?-150+Math.sin(t*8+i)*12:-8,talk:arrived&&jt>0});});
-   st('fam',{transform:`translateX(${-800*(1-oC(wi))}px)`,opacity:t>a+1.0?1:0});
-   {const kp=oB(P(t,a+2.6,a+3.1));st('keys',{opacity:cl(P(t,a+2.6,a+2.8)),transform:`scale(${kp}) rotate(${Math.sin(t*4)*12}deg)`});}
-   const ct=t-(a+2.6);CF.forEach(c=>{if(ct<0||ct>2.4){c.e.style.opacity=0;return;}const x=540+c.vx*ct*.9,y=1180+c.vy*ct+900*ct*ct;st(c.e,{opacity:1-ct/2.4,left:x+'px',top:y+'px',transform:`rotate(${c.r+ct*600}deg)`});});}
-  {const a=SC[0][0];pop('s1b1',t,a+.4);pop('s1b2',t,a+1.8);popc('s1t',t,a+2.6);st('s1img',{transform:`scale(${1.12-.06*P(t,a,SC[0][1])})`});}
-  {const on=t>=SC[1][0]&&t<SC[5][0];const a=P(t,SC[1][0],SC[1][0]+.5),b=P(t,SC[5][0]-.3,SC[5][0]);st('pip',{opacity:on?oC(a)*(1-b):0,transform:`scale(${.7+.3*oB(a)})`});}
-  {const a=SC[1][0];pop('s2b',t,a+.1);popc('s2c1',t,a+.6,.7);popc('s2t1',t,a+1.0);popc('s2c2',t,a+1.4,.7);popc('s2t2',t,a+1.8);}
-  {const a=SC[2][0];pop('s3b',t,a+.1);popc('s3n4',t,a+.6,.6);popc('s3n5',t,a+.95,.6);popc('s3c',t,a+1.5,.7);}
-  {const a=SC[3][0];pop('s4b',t,a+.1);popc('s4c',t,a+.6,.7);rise('s4k1',t,a+1.5);rise('s4k2',t,a+1.9);}
-  {const a=SC[4][0];pop('s5b',t,a+.1);popc('pcard',t,a+.7,.6);popc('s5f',t,a+1.1);
-   $('s5d').innerHTML=digits(Math.round(5000000*oC(P(t,a+1.1,a+2.6))/50000)*50000);rise('s5legal',t,a+1.6,.5,60);}
-  {const a=SC[5][0];{const p=oE(P(t,a+.1,a+.9));st('o-h',{opacity:p,transform:`translateY(${(1-p)*60}px)`});}
+     const outp=i==6?0:P(t,r[1],r[1]+.35);$('s'+(i+1)).style.opacity=1-outp;$('s'+(i+1)).style.transform=`translateY(${-outp*80}px)`;});
+  const talking=TALK.some(r=>t>=r[0]&&t<r[1]); const mo=talking&&mouthOpen(t);
+  // S1 advisor video call (3D): wave then talk
+  {const a=SC[0][0];
+   const waving=t<a+1.5; const wb=waving&&(Math.floor((t-a)*7)%2==1);
+   st('wA',{opacity:waving&&!wb?1:0});st('wB',{opacity:waving&&wb?1:0});
+   st('tO',{opacity:!waving&&mo?1:0});st('tC',{opacity:!waving&&!mo?1:0});
+   {const p=oB(P(t,a,a+.6));st('s1full',{transform:`translateY(${(1-p)*260}px) scale(${1.04+.03*Math.sin(t*1.1)})`});}
+   pop('s1b1',t,a+1.6);pop('s1b2',t,a+2.9);}
+  // PiP talks
+  {const on=t>=SC[1][0]&&t<SC[6][0];const a=P(t,SC[1][0],SC[1][0]+.5),b=P(t,SC[6][0]-.3,SC[6][0]);
+   st('pip',{opacity:on?oC(a)*(1-b):0,transform:`scale(${.7+.3*oB(a)})`});st('pipO',{opacity:mo?1:0});st('pipC',{opacity:mo?0:1});}
+  // villas
+  [[2,'s2'],[3,'s3'],[4,'s4']].forEach(([i,p])=>{const a=SC[i-1][0];pop(p+'b',t,a+.1);{const q=P(t,a+.4,a+1.1);st(p+'c',{opacity:cl(q*3),transform:`scale(${.8+.2*oB(q)}) translateX(${(1-oC(q))*(i%2?-120:120)}px)`});}
+     {const e=$(p+'c').querySelector('img');e.style.transform=`scale(${1.0+.04*P(t,a,SC[i-1][1])})`;}popc(p+'t',t,a+1.0,.5);});
+  {const a=SC[4][0];pop('s5b',t,a+.1);popc('s5n4',t,a+.5,.5);popc('s5n5',t,a+.8,.5);popc('s5c',t,a+1.2,.6);popc('s5t',t,a+1.6,.5);rise('s5k',t,a+2.0);}
+  // price + family (jump on the beat)
+  {const a=SC[5][0];pop('s6b',t,a+.1);popc('pcard',t,a+.5,.5);popc('s6f',t,a+.8);
+   $('s6d').innerHTML=digits(Math.round(5000000*oC(P(t,a+.8,a+2.2))/50000)*50000);
+   {const q=P(t,a+1.4,a+2.0);st('famcard',{opacity:cl(q*3),transform:`translateY(${(1-oB(q))*200}px)`});}
+   const beatOn=Math.floor((t-a)/ (BEAT/2))%2==0; st('fJ',{opacity:beatOn?1:0}); st('fL',{opacity:beatOn?0:1});
+   st('famcard',{transform:($('famcard').style.transform||'')+` translateY(${beatOn?-6:0}px)`});
+   rise('s6legal',t,a+1.0,.5,60);
+   const ct=t-(a+2.25);CF.forEach(c=>{const tt=ct-c.d;if(tt<0||tt>2.6){c.e.style.opacity=0;return;}st(c.e,{opacity:tt<2.2?1:(2.6-tt)/.4,left:(c.x+c.vx*tt+Math.sin(tt*5+c.r)*30)+'px',top:(-40+c.vy*tt)+'px',transform:`rotate(${c.r+tt*400}deg)`});});}
+  // outro
+  {const a=SC[6][0];{const p=oE(P(t,a+.1,a+.9));st('o-h',{opacity:p,transform:`translateY(${(1-p)*60}px)`});}
    popc('o-call',t,a+.7,.6);{const k=t>a+1.4?1+.035*Math.sin((t-a)*6):1;$('o-call').style.transform+=` scale(${k})`;}
-   rise('o-mail',t,a+1.2);[1,2,3,4].forEach((k,i)=>popc('so'+k,t,a+1.4+i*.1,.45));popc('o-logo',t,a+1.9,.6);rise('o-info',t,a+2.3);rise('s6legal',t,a+2.5,.5,60);}
-  // final fade
-  st('st',{filter:`brightness(${(.2+.8*oC(P(t,0,.7)))*(1-.0*P(t,33.4,34))})`});
+   rise('o-mail',t,a+1.2);[1,2,3,4].forEach((k,i)=>popc('so'+k,t,a+1.4+i*.1,.45));popc('o-logo',t,a+1.9,.6);rise('o-info',t,a+2.3);rise('s7legal',t,a+2.5,.5,60);}
 };
 seek(0);
 </script></body></html>
