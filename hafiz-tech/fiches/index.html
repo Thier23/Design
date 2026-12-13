@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Hafiz-Tech · Fiches produits</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Jost:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:AGsrc;src:url(avantgarde.ttf)}
+@font-face{font-family:Adventor;src:url(adventor-bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Jost,sans-serif;color:#0e2a5c;
+ background:radial-gradient(90% 60% at 50% 55%,#ffffff 0%,#f1f5fb 55%,#e3ebf6 100%)}
+#hdr{position:absolute;left:0;top:0;width:1080px;height:130px;z-index:20;filter:drop-shadow(0 5px 7px rgba(0,0,0,.25))}
+#hlogo{position:absolute;left:62px;top:20px;width:328px;z-index:21}
+#title{position:absolute;left:0;right:0;top:128px;white-space:nowrap;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-stretch:75%;font-size:176px;line-height:1;letter-spacing:-1px;
+ background:linear-gradient(90deg,#21A9E2 0%,#1d7fcc 50%,#184894 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 10px rgba(14,42,92,.18))}
+#sub{position:absolute;left:0;right:0;top:318px;white-space:nowrap;text-align:center;font:600 42px/1 Jost;color:#0e2a5c}
+#feat{position:absolute;left:60px;right:60px;top:392px;display:flex}
+#feat div{flex:1;text-align:center;font:500 21px/1.3 Jost;color:#2b3a55;border-left:2px solid #d3ddeb;padding:0 8px}
+#feat div:first-child{border-left:0}
+#feat svg{width:58px;height:58px;display:block;margin:0 auto 12px}
+#big4{position:absolute;left:0;right:0;text-align:center;top:470px;white-space:nowrap;font-family:Archivo,sans-serif;font-weight:900;font-stretch:62.5%;font-size:560px;line-height:1;color:rgba(24,72,148,.07)}
+#glow{position:absolute;left:190px;top:560px;width:700px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(33,169,226,.18),rgba(33,169,226,0))}
+#hbox{position:absolute;left:110px;width:860px;top:540px;height:430px;display:flex;align-items:flex-end;justify-content:center}
+#hero{max-width:860px;max-height:430px;filter:drop-shadow(0 24px 22px rgba(10,30,70,.22))}
+#floor{position:absolute;left:390px;top:952px;width:300px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,30,70,.35),rgba(10,30,70,0))}
+#spec{position:absolute;left:70px;right:70px;top:992px;height:86px;background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(14,42,92,.10);display:flex;align-items:center}
+#spec div{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;font:500 24px/1 Jost;color:#2b3a55;border-left:2px solid #e1e8f2;height:50px}
+#spec div:first-child{border-left:0}
+#spec svg{width:44px;height:44px}
+#tag{position:absolute;left:0;right:0;top:1094px;text-align:center}
+#tag b{display:block;font:600 27px/1.3 Jost;color:#0e2a5c}
+#tag span{display:block;font:400 24px/1.3 Jost;color:#4a5a75}
+#foot{position:absolute;left:0;right:0;bottom:0;height:168px;background:linear-gradient(90deg,#184894,#1d5fae 60%,#21A9E2);display:flex;align-items:center;padding:0 56px}
+#addr{color:#fff;font-family:AGsrc,Adventor,sans-serif}
+#addr .a{font-size:22px;line-height:1.25;opacity:.95}
+#addr .t{font-size:34px;line-height:1.2;margin-top:6px}
+#qr{margin-left:auto;display:flex;gap:16px}
+#qr figure{background:#fff;border-radius:12px;padding:7px 7px 3px;text-align:center}
+#qr img{width:104px;height:104px;display:block}
+#qr figcaption{font:400 13px/1.4 AGsrc,Adventor,sans-serif;color:#184894}
+
+#price{position:absolute;left:0;right:0;top:1092px;text-align:center;white-space:nowrap}
+#price .pa{font:600 28px/1 Jost;color:#0e2a5c;vertical-align:middle;margin-right:14px}
+#price .pv{font-family:Archivo,sans-serif;font-weight:900;font-stretch:75%;font-size:74px;line-height:1;vertical-align:middle;
+ background:linear-gradient(90deg,#21A9E2,#184894);-webkit-background-clip:text;background-clip:text;color:transparent}
+#price .pc{font-family:Archivo,sans-serif;font-weight:800;font-stretch:75%;font-size:40px;color:#184894;vertical-align:middle;margin-left:10px}
+</style></head><body><div id="p">
+<svg id="hdr" viewBox="0 0 1080 130"><path d="M0,0 H1080 V12 H421 A20,20 0 0 0 401,32 V98 A22,22 0 0 1 379,120 H74 A22,22 0 0 1 52,98 V32 A20,20 0 0 0 32,12 H0 Z" fill="#fff"/></svg>
+<img id="hlogo" src="logo.png" alt="Hafiz-Tech">
+<div id="title"></div>
+<div id="sub"></div>
+<div id="feat"></div>
+<div id="big4"></div><div id="glow"></div><div id="floor"></div>
+<div id="hbox"><img id="hero" alt=""></div>
+
+<div id="spec"></div>
+<div id="tag"></div><div id="price"></div>
+<div id="foot">
+ <div id="addr"><div class="a">Gare SAMSUNG Treichville - Box 315-316</div><div class="t">+225 07 07 97 62 94<br>+225 01 01 01 28 95</div></div>
+ <div id="qr"><figure><img src="qr_fb.png" alt=""><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png" alt=""><figcaption>WhatsApp</figcaption></figure></div>
+</div>
+</div>
+<script src="data.js"></script>
+</body></html>
