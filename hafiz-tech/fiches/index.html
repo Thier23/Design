@@ -20,26 +20,31 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 #feat svg{width:58px;height:58px;display:block;margin:0 auto 12px}
 #big4{position:absolute;left:0;right:0;text-align:center;top:470px;white-space:nowrap;font-family:Archivo,sans-serif;font-weight:900;font-stretch:62.5%;font-size:560px;line-height:1;color:rgba(24,72,148,.07)}
 #glow{position:absolute;left:190px;top:560px;width:700px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(33,169,226,.18),rgba(33,169,226,0))}
-#hbox{position:absolute;left:110px;width:860px;top:540px;height:430px;display:flex;align-items:flex-end;justify-content:center}
-#hero{max-width:860px;max-height:430px;filter:drop-shadow(0 24px 22px rgba(10,30,70,.22))}
-#floor{position:absolute;left:390px;top:952px;width:300px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,30,70,.35),rgba(10,30,70,0))}
-#spec{position:absolute;left:70px;right:70px;top:992px;height:86px;background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(14,42,92,.10);display:flex;align-items:center}
+#hbox{position:absolute;left:110px;width:860px;top:530px;height:420px;display:flex;align-items:flex-end;justify-content:center}
+#hero{max-width:860px;max-height:420px;filter:drop-shadow(0 24px 22px rgba(10,30,70,.22))}
+#floor{position:absolute;left:390px;top:932px;width:300px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,30,70,.35),rgba(10,30,70,0))}
+#spec{position:absolute;left:70px;right:70px;top:962px;height:80px;background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(14,42,92,.10);display:flex;align-items:center}
 #spec div{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;font:500 24px/1 Jost;color:#2b3a55;border-left:2px solid #e1e8f2;height:50px}
 #spec div:first-child{border-left:0}
 #spec svg{width:44px;height:44px}
-#tag{position:absolute;left:0;right:0;top:1094px;text-align:center}
+#tag{position:absolute;left:0;right:0;top:1060px;text-align:center}
 #tag b{display:block;font:600 27px/1.3 Jost;color:#0e2a5c}
 #tag span{display:block;font:400 24px/1.3 Jost;color:#4a5a75}
-#foot{position:absolute;left:0;right:0;bottom:0;height:168px;background:linear-gradient(90deg,#184894,#1d5fae 60%,#21A9E2);display:flex;align-items:center;padding:0 56px}
-#addr{color:#fff;font-family:AGsrc,Adventor,sans-serif}
-#addr .a{font-size:22px;line-height:1.25;opacity:.95}
-#addr .t{font-size:34px;line-height:1.2;margin-top:6px}
-#qr{margin-left:auto;display:flex;gap:16px}
+#foot{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(90deg,#184894,#1d5fae 60%,#21A9E2);display:flex;align-items:center;padding:0 52px}
+#addr{color:#fff;font-family:AGsrc,Adventor,sans-serif;display:flex;flex-direction:column;gap:9px}
+#addr .lb{font:700 17px/1 Jost;letter-spacing:3px;color:#9fe0ff;margin-bottom:2px}
+#addr .r{display:flex;align-items:center;gap:14px}
+#addr .r svg{width:34px;height:34px;flex:none}
+#addr .a{font-size:24px;line-height:1.1}
+#addr .t{font-size:36px;line-height:1}
+#sep{width:2px;height:130px;background:rgba(255,255,255,.35);margin-left:auto;margin-right:34px}
+#qrw{display:flex;flex-direction:column;align-items:center;gap:8px}
+#qrw .lb{font:700 17px/1 Jost;letter-spacing:3px;color:#fff}
+#qr{display:flex;gap:16px}
 #qr figure{background:#fff;border-radius:12px;padding:7px 7px 3px;text-align:center}
-#qr img{width:104px;height:104px;display:block}
-#qr figcaption{font:400 13px/1.4 AGsrc,Adventor,sans-serif;color:#184894}
-
-#price{position:absolute;left:0;right:0;top:1092px;text-align:center;white-space:nowrap}
+#qr img{width:118px;height:118px;display:block}
+#qr figcaption{font:400 14px/1.4 AGsrc,Adventor,sans-serif;color:#184894}
+#price{position:absolute;left:0;right:0;top:1060px;text-align:center;white-space:nowrap}
 #price .pa{font:600 28px/1 Jost;color:#0e2a5c;vertical-align:middle;margin-right:14px}
 #price .pv{font-family:Archivo,sans-serif;font-weight:900;font-stretch:75%;font-size:74px;line-height:1;vertical-align:middle;
  background:linear-gradient(90deg,#21A9E2,#184894);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -56,8 +61,9 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 <div id="spec"></div>
 <div id="tag"></div><div id="price"></div>
 <div id="foot">
- <div id="addr"><div class="a">Gare SAMSUNG Treichville - Box 315-316</div><div class="t">+225 07 07 97 62 94<br>+225 01 01 01 28 95</div></div>
- <div id="qr"><figure><img src="qr_fb.png" alt=""><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png" alt=""><figcaption>WhatsApp</figcaption></figure></div>
+ <div id="addr"><div class="lb">CONTACTEZ-NOUS</div><div class="r"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#1d5fae"/></svg><span class="a">Gare SAMSUNG Treichville - Box 315-316</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 07 07 97 62 94</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 01 01 01 28 95</span></div></div>
+ <div id="sep"></div>
+ <div id="qrw"><div class="lb">SCANNEZ-NOUS</div><div id="qr"><figure><img src="qr_fb.png" alt=""><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png" alt=""><figcaption>WhatsApp</figcaption></figure></div></div>
 </div>
 </div>
 <script src="data.js"></script>
