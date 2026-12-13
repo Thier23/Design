@@ -76,8 +76,8 @@ const $=id=>document.getElementById(id);
 $('title').textContent=d.t;$('sub').textContent=d.sub;$('big4').textContent=d.wm||'';
 $('feat').innerHTML=d.f.map(([i,t])=>`<div>${I[i]}${t}</div>`).join('');
 $('spec').innerHTML=d.s.map(([i,t])=>`<div>${I[i].replace('viewBox="0 0 64 64"','viewBox="0 0 64 64" width="44" height="44"')}${t}</div>`).join('');
-if(d.price){$('price').innerHTML=`<span class="pa">À partir de</span><span class="pv">${d.price.toLocaleString('fr-FR').replace(/ | /g,' ')}</span><span class="pc">FCFA</span>`;$('tag').style.display='none'}
-else $('tag').innerHTML=`<b>${d.tag[0]}</b><span>${d.tag[1]}</span>`;
+if(0){$('price').innerHTML=`<span class="pa">À partir de</span><span class="pv">${d.price.toLocaleString('fr-FR').replace(/ | /g,' ')}</span><span class="pc">FCFA</span>`;$('tag').style.display='none'}
+else if(0)$('tag').innerHTML=`<b>${d.tag[0]}</b><span>${d.tag[1]}</span>`;
 const h=$('hero');h.src='h/'+K+'.png';
 window.READY=(async()=>{await document.fonts.ready;await h.decode();
  const fit=(el,max,min)=>{let s=parseFloat(getComputedStyle(el).fontSize);el.style.display='inline-block';el.style.left='50%';el.style.right='auto';el.style.transform='translateX(-50%)';
