@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Hafiz-Tech · Accessoires</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Jost:wght@400;500;600;700;800&display=swap">
+<style>
+@font-face{font-family:AGsrc;src:url(avantgarde.ttf)}
+@font-face{font-family:Adventor;src:url(adventor-bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;overflow:hidden}
+#p{position:relative;width:1080px;height:1080px;overflow:hidden;font-family:Jost,sans-serif;color:#0e2a5c;
+ background:radial-gradient(55% 55% at 68% 50%,#d6eefb 0%,rgba(214,238,251,0) 70%),linear-gradient(160deg,#ffffff 0%,#f2f7fd 55%,#e6eef9 100%)}
+#hdr{position:absolute;left:0;top:0;width:1080px;height:130px;z-index:20;filter:drop-shadow(0 5px 7px rgba(0,0,0,.2))}
+#hlogo{position:absolute;left:62px;top:20px;width:328px;z-index:21}
+#head{position:absolute;left:60px;top:156px;width:470px;font:500 60px/1.04 Jost;letter-spacing:-.5px;z-index:6}
+#head .hl{font-weight:800;background:linear-gradient(90deg,#21A9E2,#184894);-webkit-background-clip:text;background-clip:text;color:transparent}
+#head b{font-weight:800;color:#184894}
+#head small{display:block;font:500 24px/1.35 Jost;color:#4a5a75;margin-top:18px;letter-spacing:0}
+/* téléphone */
+#ph{position:absolute;left:560px;top:150px;width:316px;height:650px;border-radius:52px;background:#14161c;padding:11px;z-index:4;
+ box-shadow:0 0 0 2px #3a3e48,0 40px 60px rgba(10,30,70,.35);transform:rotate(4deg)}
+#scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#f3f6fb}
+#isl{position:absolute;left:50%;top:10px;width:92px;height:27px;margin-left:-46px;background:#000;border-radius:14px;z-index:3}
+#sb{display:flex;justify-content:space-between;padding:12px 26px 0;font:600 14px/1 Jost;color:#0e2a5c;height:40px}
+#ah{margin:6px 12px 0;padding:12px 14px;border-radius:18px;background:linear-gradient(90deg,#184894,#1d7fcc);color:#fff;display:flex;align-items:center;gap:10px}
+#ah .av{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:900 18px/1 Archivo;font-stretch:75%;color:#184894}
+#ah .t{font:700 18px/1.05 Jost}#ah .t span{display:block;font:500 13px/1.2 Jost;opacity:.85}
+#cat{font:800 20px/1 Jost;color:#0e2a5c;margin:14px 16px 10px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 12px}
+.tl{background:#fff;border-radius:16px;height:142px;box-shadow:0 4px 10px rgba(14,42,92,.08);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 4px 8px}
+.tl img{max-width:104px;max-height:82px;object-fit:contain;margin-bottom:auto;margin-top:6px}
+.tl b{font:700 14px/1.1 Jost;color:#0e2a5c;text-align:center}
+.tl i{font:600 11px/1.3 Jost;font-style:normal;color:#14a05a}
+/* produits qui sortent */
+.pop{position:absolute;filter:drop-shadow(0 22px 22px rgba(10,30,70,.32))}
+#floor{position:absolute;left:520px;top:792px;width:420px;height:50px;border-radius:50%;background:radial-gradient(closest-side,rgba(14,42,92,.28),rgba(14,42,92,0));z-index:1}
+#cta{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:10;background:linear-gradient(90deg,#184894,#1d5fae 60%,#21A9E2);display:flex;align-items:center;padding:0 46px;gap:26px}
+#wa{display:flex;align-items:center;gap:16px;color:#fff}
+#wa .ic{width:70px;height:70px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+#wa .t1{font:700 30px/1.1 Jost}
+#wa .t2{font:700 31px/1.15 AGsrc,Adventor,sans-serif;margin-top:4px}
+#wa .t3{font:400 18px/1.2 AGsrc,Adventor,sans-serif;opacity:.9;margin-top:3px}
+#qr{margin-left:auto;display:flex;gap:14px}
+#qr figure{background:#fff;border-radius:12px;padding:6px 6px 2px;text-align:center}
+#qr img{width:100px;height:100px;display:block}
+#qr figcaption{font:400 13px/1.4 AGsrc,Adventor,sans-serif;color:#184894}
+</style></head><body><div id="p">
+<svg id="hdr" viewBox="0 0 1080 130"><path d="M0,0 H1080 V12 H421 A20,20 0 0 0 401,32 V98 A22,22 0 0 1 379,120 H74 A22,22 0 0 1 52,98 V32 A20,20 0 0 0 32,12 H0 Z" fill="#fff"/></svg>
+<img id="hlogo" src="logo.png" alt="Hafiz-Tech">
+<div id="head">Tous tes<br>accessoires,<br><b>Hafiz-Tech</b><br><span class="hl">a ça.</span><small>Écouteurs, montres, chargeurs,<br>manettes, caméras…</small></div>
+
+<div id="floor"></div>
+<div id="ph"><div id="scr"><div id="isl"></div>
+ <div id="sb"><span>9:41</span><span>5G ▮▮▮</span></div>
+ <div id="ah"><div class="av">H</div><div class="t">Hafiz-Tech<span>Boutique · Treichville</span></div></div>
+ <div id="cat">Accessoires</div>
+ <div id="grid">
+  <div class="tl"><img src="17_airpods_pro.png"><b>AirPods Pro</b><i>● En stock</i></div>
+  <div class="tl"><img src="max2.png"><b>AirPods Max</b><i>● En stock</i></div>
+  <div class="tl"><img src="watch.png"><b>Apple Watch</b><i>● En stock</i></div>
+  <div class="tl"><img src="charger.png"><b>Chargeur 20 W</b><i>● En stock</i></div>
+  <div class="tl"><img src="pad.png"><b>Manette PS5</b><i>● En stock</i></div>
+  <div class="tl"><img src="dji.png"><b>DJI Pocket 3</b><i>● En stock</i></div>
+ </div>
+</div></div>
+
+<img class="pop" src="max2.png" style="left:262px;top:590px;height:290px;transform:rotate(-10deg);z-index:5">
+<img class="pop" src="17_airpods_pro.png" style="left:70px;top:700px;height:170px;transform:rotate(-6deg);z-index:6">
+<img class="pop" src="charger.png" style="left:80px;top:520px;height:150px;transform:rotate(8deg);z-index:5">
+<img class="pop" src="dji.png" style="left:905px;top:300px;height:300px;transform:rotate(8deg);z-index:5">
+<img class="pop" src="watch.png" style="left:880px;top:650px;height:180px;transform:rotate(-8deg);z-index:6">
+
+<div id="cta">
+ <div id="wa"><div class="ic"><svg viewBox="0 0 48 48" width="46" height="46"><path d="M24 4a20 20 0 0 0-17.3 30l-2.7 10 10.3-2.7A20 20 0 1 0 24 4z" fill="#184894"/><path d="M17.5 14.5c.6-.6 1.6-.6 2 .2l2 4.3c.3.6.1 1.3-.4 1.8l-1.3 1.2c1.2 2.6 3.3 4.7 5.9 5.9l1.2-1.3c.5-.5 1.2-.7 1.8-.4l4.3 2c.8.4.8 1.4.2 2l-1.6 1.6c-1.1 1.1-2.8 1.5-4.3.9-5.2-2-9.3-6.1-11.3-11.3-.6-1.5-.2-3.2.9-4.3z" fill="#fff"/></svg></div>
+  <div><div class="t1">Écris-nous, on a ça !</div><div class="t2">+225 07 07 97 62 94 · +225 01 01 01 28 95</div><div class="t3">Gare SAMSUNG Treichville - Box 315-316</div></div></div>
+ <div id="qr"><figure><img src="qr_fb.png" alt=""><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png" alt=""><figcaption>WhatsApp</figcaption></figure></div>
+</div>
+</div></body></html>
