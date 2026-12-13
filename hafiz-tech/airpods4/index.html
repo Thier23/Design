@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Hafiz-Tech · AirPods 4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Jost:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:AGsrc;src:url(avantgarde.ttf)}
+@font-face{font-family:Adventor;src:url(adventor-bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Jost,sans-serif;color:#0e2a5c;
+ background:radial-gradient(90% 60% at 50% 55%,#ffffff 0%,#f1f5fb 55%,#e3ebf6 100%)}
+#hdr{position:absolute;left:0;top:0;width:1080px;height:130px;z-index:20;filter:drop-shadow(0 5px 7px rgba(0,0,0,.25))}
+#hlogo{position:absolute;left:62px;top:20px;width:328px;z-index:21}
+#title{position:absolute;left:0;right:0;top:128px;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-stretch:75%;font-size:176px;line-height:1;letter-spacing:-1px;
+ background:linear-gradient(90deg,#21A9E2 0%,#1d7fcc 50%,#184894 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 10px rgba(14,42,92,.18))}
+#sub{position:absolute;left:0;right:0;top:318px;text-align:center;font:600 42px/1 Jost;color:#0e2a5c}
+#feat{position:absolute;left:60px;right:60px;top:392px;display:flex}
+#feat div{flex:1;text-align:center;font:500 21px/1.3 Jost;color:#2b3a55;border-left:2px solid #d3ddeb;padding:0 8px}
+#feat div:first-child{border-left:0}
+#feat svg{width:58px;height:58px;display:block;margin:0 auto 12px}
+#big4{position:absolute;right:120px;top:470px;font-family:Archivo,sans-serif;font-weight:900;font-stretch:62.5%;font-size:560px;line-height:1;color:rgba(24,72,148,.07)}
+#glow{position:absolute;left:190px;top:560px;width:700px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(33,169,226,.18),rgba(33,169,226,0))}
+#hero{position:absolute;left:50%;top:552px;height:405px;transform:translateX(-50%);filter:drop-shadow(0 24px 22px rgba(10,30,70,.22))}
+#floor{position:absolute;left:390px;top:948px;width:300px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,30,70,.35),rgba(10,30,70,0))}
+#badge{position:absolute;right:58px;top:640px;width:230px;height:230px;border-radius:50%;padding:7px;background:linear-gradient(135deg,#21A9E2,#184894);box-shadow:0 12px 26px rgba(14,42,92,.3)}
+#badge .in{width:100%;height:100%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#badge svg{width:42px;height:42px;margin-bottom:4px}
+#badge .t1{font:700 19px/1 Jost;color:#0e2a5c;letter-spacing:.5px}
+#badge .t2{font-family:Archivo,sans-serif;font-weight:900;font-stretch:75%;font-size:58px;line-height:1;color:#184894;margin:2px 0 6px}
+#badge .t3{font:700 14px/1 Jost;color:#fff;background:linear-gradient(90deg,#21A9E2,#184894);padding:8px 14px;border-radius:20px}
+#spec{position:absolute;left:70px;right:70px;top:992px;height:86px;background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(14,42,92,.10);display:flex;align-items:center}
+#spec div{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;font:500 24px/1 Jost;color:#2b3a55;border-left:2px solid #e1e8f2;height:50px}
+#spec div:first-child{border-left:0}
+#spec svg{width:44px;height:44px}
+#tag{position:absolute;left:0;right:0;top:1094px;text-align:center}
+#tag b{display:block;font:600 27px/1.3 Jost;color:#0e2a5c}
+#tag span{display:block;font:400 24px/1.3 Jost;color:#4a5a75}
+#foot{position:absolute;left:0;right:0;bottom:0;height:168px;background:linear-gradient(90deg,#184894,#1d5fae 60%,#21A9E2);display:flex;align-items:center;padding:0 56px}
+#addr{color:#fff;font-family:AGsrc,Adventor,sans-serif}
+#addr .a{font-size:22px;line-height:1.25;opacity:.95}
+#addr .t{font-size:34px;line-height:1.2;margin-top:6px}
+#qr{margin-left:auto;display:flex;gap:16px}
+#qr figure{background:#fff;border-radius:12px;padding:7px 7px 3px;text-align:center}
+#qr img{width:104px;height:104px;display:block}
+#qr figcaption{font:400 13px/1.4 AGsrc,Adventor,sans-serif;color:#184894}
+</style></head><body><div id="p">
+<svg id="hdr" viewBox="0 0 1080 130"><path d="M0,0 H1080 V12 H421 A20,20 0 0 0 401,32 V98 A22,22 0 0 1 379,120 H74 A22,22 0 0 1 52,98 V32 A20,20 0 0 0 32,12 H0 Z" fill="#fff"/></svg>
+<img id="hlogo" src="logo.png" alt="Hafiz-Tech">
+<div id="title">AirPods 4</div>
+<div id="sub">Un son qui vous accompagne.</div>
+<div id="feat">
+ <div><svg viewBox="0 0 64 64" fill="#184894"><circle cx="32" cy="22" r="10"/><path d="M14 52c0-10 8-16 18-16s18 6 18 16z"/><path d="M8 14a22 22 0 0 0 0 20M56 14a22 22 0 0 1 0 20M13 18a14 14 0 0 0 0 12M51 18a14 14 0 0 1 0 12" stroke="#21A9E2" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Son spatial<br>personnalisé</div>
+ <div><svg viewBox="0 0 64 64" stroke="#184894" stroke-width="4" stroke-linecap="round"><path d="M8 28v8M16 22v20M24 14v36M32 8v48M40 16v32M48 24v16M56 29v6"/></svg>Appels plus clairs<br>avec isolation vocale</div>
+ <div><svg viewBox="0 0 64 64"><rect x="6" y="20" width="46" height="24" rx="5" fill="none" stroke="#184894" stroke-width="4"/><rect x="11" y="25" width="36" height="14" rx="2" fill="#21A9E2"/><rect x="54" y="27" width="5" height="10" rx="2" fill="#184894"/></svg>Jusqu’à 30 heures<br>d’autonomie</div>
+ <div><svg viewBox="0 0 64 64"><path d="M32 6C24 20 16 30 16 40a16 16 0 0 0 32 0C48 30 40 20 32 6z" fill="none" stroke="#184894" stroke-width="4" stroke-linejoin="round"/><path d="M24 42a8 8 0 0 0 8 8" stroke="#21A9E2" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Résistants à la sueur<br>et à l’eau</div>
+</div>
+<div id="big4">4</div><div id="glow"></div><div id="floor"></div>
+<img id="hero" src="ap4_hero.png" alt="AirPods 4">
+<div id="badge"><div class="in"><svg viewBox="0 0 48 48" fill="none" stroke="#184894" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="27" r="16"/><path d="M24 27V18M19 5h10M24 5v6M38 12l3-3"/></svg><div class="t1">TEMPS LIMITÉ</div><div class="t2">OFFRE</div><div class="t3">NE PAS MANQUER !</div></div></div>
+<div id="spec">
+ <div><svg viewBox="0 0 48 48"><rect x="6" y="2" width="36" height="44" rx="18" fill="#184894"/><path d="M17 16l14 12-7 6V14l7 6-14 12" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Bluetooth 5.3</div>
+ <div><svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="5" fill="#184894"/><path d="M16 4v6M24 4v6M32 4v6M16 38v6M24 38v6M32 38v6M4 16h6M4 24h6M4 32h6M38 16h6M38 24h6M38 32h6" stroke="#21A9E2" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-family="Jost" font-weight="700" font-size="13" fill="#fff">H2</text></svg>Puce Apple H2</div>
+ <div><svg viewBox="0 0 48 48"><path d="M28 2L10 27h12l-4 19 20-27H26z" fill="#184894"/></svg>Recharge USB-C</div>
+</div>
+<div id="tag"><b>Une configuration sans effort pour tous vos appareils Apple.</b><span>Découvrez la nouvelle génération de son chez Hafiz-Tech.</span></div>
+<div id="foot">
+ <div id="addr"><div class="a">Gare SAMSUNG Treichville - Box 315-316</div><div class="t">+225 07 07 97 62 94<br>+225 01 01 01 28 95</div></div>
+ <div id="qr"><figure><img src="qr_fb.png" alt=""><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png" alt=""><figcaption>WhatsApp</figcaption></figure></div>
+</div>
+</div></body></html>
