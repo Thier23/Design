@@ -73,20 +73,21 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .bb i{display:block;margin:0 auto;width:2px;background:linear-gradient(#fff,#d9c27a)}
 .bb b{display:block;margin:0 auto;width:14px;height:10px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#8a6a22,#f3dc8e 45%,#b18a34);position:relative;z-index:1}
 .bb u{display:block;margin:-3px auto 0;border-radius:50%;box-shadow:0 10px 22px rgba(0,0,0,.35)}
-#gifts{position:absolute;left:36px;top:716px;width:440px;height:300px;z-index:5;filter:drop-shadow(0 24px 26px rgba(0,10,40,.5))}
-#gtxt{position:absolute;left:318px;top:748px;z-index:6;font:600 italic 26px/1.2 Jost;color:#fff;width:280px;text-shadow:0 3px 12px rgba(0,10,40,.5)}
+#gifts{position:absolute;left:34px;top:712px;width:292px;z-index:6;filter:drop-shadow(0 18px 22px rgba(0,10,40,.45))}
+#gtxt{position:absolute;left:338px;top:760px;z-index:6;font:600 italic 26px/1.2 Jost;color:#fff;width:250px;text-shadow:0 3px 12px rgba(0,10,40,.5)}
 #gtxt b{display:block;font:800 normal 34px/1.05 Jost;color:#7fdcff}
 #drift{position:absolute;left:0;bottom:198px;width:1080px;height:120px;z-index:4;pointer-events:none}
+#boules{position:absolute;left:684px;top:-62px;width:372px;z-index:3;filter:drop-shadow(0 12px 16px rgba(0,10,40,.45))}
 </style></head><body><div id="p">
 <svg id="arcs" viewBox="0 0 1080 1350"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2"><path d="M-100 1050 Q 500 900 1180 230"/><path d="M-100 1120 Q 560 980 1180 330"/><path d="M300 -50 Q 700 300 1180 420"/></g></svg>
 <svg id="snow" viewBox="0 0 1080 1350"></svg>
 <svg id="bok" viewBox="0 0 1080 1350"></svg>
 <div id="orn"></div>
-<svg id="gar" viewBox="0 0 680 170"></svg>
-<svg id="hdr" viewBox="0 0 1080 130"><path d="M0,0 H1080 V12 H421 A20,20 0 0 0 401,32 V98 A22,22 0 0 1 379,120 H74 A22,22 0 0 1 52,98 V32 A20,20 0 0 0 32,12 H0 Z" fill="#fff"/></svg>
+
+<img id="boules" src="boules_real.png"><svg id="hdr" viewBox="0 0 1080 130"><path d="M0,0 H1080 V12 H421 A20,20 0 0 0 401,32 V98 A22,22 0 0 1 379,120 H74 A22,22 0 0 1 52,98 V32 A20,20 0 0 0 32,12 H0 Z" fill="#fff"/></svg>
 <img id="hlogo" src="logo.png" alt="Hafiz-Tech">
 <svg id="hat" viewBox="0 0 100 90"><path d="M14 66 C 22 30, 50 6, 80 10 C 92 12, 96 26, 90 40 C 86 30, 76 26, 66 30 C 70 44, 74 56, 76 66 Z" fill="#d81f2f"/><path d="M14 66 C 22 30, 50 6, 80 10 C 70 14, 50 30, 40 66 Z" fill="#b5121f" opacity=".55"/><rect x="6" y="60" width="78" height="20" rx="10" fill="#fff"/><circle cx="90" cy="44" r="10" fill="#fff"/></svg>
-<svg id="gifts" viewBox="0 0 440 300"></svg>
+<img id="gifts" src="gifts_real.png">
 <div id="gtxt"><b>Offre-lui</b>la tech qu’il veut<br>pour Noël</div>
 <svg id="drift" viewBox="0 0 1080 120" preserveAspectRatio="none"><path d="M0 70 C 120 30, 220 40, 330 64 C 450 90, 560 40, 700 52 C 840 64, 940 30, 1080 54 V120 H0 Z" fill="rgba(255,255,255,.18)"/><path d="M0 92 C 140 62, 260 74, 380 88 C 520 104, 640 70, 780 80 C 900 88, 1000 70, 1080 80 V120 H0 Z" fill="rgba(255,255,255,.32)"/></svg>
 <div id="card"></div>
@@ -121,42 +122,6 @@ for(let i=0;i<70;i++){const x=rnd()*1080,y=140+rnd()*1000,rr=1+rnd()*3;h+=`<circ
 let h='<defs><filter id="bl"><feGaussianBlur stdDeviation="6"/></filter></defs>';const cols=['#7fdcff','#ffffff','#ffd27a','#ff7a8a'];
 for(let i=0;i<22;i++){const x=rnd()*1080,y=150+rnd()*950,rr=8+rnd()*22;h+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${cols[i%4]}" opacity="${.08+rnd()*.14}" filter="url(#bl)"/>`}s.innerHTML=h})();
 // guirlande lumineuse
-(function(){const g=document.getElementById('gar');let h='<defs><radialGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>';
-const P=t=>{const x=t*680,y=18+Math.sin(t*Math.PI*2.2+0.4)*26+t*20;return[x,y]};
-let d='M';for(let i=0;i<=60;i++){const[x,y]=P(i/60);d+=`${x.toFixed(1)} ${y.toFixed(1)} L`}d=d.slice(0,-2);
-h+=`<path d="${d}" fill="none" stroke="#0b1a3a" stroke-width="2.4" opacity=".9"/>`;
-const c=['#ff4d5e','#ffd34d','#4fd0ff','#7dff9a','#ff9b3d'];
-for(let i=1;i<20;i++){const[x,y]=P(i/20);const col=c[i%5];h+=`<g style="color:${col}"><circle cx="${x}" cy="${y+14}" r="20" fill="url(#lg)" opacity=".55"/><rect x="${x-3}" y="${y}" width="6" height="6" fill="#2a2f3a"/><ellipse cx="${x}" cy="${y+13}" rx="5.5" ry="8.5" fill="${col}"/><ellipse cx="${x-1.6}" cy="${y+10}" rx="1.8" ry="3" fill="#fff" opacity=".8"/></g>`}
-g.innerHTML=h})();
 // boules suspendues (à droite, au-dessus du téléphone)
-(function(){const o=document.getElementById('orn');const B=[[1028,120,40,'#c8102e','#ff6a7a',70],[468,120,30,'#1a63c4','#7fc8ff',36]];
-let h='';for(const[x,y,w,c1,c2,len] of B){h+=`<div class="bb" style="left:${x-w/2}px;top:${y}px;width:${w}px"><i style="height:${len}px"></i><b></b><u style="width:${w}px;height:${w}px;background:radial-gradient(circle at 32% 28%,#fff 0,${c2} 14%,${c1} 55%,rgba(0,0,0,.55) 100%)"></u></div>`}o.innerHTML=h})();
 
-// cadeaux 3D
-(function(){const g=document.getElementById('gifts');
-function sh(c,f){const n=parseInt(c.slice(1),16);let r=n>>16,gg=n>>8&255,b=n&255;r=Math.min(255,Math.round(r*f));gg=Math.min(255,Math.round(gg*f));b=Math.min(255,Math.round(b*f));return`rgb(${r},${gg},${b})`}
-function box(x,y,w,h,d,c,rib){const k=d*.55,dy=d*.45;let o='';
-// faces
-o+=`<polygon points="${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}" fill="${c}"/>`;
-o+=`<polygon points="${x+w},${y} ${x+w+k},${y-dy} ${x+w+k},${y+h-dy} ${x+w},${y+h}" fill="${sh(c,.68)}"/>`;
-// couvercle
-const L=8,lh=22;o+=`<polygon points="${x-L},${y} ${x+w+L},${y} ${x+w+L},${y+lh} ${x-L},${y+lh}" fill="${sh(c,1.12)}"/>`;
-o+=`<polygon points="${x+w+L},${y} ${x+w+L+k},${y-dy} ${x+w+L+k},${y+lh-dy} ${x+w+L},${y+lh}" fill="${sh(c,.78)}"/>`;
-o+=`<polygon points="${x-L},${y} ${x-L+k},${y-dy} ${x+w+L+k},${y-dy} ${x+w+L},${y}" fill="${sh(c,1.3)}"/>`;
-o+=`<rect x="${x}" y="${y+lh}" width="${w}" height="6" fill="rgba(0,0,0,.18)"/>`;
-// ruban
-const rw=w*.15,cx=x+w/2;o+=`<rect x="${cx-rw/2}" y="${y}" width="${rw}" height="${h}" fill="${rib}"/>`;
-o+=`<polygon points="${x+w},${y+h*.45} ${x+w+k},${y+h*.45-dy} ${x+w+k},${y+h*.45-dy+rw*.8} ${x+w},${y+h*.45+rw*.8}" fill="${sh(rib,.7)}"/>`;
-o+=`<polygon points="${cx-rw/2},${y} ${cx-rw/2+k},${y-dy} ${cx+rw/2+k},${y-dy} ${cx+rw/2},${y}" fill="${sh(rib,1.15)}"/>`;
-// noeud
-const bx=cx+k/2,by=y-dy/2,s=w*.26;
-o+=`<path d="M${bx} ${by} C ${bx-s*1.5} ${by-s*1.2}, ${bx-s*1.6} ${by+s*.2}, ${bx} ${by} Z" fill="${rib}" stroke="${sh(rib,.7)}" stroke-width="2"/>`;
-o+=`<path d="M${bx} ${by} C ${bx+s*1.5} ${by-s*1.2}, ${bx+s*1.6} ${by+s*.2}, ${bx} ${by} Z" fill="${sh(rib,.9)}" stroke="${sh(rib,.7)}" stroke-width="2"/>`;
-o+=`<circle cx="${bx}" cy="${by}" r="${rw*.45}" fill="${sh(rib,1.1)}"/>`;
-return o}
-let h='<ellipse cx="190" cy="288" rx="200" ry="13" fill="rgba(0,10,40,.4)"/>';
-h+=box(18,120,150,165,60,'#1f5fb5','#f2f5fb');
-h+=box(178,168,118,117,46,'#d71f35','#f1cf6e');
-h+=box(108,222,78,63,30,'#2fb3e6','#d71f35');
-g.innerHTML=h})();
 </script></body></html>
