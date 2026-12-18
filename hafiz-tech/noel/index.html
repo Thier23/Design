@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Hafiz-Tech · Joyeux Noël</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Jost:wght@400;500;600;700;800;900&display=swap">
+<style>
+@font-face{font-family:AGsrc;src:url(avantgarde.ttf)}
+@font-face{font-family:Adventor;src:url(adventor-bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Jost,sans-serif;
+ background:radial-gradient(60% 45% at 62% 32%,#2a86d6 0%,rgba(42,134,214,0) 70%),linear-gradient(165deg,#0b2660 0%,#184894 50%,#1560b0 100%)}
+#beam{position:absolute;left:-260px;top:120px;width:1200px;height:260px;transform:rotate(32deg);background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(190,235,255,.28) 40%,rgba(255,255,255,0));filter:blur(28px);z-index:1}
+#beam2{position:absolute;left:-200px;top:330px;width:900px;height:90px;transform:rotate(32deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(190,235,255,.18),rgba(255,255,255,0));filter:blur(18px);z-index:1}
+#hdr{position:absolute;left:0;top:0;width:1080px;height:130px;z-index:20;filter:drop-shadow(0 5px 7px rgba(0,0,0,.25))}
+#hlogo{position:absolute;left:62px;top:20px;width:328px;z-index:21}
+#cta{position:absolute;left:54px;top:1060px;z-index:6;display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:12px 26px 12px 14px;box-shadow:0 12px 30px rgba(0,10,40,.35)}
+#cta .ic{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#21A9E2,#184894);display:flex;align-items:center;justify-content:center}
+#cta .t1{font:600 16px/1 Jost;color:#4a5a75;letter-spacing:1px}
+#cta .t2{font:800 27px/1.1 Jost;color:#184894}
+
+#snow{position:absolute;inset:0;z-index:2;opacity:.9;background-image:radial-gradient(3px 3px at 40px 60px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 130px 190px,#fff 50%,transparent 51%),radial-gradient(4px 4px at 210px 90px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(2px 2px at 300px 250px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 90px 300px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:340px 340px}
+.bk{position:absolute;border-radius:50%;z-index:2;filter:blur(6px)}
+#santa{position:absolute;left:330px;top:360px;height:960px;z-index:5;filter:drop-shadow(0 30px 40px rgba(0,10,40,.45))}
+#pile{position:absolute;left:110px;top:322px;width:520px;z-index:6}
+#shade{position:absolute;left:0;right:0;top:760px;height:420px;z-index:7;background:linear-gradient(180deg,rgba(8,26,66,0) 0%,rgba(8,26,66,.7) 40%,rgba(8,26,66,.92) 100%)}
+#head{position:absolute;left:54px;top:880px;z-index:8;font:900 96px/1 Archivo;font-stretch:80%;color:#fff;letter-spacing:-1px;text-shadow:0 6px 22px rgba(0,10,40,.5)}
+#head .c{color:#4fd0ff}
+#sub{position:absolute;left:58px;top:1080px;z-index:8;font:italic 500 32px/1.2 Jost;color:#e8f4ff;text-shadow:0 3px 12px rgba(0,10,40,.5)}
+#badge{position:absolute;left:54px;top:808px;z-index:8;background:#c8102e;color:#fff;font:800 22px/1 Jost;letter-spacing:3px;padding:12px 20px;border-radius:30px;box-shadow:0 8px 20px rgba(120,0,20,.4)}
+#foot{z-index:10}
+#foot{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(90deg,#184894,#1d5fae 60%,#21A9E2);display:flex;align-items:center;padding:0 52px}
+#addr{color:#fff;font-family:AGsrc,Adventor,sans-serif;display:flex;flex-direction:column;gap:9px}
+#addr .lb{font:700 20px/1 Jost;letter-spacing:3px;color:#9fe0ff;margin-bottom:2px}
+#addr .r{display:flex;align-items:center;gap:14px}
+#addr .r svg{width:34px;height:34px;flex:none}
+#addr .a{font-size:26px;line-height:1.1}
+#addr .t{font-size:36px;line-height:1}
+#sep{width:2px;height:130px;background:rgba(255,255,255,.35);margin-left:auto;margin-right:34px}
+#qrw{display:flex;flex-direction:column;align-items:center;gap:8px}
+#qrw .lb{font:700 20px/1 Jost;letter-spacing:3px;color:#fff}
+#qr{display:flex;gap:16px}
+#qr figure{background:#fff;border-radius:12px;padding:7px 7px 3px;text-align:center}
+#qr img{width:118px;height:118px;display:block}
+#qr figcaption{font:400 14px/1.4 AGsrc,Adventor,sans-serif;color:#184894}
+</style></head><body><div id="p">
+<div id="beam"></div><div id="beam2"></div><div id="snow"></div>
+<div class="bk" style="left:880px;top:180px;width:90px;height:90px;background:radial-gradient(circle,rgba(255,220,140,.55),transparent 70%)"></div>
+<div class="bk" style="left:60px;top:200px;width:120px;height:120px;background:radial-gradient(circle,rgba(160,220,255,.45),transparent 70%)"></div>
+<div class="bk" style="left:960px;top:560px;width:70px;height:70px;background:radial-gradient(circle,rgba(255,80,90,.5),transparent 70%)"></div>
+<svg id="hdr" viewBox="0 0 1080 130"><path d="M0,0 H1080 V12 H421 A20,20 0 0 0 401,32 V98 A22,22 0 0 1 379,120 H74 A22,22 0 0 1 52,98 V32 A20,20 0 0 0 32,12 H0 Z" fill="#fff"/></svg>
+<img id="hlogo" src="logo.png" alt="Hafiz-Tech">
+<img id="santa" src="santa.png" alt="">
+<img id="pile" src="pile.png" alt="">
+<div id="shade"></div>
+<div id="badge">JOYEUX NOËL</div>
+<div id="head">Le Père Noël<br><span class="c">arrive !</span></div>
+<div id="sub">N’en rêve plus. Offre-le pour Noël !</div>
+<div id="foot">
+ <div id="addr"><div class="lb">CONTACTEZ-NOUS</div><div class="r"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#1d5fae"/></svg><span class="a">Gare SAMSUNG Treichville - Box 315-316</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 07 07 97 62 94</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 01 01 01 28 95</span></div></div>
+ <div id="sep"></div>
+ <div id="qrw"><div class="lb">SCANNEZ-NOUS</div><div id="qr"><figure><img src="qr_fb.png" alt=""><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png" alt=""><figcaption>WhatsApp</figcaption></figure></div></div>
+</div></div></body></html>
