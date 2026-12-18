@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Hafiz-Tech · Idées cadeaux de Noël</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap">
+<style>
+@font-face{font-family:AGsrc;src:url(avantgarde.ttf)}
+@font-face{font-family:Adventor;src:url(adventor-bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Jost,sans-serif;
+ background:radial-gradient(55% 40% at 70% 40%,#2a8fe0 0%,rgba(42,143,224,0) 70%),linear-gradient(160deg,#0b2660 0%,#184894 48%,#1d6cc0 100%)}
+#arcs{position:absolute;inset:0;z-index:1}
+#snow{position:absolute;inset:0;z-index:1}
+#hdr{position:absolute;left:0;top:0;width:1080px;height:130px;z-index:20;filter:drop-shadow(0 5px 7px rgba(0,0,0,.25))}
+#hlogo{position:absolute;left:62px;top:20px;width:328px;z-index:21}
+#hat{position:absolute;left:40px;top:8px;width:74px;z-index:22;transform:rotate(-16deg);filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+#card{position:absolute;left:40px;top:300px;width:740px;height:372px;background:#fff;border-radius:42px;z-index:3;box-shadow:0 30px 60px rgba(0,10,40,.35)}
+#head{position:absolute;left:84px;top:348px;width:520px;z-index:4;font:800 60px/1.06 Jost;color:#0e2a5c;letter-spacing:-1.2px}
+#head b{color:#21A9E2;font-weight:900}
+#tag{position:absolute;left:84px;top:598px;z-index:4;display:flex;align-items:center;gap:10px;font:700 22px/1 Jost;color:#184894}
+#tag i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e2223b}
+#hand{position:absolute;left:430px;top:445px;width:640px;z-index:7;filter:drop-shadow(0 40px 50px rgba(0,10,40,.5));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 150px);mask-image:linear-gradient(90deg,transparent 0,#000 150px)}
+#scrw{position:absolute;left:430px;top:445px;width:640px;height:710px;z-index:6;-webkit-mask-image:url(hole.png);mask-image:url(hole.png);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+#scr{position:absolute;left:0;top:0;width:360px;height:773px;transform-origin:0 0;background:#f3f6fb;overflow:hidden}
+#pop{position:absolute;left:790px;top:915px;width:270px;z-index:8;transform:rotate(-12deg);filter:drop-shadow(0 30px 30px rgba(0,10,40,.55))}
+#glow{position:absolute;left:690px;top:820px;width:420px;height:320px;z-index:5;background:radial-gradient(50% 50% at 50% 50%,rgba(140,220,255,.5),rgba(140,220,255,0) 70%)}
+/* écran */
+#sb{display:flex;justify-content:space-between;padding:26px 46px 0 52px;font:700 17px/1 Jost;color:#0e2a5c;height:58px}
+#lg{display:block;width:190px;margin:4px auto 4px}
+#lgs{text-align:center;font:600 15px/1 Jost;color:#21A9E2;letter-spacing:3px;margin-bottom:14px}
+#sr{margin:0 16px;background:#fff;border-radius:30px;padding:13px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 12px rgba(14,42,92,.12);font:600 19px/1 Jost;color:#0e2a5c}
+#sr svg{flex:none}
+#sr span{flex:1}
+#cnt{display:flex;justify-content:space-between;padding:14px 20px 8px;font:500 14px/1 Jost;color:#4a5a75}
+#cnt b{color:#0e2a5c}
+#cnt em{font-style:normal;color:#21A9E2;font-weight:700}
+.res{margin:8px 14px;background:#fff;border-radius:20px;padding:12px;display:flex;gap:12px;box-shadow:0 3px 12px rgba(14,42,92,.08);align-items:center}
+.res .im{width:96px;height:104px;border-radius:14px;background:#eef3fa;display:flex;align-items:center;justify-content:center;flex:none}
+.res .im img{max-width:84px;max-height:92px}
+.res .sh{display:flex;align-items:center;gap:6px;font:600 12px/1.2 Jost;color:#0e2a5c}
+.res .sh i{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#21A9E2,#184894);flex:none}
+.res .ur{font:500 11px/1.4 Jost;color:#7a879c}
+.res .nm{font:700 17px/1.15 Jost;color:#1d5fae;margin-top:3px}
+.res .pr{font:800 18px/1.2 Jost;color:#0e2a5c;margin-top:4px}
+.res .ok{font:700 12px/1.2 Jost;color:#14a05a;margin-top:2px}
+/* pied */
+#foot{position:absolute;left:0;right:0;bottom:0;height:200px;z-index:10;background:linear-gradient(90deg,#184894,#1d5fae 60%,#21A9E2);display:flex;align-items:center;padding:0 52px}
+#addr{color:#fff;font-family:AGsrc,Adventor,sans-serif;display:flex;flex-direction:column;gap:9px}
+#addr .lb{font:700 20px/1 Jost;letter-spacing:3px;color:#9fe0ff;margin-bottom:2px}
+#addr .r{display:flex;align-items:center;gap:14px}
+#addr .r svg{width:34px;height:34px;flex:none}
+#addr .a{font-size:26px;line-height:1.1}
+#addr .t{font-size:36px;line-height:1}
+#sep{width:2px;height:130px;background:rgba(255,255,255,.35);margin-left:auto;margin-right:34px}
+#qrw{display:flex;flex-direction:column;align-items:center;gap:8px}
+#qrw .lb{font:700 20px/1 Jost;letter-spacing:3px;color:#fff}
+#qr{display:flex;gap:16px}
+#qr figure{background:#fff;border-radius:12px;padding:7px 7px 3px;text-align:center}
+#qr img{width:118px;height:118px;display:block}
+#qr figcaption{font:400 14px/1.4 AGsrc,Adventor,sans-serif;color:#184894}
+#cta{position:absolute;left:40px;top:1000px;z-index:6;display:flex;align-items:center;gap:16px;background:#fff;border-radius:26px;padding:14px 30px 14px 14px;box-shadow:0 16px 34px rgba(0,10,40,.35)}
+#cta .ic{width:64px;height:64px;border-radius:18px;background:#25d366;display:flex;align-items:center;justify-content:center}
+#cta .t1{font:600 17px/1 Jost;color:#4a5a75;letter-spacing:1.5px}
+#cta .t2{font:800 30px/1.1 Jost;color:#184894}
+#cats{position:absolute;left:40px;top:800px;width:440px;z-index:6;display:flex;flex-wrap:wrap;gap:12px}
+#cats span{font:700 22px/1 Jost;color:#fff;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);border-radius:30px;padding:12px 20px}
+#badge{position:absolute;left:40px;top:196px;z-index:6;background:#e2223b;color:#fff;font:800 30px/1 Jost;letter-spacing:5px;padding:16px 30px;border-radius:40px;box-shadow:0 12px 26px rgba(120,0,20,.4)}
+</style></head><body><div id="p">
+<svg id="arcs" viewBox="0 0 1080 1350"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2"><path d="M-100 1050 Q 500 900 1180 230"/><path d="M-100 1120 Q 560 980 1180 330"/><path d="M300 -50 Q 700 300 1180 420"/></g></svg>
+<svg id="snow" viewBox="0 0 1080 1350"></svg>
+<svg id="hdr" viewBox="0 0 1080 130"><path d="M0,0 H1080 V12 H421 A20,20 0 0 0 401,32 V98 A22,22 0 0 1 379,120 H74 A22,22 0 0 1 52,98 V32 A20,20 0 0 0 32,12 H0 Z" fill="#fff"/></svg>
+<img id="hlogo" src="logo.png" alt="Hafiz-Tech">
+<svg id="hat" viewBox="0 0 100 90"><path d="M14 66 C 22 30, 50 6, 80 10 C 92 12, 96 26, 90 40 C 86 30, 76 26, 66 30 C 70 44, 74 56, 76 66 Z" fill="#d81f2f"/><path d="M14 66 C 22 30, 50 6, 80 10 C 70 14, 50 30, 40 66 Z" fill="#b5121f" opacity=".55"/><rect x="6" y="60" width="78" height="20" rx="10" fill="#fff"/><circle cx="90" cy="44" r="10" fill="#fff"/></svg>
+<div id="badge">JOYEUX NOËL</div><div id="card"></div>
+<div id="head">Trouvez vos idées cadeaux de Noël en 1 clic chez <b>HAFIZ-TECH</b></div>
+<div id="tag"><i></i>Tout est disponible en boutique</div>
+<div id="cats"><span>Téléphones</span><span>Montres</span><span>Écouteurs</span><span>Consoles</span><span>Tablettes</span><span>Accessoires</span></div>
+<div id="cta"><div class="ic"><svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 4a20 20 0 0 0-17.3 30l-2.7 10 10.3-2.7A20 20 0 1 0 24 4z" fill="#fff"/><path d="M17.5 14.5c.6-.6 1.6-.6 2 .2l2 4.3c.3.6.1 1.3-.4 1.8l-1.3 1.2c1.2 2.6 3.3 4.7 5.9 5.9l1.2-1.3c.5-.5 1.2-.7 1.8-.4l4.3 2c.8.4.8 1.4.2 2l-1.6 1.6c-1.1 1.1-2.8 1.5-4.3.9-5.2-2-9.3-6.1-11.3-11.3-.6-1.5-.2-3.2.9-4.3z" fill="#25d366"/></svg></div><div><div class="t1">COMMANDE SUR WHATSAPP</div><div class="t2">On te répond vite</div></div></div>
+<div id="glow"></div>
+<div id="scrw"><div id="scr">
+ <div id="sb"><span>10:27</span><span>5G ▮▮▮</span></div>
+ <img id="lg" src="logo.png" alt=""><div id="lgs">IDÉES CADEAUX</div>
+ <div id="sr"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="#21A9E2" stroke-width="2.6"/><path d="M15 15l6 6" stroke="#21A9E2" stroke-width="2.6" stroke-linecap="round"/></svg><span>cadeau de Noël</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#7a879c" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+ <div id="cnt"><span>Environ <b>120</b> articles en stock</span><em>Filtrer</em></div>
+ <div class="res"><div class="im"><img src="watch.png"></div><div><div class="sh"><i></i>Hafiz-Tech · Treichville</div><div class="nm">Apple Watch Ultra 3</div><div class="pr">220 000 FCFA</div><div class="ok">● En stock</div></div></div>
+ <div class="res"><div class="im"><img src="airpods.png"></div><div><div class="sh"><i></i>Hafiz-Tech · Treichville</div><div class="nm">AirPods Pro 3</div><div class="pr">150 000 FCFA</div><div class="ok">● En stock</div></div></div>
+ <div class="res"><div class="im"><img src="max.png"></div><div><div class="sh"><i></i>Hafiz-Tech · Treichville</div><div class="nm">AirPods Max</div><div class="pr">170 000 FCFA</div><div class="ok">● En stock</div></div></div>
+</div></div>
+<img id="hand" src="hand2.png" alt="">
+<img id="pop" src="max.png" alt="">
+<div id="foot">
+ <div id="addr"><div class="lb">CONTACTEZ-NOUS</div><div class="r"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#1d5fae"/></svg><span class="a">Gare SAMSUNG Treichville - Box 315-316</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 07 07 97 62 94</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 01 01 01 28 95</span></div></div>
+ <div id="sep"></div>
+ <div id="qrw"><div class="lb">SCANNEZ-NOUS</div><div id="qr"><figure><img src="qr_fb.png" alt=""><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png" alt=""><figcaption>WhatsApp</figcaption></figure></div></div>
+</div></div>
+<script>
+// neige
+(function(){const s=document.getElementById('snow');let h='';let r=7;function rnd(){r=(r*9301+49297)%233280;return r/233280}
+for(let i=0;i<70;i++){const x=rnd()*1080,y=140+rnd()*1000,rr=1+rnd()*3;h+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="#fff" opacity="${.25+rnd()*.5}"/>`}s.innerHTML=h})();
+// écran posé sur le téléphone (homographie)
+function adj(m){return[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]]}
+function mul(a,b){const c=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){let s=0;for(let k=0;k<3;k++)s+=a[3*i+k]*b[3*k+j];c[3*i+j]=s}return c}
+function mv(m,v){return[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]}
+function basis(p){const m=[p[0],p[2],p[4],p[1],p[3],p[5],1,1,1];const v=mv(adj(m),[p[6],p[7],1]);return mul(m,[v[0],0,0,0,v[1],0,0,0,v[2]])}
+function proj(s,d){const t=mul(basis(d),adj(basis(s)));for(let i=0;i<9;i++)t[i]/=t[8];return t}
+const k=640/2263,L=0,T=0,P=[[1263.3,-47.5],[2171.1,180.4],[773.6,1903.2],[1681.3,2131.1]].map(([x,y])=>[L+k*x,T+k*y]);
+// léger débord pour passer sous le contour
+const W=360,H=773;const t=proj([0,0,W,0,0,H,W,H],[P[0][0]-2,P[0][1]-2,P[1][0]+2,P[1][1]-2,P[2][0]-2,P[2][1]+2,P[3][0]+2,P[3][1]+2]);
+document.getElementById('scr').style.transform=`matrix3d(${t[0]},${t[3]},0,${t[6]},${t[1]},${t[4]},0,${t[7]},0,0,1,0,${t[2]},${t[5]},0,${t[8]})`;
+</script></body></html>
