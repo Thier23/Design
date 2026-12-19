@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Hafiz-Tech · Fiches produits</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Jost:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:AGsrc;src:url(avantgarde.ttf)}
+@font-face{font-family:Adventor;src:url(adventor-bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#p{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Jost,sans-serif;color:#0e2a5c;
+ background:radial-gradient(90% 60% at 50% 55%,#ffffff 0%,#f1f5fb 55%,#e3ebf6 100%)}
+#hdr{position:absolute;left:0;top:0;width:1080px;height:130px;z-index:20;filter:drop-shadow(0 5px 7px rgba(0,0,0,.25))}
+#hlogo{position:absolute;left:62px;top:20px;width:328px;z-index:21}
+#title{position:absolute;left:0;right:0;top:128px;white-space:nowrap;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-stretch:75%;font-size:176px;line-height:1;letter-spacing:-1px;
+ background:linear-gradient(90deg,#21A9E2 0%,#1d7fcc 50%,#184894 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 10px rgba(14,42,92,.18))}
+#sub{position:absolute;left:0;right:0;top:318px;white-space:nowrap;text-align:center;font:600 42px/1 Jost;color:#0e2a5c}
+#feat{position:absolute;left:60px;right:60px;top:392px;display:flex}
+#feat div{flex:1;text-align:center;font:600 26px/1.15 Jost;color:#0e2a5c;border-left:2px solid #d3ddeb;padding:0 4px}
+#feat div:first-child{border-left:0}
+#feat svg{width:52px;height:52px;display:block;margin:0 auto 8px}
+#big4{position:absolute;left:0;right:0;text-align:center;top:470px;white-space:nowrap;font-family:Archivo,sans-serif;font-weight:900;font-stretch:62.5%;font-size:560px;line-height:1;color:rgba(24,72,148,.07)}
+#glow{position:absolute;left:190px;top:560px;width:700px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(33,169,226,.18),rgba(33,169,226,0))}
+#hbox{position:absolute;left:110px;width:860px;top:530px;height:420px;display:flex;align-items:flex-end;justify-content:center}
+#hero{max-width:860px;max-height:420px;filter:drop-shadow(0 24px 22px rgba(10,30,70,.22))}
+#floor{position:absolute;left:390px;top:932px;width:300px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,30,70,.35),rgba(10,30,70,0))}
+#spec{position:absolute;left:70px;right:70px;top:962px;height:80px;background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(14,42,92,.10);display:flex;align-items:center}
+#spec div{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;font:600 27px/1 Jost;color:#0e2a5c;border-left:2px solid #e1e8f2;height:50px}
+#spec div:first-child{border-left:0}
+#spec svg{width:44px;height:44px}
+#tag{position:absolute;left:0;right:0;top:1060px;text-align:center}
+#tag b{display:block;font:700 32px/1.25 Jost;color:#0e2a5c}
+#tag span{display:block;font:500 27px/1.3 Jost;color:#2b3a55}
+#foot{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(90deg,#184894,#1d5fae 60%,#21A9E2);display:flex;align-items:center;padding:0 52px}
+#addr{color:#fff;font-family:AGsrc,Adventor,sans-serif;display:flex;flex-direction:column;gap:9px}
+#addr .lb{font:700 20px/1 Jost;letter-spacing:3px;color:#9fe0ff;margin-bottom:2px}
+#addr .r{display:flex;align-items:center;gap:14px}
+#addr .r svg{width:34px;height:34px;flex:none}
+#addr .a{font-size:26px;line-height:1.1}
+#addr .t{font-size:36px;line-height:1}
+#sep{width:2px;height:130px;background:rgba(255,255,255,.35);margin-left:auto;margin-right:34px}
+#qrw{display:flex;flex-direction:column;align-items:center;gap:8px}
+#qrw .lb{font:700 20px/1 Jost;letter-spacing:3px;color:#fff}
+#qr{display:flex;gap:16px}
+#qr figure{background:#fff;border-radius:12px;padding:7px 7px 3px;text-align:center}
+#qr img{width:118px;height:118px;display:block}
+#qr figcaption{font:400 14px/1.4 AGsrc,Adventor,sans-serif;color:#184894}
+#price{position:absolute;left:0;right:0;top:1060px;text-align:center;white-space:nowrap}
+#price .pa{font:600 28px/1 Jost;color:#0e2a5c;vertical-align:middle;margin-right:14px}
+#price .pv{font-family:Archivo,sans-serif;font-weight:900;font-stretch:75%;font-size:74px;line-height:1;vertical-align:middle;
+ background:linear-gradient(90deg,#21A9E2,#184894);-webkit-background-clip:text;background-clip:text;color:transparent}
+#price .pc{font-family:Archivo,sans-serif;font-weight:800;font-stretch:75%;font-size:40px;color:#184894;vertical-align:middle;margin-left:10px}
+#price .px{display:inline-block;vertical-align:middle;margin-left:18px;background:#21A9E2;color:#fff;font:700 30px/1 Jost;padding:12px 22px;border-radius:40px;box-shadow:0 6px 16px rgba(33,169,226,.35)}
+#plist{display:none}
+.haslist #hbox{left:30px;width:560px}
+.haslist #plist{display:block;position:absolute;left:600px;width:440px;top:540px;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(14,42,92,.14);padding:10px 22px}
+#plist div{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:2px solid #e3e9f4}
+#plist div:last-child{border-bottom:0}
+#plist .ln{font:500 21px/1.15 Jost;color:#2b3a55}
+#plist .ln b{display:block;font:700 25px/1.1 Jost;color:#0e2a5c}
+#plist .lp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:75%;font-size:40px;color:#184894;white-space:nowrap}
+#plist .lp i{font-style:normal;font-size:26px;color:#21A9E2;margin-left:4px}
+
+/* ===== 9:16 ===== */
+#title{top:168px;font-size:190px}
+#sub{top:378px;font-size:46px}
+#feat{top:470px}
+#feat div{font-size:28px}
+#feat svg{width:60px;height:60px;margin-bottom:10px}
+#big4{top:640px;font-size:640px}
+#glow{left:110px;top:720px;width:860px;height:620px}
+#hbox{left:60px;width:960px;top:672px;height:660px}
+#hero{max-width:960px;max-height:660px}
+#floor{top:1318px}
+#spec{top:1372px;height:96px;left:56px;right:56px}
+#spec div{font-size:30px;height:60px}
+#spec svg{width:50px;height:50px}
+#price{top:1512px}
+#price .pa{font-size:34px}
+#price .pv{font-size:100px}
+#price .pc{font-size:52px}
+#price .px{font-size:34px;padding:14px 26px}
+#tag{top:1500px}
+#tag b{font-size:38px}#tag span{font-size:31px}
+#foot{height:272px;padding:0 56px}
+#addr{gap:12px}
+#addr .lb{font-size:23px}
+#addr .a{font-size:26px;white-space:nowrap}
+#addr .t{font-size:42px}
+#addr .r svg{width:40px;height:40px}
+#sep{height:170px}
+#qrw .lb{font-size:23px}
+#qr img{width:150px;height:150px}
+#qr figcaption{font-size:17px}
+.haslist #hbox{left:24px;width:560px;top:660px;height:660px}
+.haslist #hero{max-width:560px;max-height:660px}
+.haslist #plist{top:690px;left:598px;width:450px;padding:14px 24px}
+#plist div{padding:16px 0}
+#plist .ln{font-size:23px}#plist .ln b{font-size:28px}#plist .lp{font-size:44px}
+</style></head><body><div id="p">
+<svg id="hdr" viewBox="0 0 1080 130"><path d="M0,0 H1080 V12 H421 A20,20 0 0 0 401,32 V98 A22,22 0 0 1 379,120 H74 A22,22 0 0 1 52,98 V32 A20,20 0 0 0 32,12 H0 Z" fill="#fff"/></svg>
+<img id="hlogo" src="logo.png" alt="Hafiz-Tech">
+<div id="title"></div>
+<div id="sub"></div>
+<div id="feat"></div>
+<div id="big4"></div><div id="glow"></div><div id="floor"></div>
+<div id="hbox"><img id="hero" alt=""></div>
+
+<div id="spec"></div>
+<div id="plist"></div><div id="tag"></div><div id="price"></div>
+<div id="foot">
+ <div id="addr"><div class="lb">CONTACTEZ-NOUS</div><div class="r"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#1d5fae"/></svg><span class="a">Gare SAMSUNG Treichville - Box 315-316</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 07 07 97 62 94</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 01 01 01 28 95</span></div></div>
+ <div id="sep"></div>
+ <div id="qrw"><div class="lb">SCANNEZ-NOUS</div><div id="qr"><figure><img src="qr_fb.png" alt=""><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png" alt=""><figcaption>WhatsApp</figcaption></figure></div></div>
+</div>
+</div>
+<script>window.PRIX=1</script><script src="data_maj.js"></script>
+<script>
+window.READY=window.READY.then(()=>{const h=document.getElementById('hero');const L=document.body.classList.contains('haslist');
+ const W=L?560:960,H=L?660:660;const k=Math.min(W/h.naturalWidth,H/h.naturalHeight);
+ h.style.maxWidth='none';h.style.maxHeight='none';h.style.width=Math.round(h.naturalWidth*k)+'px';h.style.height=Math.round(h.naturalHeight*k)+'px';
+ const r=h.getBoundingClientRect();const fl=document.getElementById('floor');const w=Math.min(r.width*.8,700);fl.style.width=w+'px';fl.style.left=((r.left+r.right)/2-w/2)+'px';
+ return true});
+</script>
+</body></html>
