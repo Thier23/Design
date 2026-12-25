@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Hafiz-Tech · Joyeux Noël</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@400;500;600;700;800&display=swap">
+<style>
+@font-face{font-family:AGsrc;src:url(avantgarde.ttf)}
+@font-face{font-family:Adventor;src:url(adventor-bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;overflow:hidden}
+#p{position:relative;width:1080px;overflow:hidden;font-family:Jost,sans-serif;color:#0e2a5c;
+ background:radial-gradient(70% 55% at 50% 42%,#ffffff 0%,#f4f8fd 45%,#dfe9f6 100%)}
+#bok{position:absolute;inset:0;z-index:0}
+.im{position:absolute;display:block}
+#hdr{position:absolute;left:0;top:0;width:1080px;height:130px;z-index:30;filter:drop-shadow(0 5px 7px rgba(0,0,0,.22))}
+#hlogo{position:absolute;left:62px;top:20px;width:328px;z-index:31}
+#hat2{position:absolute;left:40px;top:-4px;width:66px;z-index:32;transform:rotate(-22deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+#title{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;z-index:12;font-family:'Great Vibes',cursive;line-height:.95;
+ background:linear-gradient(90deg,#21A9E2,#1d7fcc 45%,#184894);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 10px rgba(14,42,92,.18));padding:10px 70px 24px}
+#msg{position:absolute;left:90px;right:90px;text-align:center;z-index:12;font-weight:500;color:#1c2f52;line-height:1.35}
+#msg b{font-weight:800;color:#184894}
+#msg i{font-style:normal;white-space:nowrap;font-weight:800;color:#21A9E2}
+#stage{position:absolute;left:50%;width:1000px;height:560px;z-index:10;transform-origin:50% 0}
+#stage img{position:absolute;filter:drop-shadow(0 22px 22px rgba(10,30,70,.25))}
+#floor{position:absolute;left:60px;right:60px;bottom:-14px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,30,70,.28),rgba(10,30,70,0))}
+#foot{position:absolute;left:0;right:0;bottom:0;height:200px;z-index:40;background:linear-gradient(90deg,#184894,#1d5fae 60%,#21A9E2);display:flex;align-items:center;padding:0 52px}
+#addr{color:#fff;font-family:AGsrc,Adventor,sans-serif;display:flex;flex-direction:column;gap:9px}
+#addr .lb{font:700 20px/1 Jost;letter-spacing:3px;color:#9fe0ff;margin-bottom:2px}
+#addr .r{display:flex;align-items:center;gap:14px}
+#addr .r svg{width:34px;height:34px;flex:none}
+#addr .a{font-size:26px;line-height:1.1;white-space:nowrap}
+#addr .t{font-size:36px;line-height:1}
+#sep{width:2px;height:130px;background:rgba(255,255,255,.35);margin-left:auto;margin-right:34px}
+#qrw{display:flex;flex-direction:column;align-items:center;gap:8px}
+#qrw .lb{font:700 20px/1 Jost;letter-spacing:3px;color:#fff}
+#qr{display:flex;gap:16px}
+#qr figure{background:#fff;border-radius:12px;padding:7px 7px 3px;text-align:center}
+#qr img{width:118px;height:118px;display:block}
+#qr figcaption{font:400 14px/1.4 AGsrc,Adventor,sans-serif;color:#184894}
+.tall #foot{height:272px;padding:0 56px}.tall #addr{gap:12px}.tall #addr .lb,.tall #qrw .lb{font-size:23px}.tall #addr .t{font-size:42px}.tall #addr .r svg{width:40px;height:40px}.tall #sep{height:170px}.tall #qr img{width:150px;height:150px}.tall #qr figcaption{font-size:17px}
+</style></head><body><div id="p">
+<svg id="bok"></svg>
+<img class="im" id="brR" src="branche.png"><img class="im" id="brL" src="coin_sapin.png">
+<img class="im" id="brB" src="branche.png"><img class="im" id="brB2" src="coin_sapin.png">
+<img class="im" id="b1" src="boule_bleue.png"><img class="im" id="b2" src="boule_bleue.png"><img class="im" id="b3" src="boule_bleue.png">
+<img class="im" id="g1" src="cadeau_bleu.png"><img class="im" id="g2" src="cadeau_bleu.png">
+<svg id="hdr" viewBox="0 0 1080 130"><path d="M0,0 H1080 V12 H421 A20,20 0 0 0 401,32 V98 A22,22 0 0 1 379,120 H74 A22,22 0 0 1 52,98 V32 A20,20 0 0 0 32,12 H0 Z" fill="#fff"/></svg>
+<img id="hlogo" src="logo.png" alt="Hafiz-Tech"><svg id="hat2" viewBox="0 0 100 90"><path d="M14 66 C 22 30, 50 6, 80 10 C 92 12, 96 26, 90 40 C 86 30, 76 26, 66 30 C 70 44, 74 56, 76 66 Z" fill="#d81f2f"/><path d="M14 66 C 22 30, 50 6, 80 10 C 70 14, 50 30, 40 66 Z" fill="#b5121f" opacity=".55"/><rect x="6" y="60" width="78" height="20" rx="10" fill="#fff"/><circle cx="90" cy="44" r="10" fill="#fff"/></svg>
+<div id="title">Joyeux Noël</div>
+<div id="msg">À tous nos fidèles clients, toute l’équipe <b>Hafiz-Tech</b> vous souhaite un <i>Joyeux Noël</i> et une <b>bonne et heureuse année 2027</b> !</div>
+<div id="stage"><div id="floor"></div>
+<img id="pmac" src="mac.png" style="left:10px;bottom:8px;width:470px">
+<img id="pip" src="iphone.png" style="left:385px;bottom:0;height:520px">
+<img id="pmax" src="max.png" style="left:170px;bottom:-8px;width:235px">
+<img id="pw" src="watch_pop.png" style="left:735px;bottom:6px;height:300px">
+</div>
+<div id="foot">
+ <div id="addr"><div class="lb">CONTACTEZ-NOUS</div><div class="r"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#1d5fae"/></svg><span class="a">Gare SAMSUNG Treichville - Box 315-316</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 07 07 97 62 94</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 01 01 01 28 95</span></div></div>
+ <div id="sep"></div>
+ <div id="qrw"><div class="lb">SCANNEZ-NOUS</div><div id="qr"><figure><img src="qr_fb.png" alt=""><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png" alt=""><figcaption>WhatsApp</figcaption></figure></div></div>
+</div>
+
+</div>
+<script>
+const H=+(new URLSearchParams(location.search).get('h')||1080);
+document.documentElement.style.height=document.body.style.height=H+'px';
+const P=document.getElementById('p');P.style.height=H+'px';if(H>1500)document.body.classList.add('tall');
+const L={1080:{t:122,ts:138,m:318,ms:26,st:418,sz:440},1350:{t:150,ts:160,m:378,ms:29,st:500,sz:590},1920:{t:250,ts:200,m:540,ms:36,st:690,sz:960}}[H];
+const $=id=>document.getElementById(id),st=(id,o)=>Object.assign($(id).style,o);
+st('title',{top:L.t+'px',fontSize:L.ts+'px'});st('msg',{top:L.m+'px',fontSize:L.ms+'px'});
+const SH=H>1500?700:560;$('stage').style.height=SH+'px';
+if(H>1500){st('pip',{height:'680px',left:'385px'});st('pmac',{width:'470px',left:'22px'});st('pmax',{width:'260px',left:'160px'});st('pw',{height:'340px',left:'700px'})}
+const k=Math.min(1.04,L.sz/SH);st('stage',{top:(L.st+(L.sz-SH*k))+'px',transform:`translateX(-50%) scale(${k})`});
+const F=H>1500?272:200, B=H-F;
+// sapins & décor
+const T=H>1500;
+st('brR',{width:(T?420:360)+'px',right:'-70px',top:'-70px',transform:'scaleX(-1) rotate(-4deg)',zIndex:5});
+st('brL',{width:'270px',left:'-80px',top:(B-300)+'px',zIndex:20});
+st('brB2',{width:'270px',right:'-90px',top:(B-290)+'px',transform:'scaleX(-1)',zIndex:20});
+st('brB',{display:'none'});
+st('b1',{height:(T?300:230)+'px',right:'120px',top:(T?'-60px':'-80px'),zIndex:6});
+st('b2',{height:(T?250:190)+'px',right:'28px',top:(T?'-20px':'-40px'),zIndex:6});
+st('b3',{height:(T?220:160)+'px',right:'205px',top:(T?'-40px':'-55px'),zIndex:4,filter:'blur(1.5px)'});
+st('g1',{width:'170px',left:'-50px',top:(T?'360px':'250px'),transform:'rotate(-14deg)',filter:'blur(3px)',zIndex:3});
+st('g2',{width:'150px',right:'-34px',top:(B-140)+'px',transform:'rotate(12deg)',filter:'blur(2px)',zIndex:25});
+// bokeh
+const bk=$('bok');bk.setAttribute('viewBox','0 0 1080 '+H);let s=7,h='';const r=()=>(s=(s*9301+49297)%233280)/233280;
+for(let i=0;i<34;i++){const x=r()*1080,y=r()*B,rr=6+r()*26;h+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${r()<.5?'#21A9E2':'#9fd8f5'}" opacity="${.06+r()*.14}"/>`}
+for(let i=0;i<60;i++){h+=`<circle cx="${r()*1080}" cy="${r()*B}" r="${1+r()*2.2}" fill="#7cc6ee" opacity="${.35+r()*.4}"/>`}
+bk.innerHTML=h;
+window.READY=(async()=>{await document.fonts.ready;for(const i of document.images)await i.decode().catch(()=>0);return true})();
+</script></body></html>
