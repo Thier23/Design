@@ -47,10 +47,10 @@ html,body{width:1080px;overflow:hidden}
 <div id="title">Joyeux Noël</div>
 <div id="msg">À tous nos fidèles clients, toute l’équipe <b>Hafiz-Tech</b> vous souhaite un <i>Joyeux Noël</i> et une <b>bonne et heureuse année 2027</b> !</div>
 <div id="stage"><div id="floor"></div>
-<img id="pmac" src="mac.png" style="left:10px;bottom:8px;width:470px">
-<img id="pip" src="iphone.png" style="left:385px;bottom:0;height:520px">
-<img id="pmax" src="max.png" style="left:170px;bottom:-8px;width:235px">
-<img id="pw" src="watch_pop.png" style="left:735px;bottom:6px;height:300px">
+<img id="pmac" src="mac.png" style="left:0px;bottom:24px;width:490px">
+<img id="pip" src="iphone16.png" style="left:372px;bottom:0;height:556px">
+<img id="pmax" src="max_blanc.png" style="left:150px;bottom:-12px;width:250px">
+<img id="pw" src="watch_s11.png" style="left:740px;bottom:10px;width:250px;transform:rotate(-6deg)">
 </div>
 <div id="foot">
  <div id="addr"><div class="lb">CONTACTEZ-NOUS</div><div class="r"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#1d5fae"/></svg><span class="a">Gare SAMSUNG Treichville - Box 315-316</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 07 07 97 62 94</span></div><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M8.6 6.5l1.6 2.4-1 1.3c.7 1.6 2 2.9 3.6 3.6l1.3-1 2.4 1.6-.6 2c-4.6 0-9.3-4.7-9.3-9.3z" fill="#1d5fae"/></svg><span class="t">+225 01 01 01 28 95</span></div></div>
@@ -63,7 +63,7 @@ html,body{width:1080px;overflow:hidden}
 const H=+(new URLSearchParams(location.search).get('h')||1080);
 document.documentElement.style.height=document.body.style.height=H+'px';
 const P=document.getElementById('p');P.style.height=H+'px';if(H>1500)document.body.classList.add('tall');
-const L={1080:{t:122,ts:138,m:318,ms:26,st:418,sz:440},1350:{t:150,ts:160,m:378,ms:29,st:500,sz:590},1920:{t:250,ts:200,m:540,ms:36,st:690,sz:960}}[H];
+const L={1080:{t:128,ts:132,m:300,ms:25,st:392,sz:478},1350:{t:150,ts:160,m:378,ms:29,st:500,sz:590},1920:{t:250,ts:200,m:540,ms:36,st:690,sz:960}}[H];
 const $=id=>document.getElementById(id),st=(id,o)=>Object.assign($(id).style,o);
 st('title',{top:L.t+'px',fontSize:L.ts+'px'});st('msg',{top:L.m+'px',fontSize:L.ms+'px'});
 const SH=H>1500?700:560;$('stage').style.height=SH+'px';
@@ -86,5 +86,8 @@ const bk=$('bok');bk.setAttribute('viewBox','0 0 1080 '+H);let s=7,h='';const r=
 for(let i=0;i<34;i++){const x=r()*1080,y=r()*B,rr=6+r()*26;h+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${r()<.5?'#21A9E2':'#9fd8f5'}" opacity="${.06+r()*.14}"/>`}
 for(let i=0;i<60;i++){h+=`<circle cx="${r()*1080}" cy="${r()*B}" r="${1+r()*2.2}" fill="#7cc6ee" opacity="${.35+r()*.4}"/>`}
 bk.innerHTML=h;
+if(H==1080){st('title',{left:'405px'});st('msg',{left:'60px',right:'250px'});
+ st('brR',{width:'300px',right:'-80px',top:'-90px'});
+ st('b1',{height:'560px',right:'30px',top:'-190px'});st('b2',{height:'420px',right:'215px',top:'-225px'});st('b3',{display:'none'})}
 window.READY=(async()=>{await document.fonts.ready;for(const i of document.images)await i.decode().catch(()=>0);return true})();
 </script></body></html>
