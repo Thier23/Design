@@ -63,7 +63,7 @@ html,body{width:1080px;overflow:hidden}
 const H=+(new URLSearchParams(location.search).get('h')||1080);
 document.documentElement.style.height=document.body.style.height=H+'px';
 const P=document.getElementById('p');P.style.height=H+'px';if(H>1500)document.body.classList.add('tall');
-const L={1080:{t:128,ts:132,m:300,ms:25,st:392,sz:478},1350:{t:150,ts:160,m:378,ms:29,st:500,sz:590},1920:{t:250,ts:200,m:540,ms:36,st:690,sz:960}}[H];
+const L={1080:{t:128,ts:132,m:300,ms:25,st:392,sz:478},1350:{t:150,ts:140,m:340,ms:29,st:452,sz:680},1920:{t:250,ts:200,m:540,ms:36,st:690,sz:960}}[H];
 const $=id=>document.getElementById(id),st=(id,o)=>Object.assign($(id).style,o);
 st('title',{top:L.t+'px',fontSize:L.ts+'px'});st('msg',{top:L.m+'px',fontSize:L.ms+'px'});
 const SH=H>1500?700:560;$('stage').style.height=SH+'px';
@@ -89,5 +89,8 @@ bk.innerHTML=h;
 if(H==1080){st('title',{left:'405px'});st('msg',{left:'60px',right:'250px'});
  st('brR',{width:'300px',right:'-80px',top:'-90px'});
  st('b1',{height:'560px',right:'30px',top:'-190px'});st('b2',{height:'420px',right:'215px',top:'-225px'});st('b3',{display:'none'})}
+if(H==1350){st('title',{left:'405px'});st('msg',{left:'100px',right:'230px',fontSize:'27px'});st('g1',{top:'480px'});
+ st('brR',{width:'330px',right:'-80px',top:'-90px'});
+ st('b1',{height:'600px',right:'30px',top:'-190px'});st('b2',{height:'330px',right:'200px',top:'-225px'});st('b3',{display:'none'})}
 window.READY=(async()=>{await document.fonts.ready;for(const i of document.images)await i.decode().catch(()=>0);return true})();
 </script></body></html>
