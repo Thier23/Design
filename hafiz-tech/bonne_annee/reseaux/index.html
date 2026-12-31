@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0}html,body{overflow:hidden;background:#0b3f8f}
+#p{position:relative;overflow:hidden}
+#p img{position:absolute;display:block}
+#msg{filter:drop-shadow(0 3px 6px rgba(0,12,50,.85)) drop-shadow(0 0 14px rgba(0,12,50,.55))}
+</style></head><body><div id="p">
+<img id="bg" src="src/fond.jpg"><div style="position:absolute;right:-60px;top:-40px;width:520px;height:200px;background:radial-gradient(closest-side,rgba(4,22,70,.55),rgba(4,22,70,0));"></div><img id="hd" src="src/entete.png"><img id="tt" src="src/titre.png"><img id="msg" src="src/message.png"><img id="ft" src="src/pied.png">
+</div><script>
+const F={
+ '4x5':{W:1080,H:1350,bg:[0,0,1080],hd:0,tt:[196,1080],msg:[1000,1250],ft:1114},
+ '1x1':{W:1080,H:1080,bg:[0,-90,1080],hd:0,tt:[138,760],msg:[728,1150],ft:844},
+ '9x16':{W:1080,H:1920,bg:[-228,0,1536],hd:0,tt:[240,1080],msg:[1515,1350],ft:1644},
+};
+const f=F[new URLSearchParams(location.search).get('f')||'4x5'];
+const p=document.getElementById('p');p.style.width=f.W+'px';p.style.height=f.H+'px';document.body.style.width=f.W+'px';document.body.style.height=f.H+'px';
+const k=1080/4961, s=(id,o)=>Object.assign(document.getElementById(id).style,o);
+s('bg',{left:f.bg[0]+'px',top:f.bg[1]+'px',width:f.bg[2]+'px'});
+s('hd',{left:0,top:f.hd+'px',width:'1080px'});
+s('tt',{left:(1080-f.tt[1])/2+'px',top:f.tt[0]+'px',width:f.tt[1]+'px'});
+s('msg',{left:(1080-f.msg[1])/2+'px',top:f.msg[0]+'px',width:f.msg[1]+'px'});
+s('ft',{left:0,top:f.ft+'px',width:'1080px'});
+window.SIZE=[f.W,f.H];
+window.READY=(async()=>{for(const i of document.images)await i.decode().catch(()=>0);return true})();
+</script></body></html>
