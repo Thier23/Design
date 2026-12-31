@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Hafiz-Tech · Bonne année 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;800;900&family=Jost:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:AGsrc;src:url(avantgarde.ttf)}
+@font-face{font-family:Adventor;src:url(adventor-bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;background:#d3361f;font-family:Archivo,sans-serif}
+#sc{position:absolute;left:0;top:-30px;width:1080px;height:1389px;object-fit:cover}
+.rib{position:absolute;border-radius:50%;filter:blur(16px);z-index:5;opacity:.95}
+#logo{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#fff;border-radius:26px;padding:20px 36px;z-index:20;box-shadow:0 10px 26px rgba(90,10,0,.3)}
+#logo img{width:330px;display:block}
+#cat{position:absolute;left:50%;top:196px;transform:translateX(-50%);z-index:20;background:#fff;color:#7a1a0c;font:800 21px/1 Archivo;letter-spacing:1.5px;padding:10px 22px;white-space:nowrap}
+#cat i{font-style:normal;color:#e0a43a;margin:0 10px}
+#wel{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:20;color:#fff;font:600 22px/1 Archivo;letter-spacing:14px;text-shadow:0 2px 8px rgba(100,10,0,.3)}
+#tt{position:absolute;left:0;right:0;top:350px;display:flex;justify-content:center;align-items:flex-end;z-index:20}
+#tag{background:#140806;color:#fff;font:600 30px/1 Archivo;writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 10px;margin:0 10px 16px 0;letter-spacing:1px}
+#an{font:800 178px/.85 Archivo;letter-spacing:-6px;color:#fff5a8;text-shadow:0 6px 22px rgba(120,20,0,.35);
+ background:linear-gradient(180deg,#fffde0 0%,#fff3a0 60%,#f9de78 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(120,20,0,.35))}
+#an b{font-weight:300}
+#foot{position:absolute;left:0;right:0;bottom:0;height:280px;z-index:30;
+ background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,.88) 46px,#fff 80px);display:flex;align-items:flex-end;padding:0 56px 30px;gap:30px}
+#addr{font-family:AGsrc,Adventor,sans-serif;color:#3a120a;display:flex;flex-direction:column;gap:7px}
+#addr .l{font:800 21px/1 Archivo;letter-spacing:2px;color:#c42a12}
+#addr .t{font-size:36px;line-height:1;white-space:nowrap;color:#2a0d07}
+#addr .a{font-size:21px;white-space:nowrap;color:#5a2a1e}
+#qr{display:flex;gap:12px;margin-left:auto}
+#qr figure{background:#fff;border-radius:12px;padding:6px 6px 2px;text-align:center;box-shadow:0 4px 16px rgba(120,20,0,.22)}
+#qr img{width:126px;height:126px;display:block}
+#qr figcaption{font:400 13px/1.4 AGsrc,Adventor,sans-serif;color:#7a1a0c}
+</style></head><body><div id="p">
+<img id="sc" src="scene.jpg">
+<div class="rib" style="left:-120px;top:-60px;width:300px;height:240px;background:radial-gradient(circle at 40% 40%,#ffe9a0 0,#e6a933 38%,rgba(196,120,20,0) 70%)"></div>
+<div class="rib" style="right:-70px;top:250px;width:240px;height:170px;background:radial-gradient(circle,#ffe18a 0,#d9962a 40%,rgba(196,120,20,0) 70%)"></div>
+<div class="rib" style="left:-90px;top:640px;width:200px;height:260px;background:radial-gradient(circle,#ffe18a 0,#d99a2a 40%,rgba(196,120,20,0) 70%);opacity:.8"></div>
+<div class="rib" style="right:-60px;top:820px;width:190px;height:230px;background:radial-gradient(circle,#ffe7a0 0,#dca33a 40%,rgba(196,120,20,0) 70%);opacity:.85"></div>
+<div id="logo"><img src="logo.png"></div>
+<div id="cat">IPHONE<i>•</i>SAMSUNG<i>•</i>MACBOOK<i>•</i>ACCESSOIRES</div>
+<div id="wel">BIENVENUE EN 2027</div>
+<div id="tt"><div id="tag">Bonne</div><div id="an">Année</div></div>
+<div id="foot">
+ <div id="addr"><div class="l">APPEL / WHATSAPP</div>
+  <div class="t">+225 07 07 97 62 94</div><div class="t">+225 01 01 01 28 95</div>
+  <div class="a">Gare SAMSUNG Treichville - Box 315-316</div></div>
+ <div id="qr"><figure><img src="qr_fb.png"><figcaption>Facebook</figcaption></figure><figure><img src="qr_wa.png"><figcaption>WhatsApp</figcaption></figure></div>
+</div>
+</div>
+<script>window.READY=(async()=>{await document.fonts.ready;for(const i of document.images)await i.decode().catch(()=>0);return true})();</script>
+</body></html>
